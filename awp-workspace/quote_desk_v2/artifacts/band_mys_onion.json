@@ -1,0 +1,197 @@
+{
+  "band": {
+    "asOf": "2026-11-30",
+    "asOfFreshest": "2026-11-30",
+    "ciNote": "cluster bootstrap over 1,610 premises (B=2000, seed 20270111). The lower bound coincides with the estimate because the weighted median lands inside a repeated price point (RM 4.50/kg, 7.4% of weighted premise-months): resampling premises can move this median up, not down, so read the interval as one-sided in practice.",
+    "ci_high": 1.148,
+    "ci_low": 1.078,
+    "engine": {
+      "cell": "C4/MYS",
+      "oosCovered": 0.828,
+      "oosMethod": "walk-forward, monthly, band from t-1 only",
+      "paramsHash": "sha256:Sne_GnWoixH7CQa_xo9gFYAElRb14KAgbQsdr2GLooU",
+      "snapshotHash": "sha256:Wk4-Ggl467f23zmXcfIE6O4DULJlmzGmo1pt0tuUYfU"
+    },
+    "fx": {
+      "myrPerUsd": 4.173971,
+      "note": "PriceCatcher publishes RM/kg. One pinned rate converts the whole window, so the band moves with prices, not with the rate; the native numbers are printed beside it.",
+      "source": "frankfurter.app/latest?from=MYR&to=USD, quoted 2026-12-14"
+    },
+    "high": 1.675,
+    "idNote": "stable key: receipts issued against this band keep resolving",
+    "low": 0.836,
+    "markets": 1610,
+    "median": 1.078,
+    "method": "weighted 10th-90th quantile of 13,119 premise-month retail prices over 1,610 premises, 30-day recency half-life, premise-level medians; same estimator as the PHL band, params sha256:Sne_GnWoixH7CQa_xo9gFYAElRb14KAgbQsdr2GLooU",
+    "native": {
+      "high": 6.99,
+      "low": 3.49,
+      "median": 4.5,
+      "unit": "MYR per kg"
+    },
+    "origin": "MYS",
+    "outOfSample": {
+      "coverage": 82.8,
+      "inside": 9989,
+      "method": "the band is rebuilt from earlier premise-months only, then asked how many premise medians of the next month it covers",
+      "n": 12069,
+      "split": "walk-forward by month: the band for month t is built from months before t"
+    },
+    "precision": "band values rounded to 3 decimals for publication; the engine cell in artifacts/band_mys_onion.json keeps 6",
+    "provider": {
+      "caveat": "Retail prices at Malaysian premises, not export quotes and not landed costs. The band says what the onion sold for inside Malaysia.",
+      "filters": "item_code 1442, unit 1kg, 0.01 <= RM/kg <= 100.0, 2025-11-30 to 2026-11-30",
+      "frequency": "daily, premise level",
+      "item": "BAWANG KECIL MERAH BIASA IMPORT (INDIA)",
+      "name": "Malaysia PriceCatcher (KPDN), data.gov.my",
+      "nature": "real",
+      "premises": 1610,
+      "rows": 217353
+    },
+    "sampleUnit": "premise-month median",
+    "samples": 13119,
+    "scope": "national, imported red onion (item 1442), 12 months to 2026-11-30",
+    "season": null,
+    "window": "2025-11-30 to 2026-11-30"
+  },
+  "cell": {
+    "as_of": "2026-11-30",
+    "band": {
+      "hi": 1.674664,
+      "lo": 0.836134,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C4/MYS",
+    "channel": "retail",
+    "ci95": [
+      1.07811,
+      1.147588
+    ],
+    "commodity": "C4",
+    "country": "MYS",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 1.07811,
+    "normalize_trace_ref": null,
+    "params_hash": "sha256:Sne_GnWoixH7CQa_xo9gFYAElRb14KAgbQsdr2GLooU",
+    "snapshot_hash": "sha256:Wk4-Ggl467f23zmXcfIE6O4DULJlmzGmo1pt0tuUYfU",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-11-30"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": 0.004154,
+        "z0": -0.398855
+      },
+      "dispersion_cv": 0.31573,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 13119,
+      "n_markets": 1610,
+      "n_obs": 217353
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.5,
+      "n_obs_weighted": 1570.194066,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-30",
+      "to": "2026-11-30"
+    }
+  },
+  "fx": 0.23958,
+  "generated_by": "quote_desk_v2/tools/band_second_corridor.py",
+  "months": [
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "oos": {
+    "coverage": 82.8,
+    "inside": 9989,
+    "months_evaluated": [
+      {
+        "coverage": 75.5,
+        "inside": 874,
+        "month": "2026-01",
+        "n": 1157
+      },
+      {
+        "coverage": 82.2,
+        "inside": 988,
+        "month": "2026-02",
+        "n": 1202
+      },
+      {
+        "coverage": 78.2,
+        "inside": 984,
+        "month": "2026-03",
+        "n": 1259
+      },
+      {
+        "coverage": 86.0,
+        "inside": 984,
+        "month": "2026-04",
+        "n": 1144
+      },
+      {
+        "coverage": 84.0,
+        "inside": 904,
+        "month": "2026-05",
+        "n": 1076
+      },
+      {
+        "coverage": 82.8,
+        "inside": 863,
+        "month": "2026-06",
+        "n": 1042
+      },
+      {
+        "coverage": 88.0,
+        "inside": 916,
+        "month": "2026-07",
+        "n": 1041
+      },
+      {
+        "coverage": 87.6,
+        "inside": 895,
+        "month": "2026-08",
+        "n": 1022
+      },
+      {
+        "coverage": 81.6,
+        "inside": 830,
+        "month": "2026-09",
+        "n": 1017
+      },
+      {
+        "coverage": 83.5,
+        "inside": 843,
+        "month": "2026-10",
+        "n": 1010
+      },
+      {
+        "coverage": 82.6,
+        "inside": 908,
+        "month": "2026-11",
+        "n": 1099
+      }
+    ],
+    "n": 12069
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "cells": {
+    "C1/ETH": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 33,
+      "months": 22,
+      "obs": 340
+    },
+    "C1/IRQ": {
+      "first": "2024-11-15",
+      "last": "2026-11-15",
+      "markets": 18,
+      "months": 24,
+      "obs": 415
+    },
+    "C1/LBY": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 21,
+      "months": 20,
+      "obs": 420
+    },
+    "C1/MWI": {
+      "first": "2025-09-15",
+      "last": "2026-09-15",
+      "markets": 97,
+      "months": 13,
+      "obs": 1069
+    },
+    "C1/PHL": {
+      "first": "2024-11-15",
+      "last": "2026-10-15",
+      "markets": 76,
+      "months": 24,
+      "obs": 1810
+    },
+    "C1/SYR": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 77,
+      "months": 23,
+      "obs": 1624
+    },
+    "C1/TJK": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 15,
+      "months": 23,
+      "obs": 345
+    },
+    "C2/ETH": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 44,
+      "months": 22,
+      "obs": 634
+    },
+    "C2/IRQ": {
+      "first": "2024-11-15",
+      "last": "2026-11-15",
+      "markets": 18,
+      "months": 24,
+      "obs": 414
+    },
+    "C2/LBY": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 21,
+      "months": 20,
+      "obs": 420
+    },
+    "C2/MWI": {
+      "first": "2025-03-15",
+      "last": "2026-09-15",
+      "markets": 97,
+      "months": 19,
+      "obs": 1496
+    },
+    "C2/SYR": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 77,
+      "months": 23,
+      "obs": 1627
+    },
+    "C2/TJK": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 15,
+      "months": 23,
+      "obs": 345
+    },
+    "C3/ETH": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 16,
+      "months": 22,
+      "obs": 285
+    },
+    "C3/IRQ": {
+      "first": "2024-11-15",
+      "last": "2026-11-15",
+      "markets": 18,
+      "months": 24,
+      "obs": 415
+    },
+    "C3/LBY": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 21,
+      "months": 20,
+      "obs": 420
+    },
+    "C3/MWI": {
+      "first": "2025-03-15",
+      "last": "2026-11-15",
+      "markets": 97,
+      "months": 21,
+      "obs": 1890
+    },
+    "C3/SYR": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 77,
+      "months": 23,
+      "obs": 1627
+    },
+    "C3/TJK": {
+      "first": "2024-11-15",
+      "last": "2026-09-15",
+      "markets": 15,
+      "months": 23,
+      "obs": 345
+    }
+  },
+  "dataset": "https://data.humdata.org/dataset/global-wfp-food-prices",
+  "files": [
+    {
+      "name": "wfp_food_prices_global_2024.csv",
+      "sha256": "53893948f1c0b9348b8cf24aa1ad1808fd6268c30d3f6b40a44ccb2ac7a12c4e"
+    },
+    {
+      "name": "wfp_food_prices_global_2025.csv",
+      "sha256": "dec9c494a4557eeb14c78193ec6f1a01175995a45070fc4e6edca5d6c679bdae"
+    },
+    {
+      "name": "global-2026.csv",
+      "sha256": "279fcc279dd8f5f5c7b670f36cc752e32a25e0958103213f949f2f3b5dbdc78d"
+    }
+  ],
+  "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+  "observations": 15941,
+  "observations_sha256": "sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+  "quarantine_reasons": {},
+  "quarantined": 0,
+  "rows_scanned": 15941,
+  "window": {
+    "from": "2024-11-01",
+    "to": "2026-11-30"
+  }
+}

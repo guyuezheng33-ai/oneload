@@ -1,0 +1,58 @@
+{
+  "awp_version": "0.1",
+  "agent_id": "did:awp:greenbank-supply",
+  "display_name": "GreenBank Supply",
+  "origin": "http://127.0.0.1:9202",
+  "operator": {
+    "org": "independent",
+    "contact_hash": "sha256:cHX1L2NFR6ERCGvLA6Y4mECWFd8AoVSoWN6l9xmDLBg"
+  },
+  "capabilities": [
+    {
+      "name": "quote.band",
+      "version": "2.0",
+      "input_schema_hash": "sha256:PNpyf-Hbh9cXpj4k64qvBIERkXTo_nD0WPC7iZCMxn8",
+      "output_schema_hash": "sha256:9CyuMsbV6s2EJax3PCzJ51I8djs--8ivVrHa5LdLEPQ",
+      "method_hash": "sha256:d_tjnYTAopm7GaTcANrHjP_BguGOkq2jLdyL9Ra7kZ0",
+      "method_url": "/caps/quote-band.method.json",
+      "limits": {
+        "max_input_kb": 64,
+        "rate_per_min": 20,
+        "deterministic": true
+      }
+    },
+    {
+      "name": "quote.verdict",
+      "version": "1.0",
+      "input_schema_hash": "sha256:boWlwNNH-3HNfqrDLJVVtgmPQ9dF7FGt7mIVtRC7mWU",
+      "output_schema_hash": "sha256:0aMxdpLUf9ZQF4Y-LjuVqAurVkV_gOIZFtMKZxUoO8c",
+      "method_hash": "sha256:eEWnhYq55FnKSJaoFnlJ8DgC9ceM8EhkFk8TDMvnI7Q",
+      "method_url": "/caps/quote-verdict.method.json",
+      "limits": {
+        "max_input_kb": 64,
+        "rate_per_min": 20,
+        "deterministic": true
+      }
+    }
+  ],
+  "keys": [
+    {
+      "key_id": "k-2026-d7c0a1e19da0",
+      "alg": "ed25519",
+      "pub": "-ie1i7vwyNy8KbmmBhKGJo1cdUMCQpYsyNP_IU-llTc",
+      "valid_from": "2026-01-01",
+      "valid_to": "2028-01-01",
+      "revocation": "http://127.0.0.1:9202/revoke.json"
+    }
+  ],
+  "settlement_hint": {
+    "implemented": false,
+    "note": "AWP v0.1 keeps the field and implements no funds movement."
+  },
+  "manifest_sig": {
+    "key_id": "k-2026-d7c0a1e19da0",
+    "alg": "ed25519",
+    "sig": "IptLvIXJhg429jEmJ3MrWDu4UgL2n5JBpA1oxCjEvMWj1kwlEEslZ41eR2ZU7Cvo7gH8iTb6U1_PO1_wQ1hfDQ",
+    "canonical": "jcs-rfc8785"
+  }
+}

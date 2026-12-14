@@ -1,0 +1,345 @@
+[
+  {
+    "band": {
+      "hi": 0.508765,
+      "lo": 0.25003,
+      "median": 0.34,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c1_syr_within",
+    "receipt_id": "rc_qd_6a7f3d8fc21084",
+    "tier": "aging",
+    "verdict": "within"
+  },
+  {
+    "band": {
+      "hi": 0.508765,
+      "lo": 0.25003,
+      "median": 0.34,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c1_syr_above",
+    "receipt_id": "rc_qd_695f133342c26d",
+    "tier": "aging",
+    "verdict": "above"
+  },
+  {
+    "band": {
+      "hi": 0.508765,
+      "lo": 0.25003,
+      "median": 0.34,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c1_syr_below",
+    "receipt_id": "rc_qd_302e5e65d19009",
+    "tier": "aging",
+    "verdict": "below"
+  },
+  {
+    "band": {
+      "hi": 1.738691,
+      "lo": 0.279131,
+      "median": 0.69,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c1_mwi_within",
+    "receipt_id": "rc_qd_ca4968e73ccd59",
+    "tier": "aging",
+    "verdict": "within"
+  },
+  {
+    "band": {
+      "hi": 1.738691,
+      "lo": 0.279131,
+      "median": 0.69,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c1_mwi_above",
+    "receipt_id": "rc_qd_9b96bf8676b405",
+    "tier": "aging",
+    "verdict": "above"
+  },
+  {
+    "band": {
+      "hi": 1.738691,
+      "lo": 0.279131,
+      "median": 0.69,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c1_mwi_below",
+    "receipt_id": "rc_qd_51014400d1d8d5",
+    "tier": "aging",
+    "verdict": "below"
+  },
+  {
+    "band": {
+      "hi": 1.33895,
+      "lo": 0.390448,
+      "median": 1.05,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c1_lby_within",
+    "receipt_id": "rc_qd_cea768bdbe8635",
+    "tier": "aging",
+    "verdict": "within"
+  },
+  {
+    "band": {
+      "hi": 1.33895,
+      "lo": 0.390448,
+      "median": 1.05,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c1_lby_above",
+    "receipt_id": "rc_qd_bfa3e7d0b5e7a4",
+    "tier": "aging",
+    "verdict": "above"
+  },
+  {
+    "band": {
+      "hi": 1.33895,
+      "lo": 0.390448,
+      "median": 1.05,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c1_lby_below",
+    "receipt_id": "rc_qd_f1b4a0f9c0533e",
+    "tier": "aging",
+    "verdict": "below"
+  },
+  {
+    "band": {
+      "hi": 1.255196,
+      "lo": 0.933976,
+      "median": 1.08,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c2_syr_within",
+    "receipt_id": "rc_qd_8fbc95af4c2ff0",
+    "tier": "aging",
+    "verdict": "within"
+  },
+  {
+    "band": {
+      "hi": 1.255196,
+      "lo": 0.933976,
+      "median": 1.08,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c2_syr_above",
+    "receipt_id": "rc_qd_2f9b1ca122bf39",
+    "tier": "aging",
+    "verdict": "above"
+  },
+  {
+    "band": {
+      "hi": 1.255196,
+      "lo": 0.933976,
+      "median": 1.08,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c2_syr_below",
+    "receipt_id": "rc_qd_1d85bc9c143104",
+    "tier": "aging",
+    "verdict": "below"
+  },
+  {
+    "band": {
+      "hi": 2.400279,
+      "lo": 1.68034,
+      "median": 1.96,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c2_mwi_within",
+    "receipt_id": "rc_qd_6e3a505630119c",
+    "tier": "aging",
+    "verdict": "within"
+  },
+  {
+    "band": {
+      "hi": 2.400279,
+      "lo": 1.68034,
+      "median": 1.96,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c2_mwi_above",
+    "receipt_id": "rc_qd_1935525a2ba61a",
+    "tier": "aging",
+    "verdict": "above"
+  },
+  {
+    "band": {
+      "hi": 2.400279,
+      "lo": 1.68034,
+      "median": 1.96,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c2_mwi_below",
+    "receipt_id": "rc_qd_f1de9e7905372c",
+    "tier": "aging",
+    "verdict": "below"
+  },
+  {
+    "band": {
+      "hi": 1.537418,
+      "lo": 0.904932,
+      "median": 1.17,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c2_lby_within",
+    "receipt_id": "rc_qd_e9ee02d9b7e3f2",
+    "tier": "aging",
+    "verdict": "within"
+  },
+  {
+    "band": {
+      "hi": 1.537418,
+      "lo": 0.904932,
+      "median": 1.17,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c2_lby_above",
+    "receipt_id": "rc_qd_42bfb486d2c6f4",
+    "tier": "aging",
+    "verdict": "above"
+  },
+  {
+    "band": {
+      "hi": 1.537418,
+      "lo": 0.904932,
+      "median": 1.17,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c2_lby_below",
+    "receipt_id": "rc_qd_c6da18379b258c",
+    "tier": "aging",
+    "verdict": "below"
+  },
+  {
+    "band": {
+      "hi": 0.896876,
+      "lo": 0.695595,
+      "median": 0.78,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c3_syr_within",
+    "receipt_id": "rc_qd_2ed47325b50e45",
+    "tier": "aging",
+    "verdict": "within"
+  },
+  {
+    "band": {
+      "hi": 0.896876,
+      "lo": 0.695595,
+      "median": 0.78,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c3_syr_above",
+    "receipt_id": "rc_qd_6ed7b84b3f5eca",
+    "tier": "aging",
+    "verdict": "above"
+  },
+  {
+    "band": {
+      "hi": 0.896876,
+      "lo": 0.695595,
+      "median": 0.78,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c3_syr_below",
+    "receipt_id": "rc_qd_7884b8903a4821",
+    "tier": "aging",
+    "verdict": "below"
+  },
+  {
+    "band": {
+      "hi": 3.189087,
+      "lo": 2.596111,
+      "median": 2.86,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c3_mwi_within",
+    "receipt_id": "rc_qd_4632586633b261",
+    "tier": "aging",
+    "verdict": "within"
+  },
+  {
+    "band": {
+      "hi": 3.189087,
+      "lo": 2.596111,
+      "median": 2.86,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c3_mwi_above",
+    "receipt_id": "rc_qd_0f4ed7da313681",
+    "tier": "aging",
+    "verdict": "above"
+  },
+  {
+    "band": {
+      "hi": 3.189087,
+      "lo": 2.596111,
+      "median": 2.86,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c3_mwi_below",
+    "receipt_id": "rc_qd_191b681903dad1",
+    "tier": "aging",
+    "verdict": "below"
+  },
+  {
+    "band": {
+      "hi": 1.214426,
+      "lo": 0.588338,
+      "median": 0.84,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c3_lby_within",
+    "receipt_id": "rc_qd_548927cb23ace1",
+    "tier": "aging",
+    "verdict": "within"
+  },
+  {
+    "band": {
+      "hi": 1.214426,
+      "lo": 0.588338,
+      "median": 0.84,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c3_lby_above",
+    "receipt_id": "rc_qd_9f2e78fb5a13c9",
+    "tier": "aging",
+    "verdict": "above"
+  },
+  {
+    "band": {
+      "hi": 1.214426,
+      "lo": 0.588338,
+      "median": 0.84,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c3_lby_below",
+    "receipt_id": "rc_qd_926d9a9d4abd23",
+    "tier": "aging",
+    "verdict": "below"
+  },
+  {
+    "band": {
+      "hi": 0.647949,
+      "lo": 0.207922,
+      "median": 0.34,
+      "unit": "USD/kg"
+    },
+    "quote_id": "q_c1_syr_today_stale",
+    "receipt_id": "rc_qd_3b5ff0b37ef4af",
+    "tier": "stale",
+    "verdict": "within"
+  },
+  {
+    "band": null,
+    "quote_id": "q_c1_syr_expired",
+    "receipt_id": "rc_qd_3bd40514f824c0",
+    "tier": "expired",
+    "verdict": "insufficient_data"
+  }
+]

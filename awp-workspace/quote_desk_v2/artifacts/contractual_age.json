@@ -1,0 +1,663 @@
+{
+  "as_of": "2026-11-22",
+  "cells": {
+    "C1/ETH": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 131,
+          "n": 171,
+          "rate": 0.7661
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.735849,
+      "kappa": 0.5,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    },
+    "C1/IRQ": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 143,
+          "n": 178,
+          "rate": 0.8034
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 16,
+          "n": 18,
+          "rate": 0.8889
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 7,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.846154,
+      "kappa": 0.5,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": true
+    },
+    "C1/LBY": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 185,
+          "n": 231,
+          "rate": 0.8009
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.761905,
+      "kappa": 0.5,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    },
+    "C1/MWI": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 778,
+          "n": 888,
+          "rate": 0.8761
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.766917,
+      "kappa": 0.5,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    },
+    "C1/SYR": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 464,
+          "n": 756,
+          "rate": 0.6138
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.066327,
+      "kappa": 0.5,
+      "limit_days": 0,
+      "limit_reason": "coverage_below_target",
+      "within_limit": false
+    },
+    "C1/TJK": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 128,
+          "n": 165,
+          "rate": 0.7758
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.844444,
+      "kappa": 0.5,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    },
+    "C2/ETH": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 286,
+          "n": 335,
+          "rate": 0.8537
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.849057,
+      "kappa": 0.35,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    },
+    "C2/IRQ": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 154,
+          "n": 177,
+          "rate": 0.8701
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 17,
+          "n": 18,
+          "rate": 0.9444
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 7,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.692308,
+      "kappa": 0.35,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": true
+    },
+    "C2/LBY": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 183,
+          "n": 231,
+          "rate": 0.7922
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.365079,
+      "kappa": 0.35,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    },
+    "C2/MWI": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 753,
+          "n": 882,
+          "rate": 0.8537
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.901515,
+      "kappa": 0.35,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    },
+    "C2/SYR": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 605,
+          "n": 756,
+          "rate": 0.8003
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.693878,
+      "kappa": 0.35,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    },
+    "C2/TJK": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 144,
+          "n": 165,
+          "rate": 0.8727
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 30.0,
+      "holdout_coverage_raw": 0.777778,
+      "kappa": 0.35,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    },
+    "C3/ETH": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 106,
+          "n": 149,
+          "rate": 0.7114
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 120.0,
+      "holdout_coverage_raw": 0.851064,
+      "kappa": 0.35,
+      "limit_days": 0,
+      "limit_reason": "coverage_below_target",
+      "within_limit": false
+    },
+    "C3/IRQ": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 166,
+          "n": 178,
+          "rate": 0.9326
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 14,
+          "n": 18,
+          "rate": 0.7778
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 7,
+      "half_life_days": 120.0,
+      "holdout_coverage_raw": 1,
+      "kappa": 0.35,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": true
+    },
+    "C3/LBY": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 178,
+          "n": 231,
+          "rate": 0.7706
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 120.0,
+      "holdout_coverage_raw": 0.571429,
+      "kappa": 0.35,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    },
+    "C3/MWI": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 799,
+          "n": 1074,
+          "rate": 0.7439
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 7,
+      "half_life_days": 120.0,
+      "holdout_coverage_raw": 0.758007,
+      "kappa": 0.35,
+      "limit_days": 0,
+      "limit_reason": "coverage_below_target",
+      "within_limit": false
+    },
+    "C3/SYR": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 584,
+          "n": 756,
+          "rate": 0.7725
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 120.0,
+      "holdout_coverage_raw": 0.795918,
+      "kappa": 0.35,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    },
+    "C3/TJK": {
+      "age_buckets": {
+        "0-30": {
+          "covered": 138,
+          "n": 165,
+          "rate": 0.8364
+        },
+        "121-9999": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "31-60": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "61-90": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        },
+        "91-120": {
+          "covered": 0,
+          "n": 0,
+          "rate": null
+        }
+      },
+      "current_age_days": 68,
+      "half_life_days": 120.0,
+      "holdout_coverage_raw": 0.866667,
+      "kappa": 0.35,
+      "limit_days": 30,
+      "limit_reason": "coverage_clears_target",
+      "within_limit": false
+    }
+  },
+  "method": "per cell: walk-forward test months grouped by age of the freshest observation at test time; limit = oldest bucket whose coverage clears 0.75 with n >= 20; the 90-day holdout is used only afterwards, to test whether the limit discriminates",
+  "summary": {
+    "cells_total": 18,
+    "cells_within_limit": 3,
+    "cells_without_a_limit": 0,
+    "holdout_coverage_inside_limit": 0.8462,
+    "holdout_coverage_outside_limit": 0.7071,
+    "limit_median_days": 30,
+    "limit_min_days": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "trust.attest",
+  "version": "0.1",
+  "scheme": "jcs-rfc8785 + ed25519",
+  "checks": [
+    "signature",
+    "output_hash"
+  ],
+  "deterministic": true,
+  "note": "Recompute is the caller's choice: with the snapshot it re-runs; without it the hash still binds the output.",
+  "params": {
+    "require_public_raw": true
+  },
+  "params_hash": "sha256:NRmF43ORnREBnCLpxguj_EVKJdMk1uZMAtWGIA1hnWw"
+}

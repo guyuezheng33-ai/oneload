@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "eastport_produce"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

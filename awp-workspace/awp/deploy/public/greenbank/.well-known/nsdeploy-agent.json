@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "greenbank_supply",
+  "front_man": "greenbank_supply",
+  "available": false,
+  "reason": "Static bundle; a public MCP facade needs an application host."
+}

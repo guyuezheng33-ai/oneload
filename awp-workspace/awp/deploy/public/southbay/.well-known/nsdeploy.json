@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "southbay_fresh",
+      "front_man": "southbay_fresh",
+      "aliases": [
+        "southbay_fresh"
+      ],
+      "url": "southbay_fresh"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "greenbank_supply"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

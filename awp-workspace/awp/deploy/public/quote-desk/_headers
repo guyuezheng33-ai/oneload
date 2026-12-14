@@ -1,0 +1,36 @@
+# Cloudflare Pages / Netlify style header rules for a static host.
+# Only the public files get Access-Control-Allow-Origin, so a partner site's browser can
+# read this site's manifest, network and links. Nothing else is opened up.
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/quote_desk.network.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+
+/*.js
+  Content-Type: text/javascript; charset=utf-8
+
+/*.css
+  Content-Type: text/css; charset=utf-8

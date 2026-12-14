@@ -1,0 +1,31 @@
+{
+  "kind": "oneload.almanac.witness.index",
+  "version": 1,
+  "witness": "https://guyue001aaa-oneload-greenbank.static.hf.space",
+  "days": [
+    {
+      "date": "2026-12-12",
+      "day_seq": 1,
+      "hash": "sha256:bDuEXkqGnOlPL97mBjNqiVC9jae7F1lm9lEFOwQ--Jw",
+      "desk_head": "sha256:ICagQUA6sXYfx6Aqti5moYfFk9qrM3NnqTqaWjDkv14",
+      "observed_on": "2026-12-12"
+    },
+    {
+      "date": "2026-12-13",
+      "day_seq": 2,
+      "hash": "sha256:O6Na7rJ5jSqVVULyt_DF6onqU81ApsN8h7-cH1QKN7c",
+      "desk_head": "sha256:rZuLGbod4g-5H61Qnerm6pLsXX28NLvThyD0HL7v-7k",
+      "observed_on": "2026-12-13"
+    },
+    {
+      "date": "2026-12-14",
+      "day_seq": 3,
+      "hash": "sha256:Yj5kqqjqUb18FU8fUgAB-nC7_yCiRnb6kZTGFy78lTg",
+      "desk_head": "sha256:7kiu3EibxobQxtZw7QNdjrMJW9eN825co7ViQurkJ0g",
+      "observed_on": "2026-12-14"
+    }
+  ],
+  "count": 3,
+  "head": "sha256:7kiu3EibxobQxtZw7QNdjrMJW9eN825co7ViQurkJ0g",
+  "verify": "node tools/witness.mjs --verify"
+}

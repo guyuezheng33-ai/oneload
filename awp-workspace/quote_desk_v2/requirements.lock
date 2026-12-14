@@ -1,0 +1,17 @@
+# Pinned runtime for awp-workspace / One Load. Install with:
+#   python -m pip install -r requirements.lock
+# Every version below is the one the published artifacts were produced with
+# (Python 3.13.18). Versions are pinned exactly; the estimator is bootstrap-seeded
+# (seed 20270111) so a different numpy minor version is the main source of drift,
+# which is why it is pinned rather than ranged.
+numpy==2.5.5
+cryptography==50.0.2
+PyYAML==6.0.3
+pandas==3.1.2
+
+# Verification tooling only (awp/spec/check_schema.py, tests/test_schema_contract.py).
+# qd itself never imports it; it is pinned here so "install the lock, then run the
+# documented command" works without a second pip step.
+jsonschema==4.26.0
+pytest==9.2.0
+ruff==0.17.6   # lint step in README (ruff check .); not imported by qd

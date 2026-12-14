@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "southbay_fresh"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

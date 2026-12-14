@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Load — Ledger check</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Drop in the buyer's exported ledger and this page recomputes the hash chain offline, with Web Crypto and no key, naming the first entry that no longer chains.">
+<link rel="canonical" href="https://guyue001aaa-oneload-desk.static.hf.space/ledger.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Load">
+<meta property="og:title" content="One Load — recompute the ledger">
+<meta property="og:description" content="Drop in the buyer's exported ledger and this page recomputes the hash chain offline, with Web Crypto and no key, naming the first entry that no longer chains.">
+<meta property="og:url" content="https://guyue001aaa-oneload-desk.static.hf.space/ledger.html">
+<meta property="og:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One Load — recompute the ledger">
+<meta name="twitter:description" content="Drop in the buyer's exported ledger and this page recomputes the hash chain offline, with Web Crypto and no key, naming the first entry that no longer chains.">
+<meta name="twitter:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
+</head>
+<body>
+<header class="masthead">
+  <p class="eyebrow">One Load · ledger check · no server</p>
+  <h1>Check a decision ledger</h1>
+  <p class="lede">
+    A buyer's ledger is a list of settlements, each entry hashing the one before it.
+    Drop the exported file here and this page recomputes the chain in your browser.
+    If it holds, nobody edited or removed a line after it was written; if it breaks,
+    the page names the first entry that no longer matches.
+  </p>
+  <nav class="jump" aria-label="Start here">
+    <a href="index.html"><span>1</span>Back to the desk</a>
+    <a href="proof.html"><span>2</span>Protocol proof</a>
+    <a href="almanac.html"><span>3</span>Daily almanac</a>
+  </nav>
+</header>
+<main>
+  <section class="panel">
+    <h2>Load a ledger</h2>
+    <p class="note">The file is read in this tab. Nothing is uploaded: there is no endpoint behind this page, and it works offline once loaded.</p>
+    <div class="ledger-load">
+      <input type="file" id="ledger-file" accept="application/json,.json" hidden>
+      <button type="button" class="ghost" id="ledger-choose">Choose a ledger file</button>
+      <span class="ledger-filename" id="ledger-filename">No file chosen</span>
+      <button type="button" class="ghost" id="ledger-verify">Check the chain</button>
+    </div>
+    <p class="ledger-status" id="ledger-result">No file loaded yet.</p>
+    <div id="ledger-view"></div>
+  </section>
+
+  <section class="panel">
+    <h2>What an intact chain does and does not say</h2>
+    <ul class="claims">
+      <li><strong>It says</strong> this list was written in this order and not altered afterwards. Removing an entry, reordering two, or changing a price inside one breaks every hash after it.</li>
+      <li><strong>It does not say</strong> the numbers are correct. That is a different claim, made by the receipt itself: the band, its sample and the <code>params_hash</code> can be recomputed from public data, and the <a href="proof.html">protocol proof page</a> shows one recorded round trip across four origins.</li>
+      <li><strong>It needs no key.</strong> A signature would only prove who wrote the file. The chain proves nobody quietly rewrote it, which is the thing a buyer actually has to defend six weeks later.</li>
+    </ul>
+  </section>
+</main>
+<footer class="foot">
+  <p>One Load · Quote Desk SG — the ledger is stored in the buyer's browser and exported by the buyer. This page has no backend and keeps no copy.</p>
+</footer>
+<script type="module" src="ledger-page.js"></script>
+</body>
+</html>

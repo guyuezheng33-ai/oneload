@@ -1,0 +1,43 @@
+{
+  "kind": "oneload.almanac",
+  "version": 1,
+  "desk": "https://guyue001aaa-oneload-desk.static.hf.space",
+  "policy": {
+    "cadence": "one entry per UTC day, appended, never rewritten",
+    "gaps": "a missed day is not backfilled; the index keeps the gap, so the record can be shorter than the calendar but never longer",
+    "cells": "every cell the engine currently publishes, with its own sample size and out-of-sample coverage",
+    "anchors": "buyer-ledger fingerprints submitted to the desk, listed but not verified by the desk",
+    "backdating": "an entry's prev field is the previous day's hash; changing any past file breaks every later link",
+    "deletion": "a deleted tail cannot be detected from the remaining files; anchor the head elsewhere to catch it",
+    "signatures": "ed25519 with the desk key; verify with node tools/almanac.mjs --verify, offline"
+  },
+  "days": [
+    {
+      "date": "2026-12-12",
+      "seq": 1,
+      "hash": "sha256:ICagQUA6sXYfx6Aqti5moYfFk9qrM3NnqTqaWjDkv14",
+      "prev": "genesis",
+      "cells_n": 19,
+      "anchors_n": 0
+    },
+    {
+      "date": "2026-12-13",
+      "seq": 2,
+      "hash": "sha256:rZuLGbod4g-5H61Qnerm6pLsXX28NLvThyD0HL7v-7k",
+      "prev": "sha256:ICagQUA6sXYfx6Aqti5moYfFk9qrM3NnqTqaWjDkv14",
+      "cells_n": 19,
+      "anchors_n": 0
+    },
+    {
+      "date": "2026-12-14",
+      "seq": 3,
+      "hash": "sha256:7kiu3EibxobQxtZw7QNdjrMJW9eN825co7ViQurkJ0g",
+      "prev": "sha256:rZuLGbod4g-5H61Qnerm6pLsXX28NLvThyD0HL7v-7k",
+      "cells_n": 19,
+      "anchors_n": 0
+    }
+  ],
+  "head": "sha256:7kiu3EibxobQxtZw7QNdjrMJW9eN825co7ViQurkJ0g",
+  "count": 3,
+  "verify": "node tools/almanac.mjs --verify"
+}

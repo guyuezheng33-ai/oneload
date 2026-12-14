@@ -1,0 +1,17 @@
+{
+  "awp_version": "0.1",
+  "slug": "a",
+  "agent_id": "did:awp:quote-desk-sg",
+  "display_name": "Quote Desk SG",
+  "origin": "http://127.0.0.1:9201",
+  "port": 9201,
+  "capabilities": [
+    "quote.band",
+    "quote.chain",
+    "quote.verdict",
+    "trust.attest"
+  ],
+  "active_key_id": "k-2026-e3f14b8e567d",
+  "history_key_id": null,
+  "note": "issuer of the verdict; the old page is its human-facing surface"
+}

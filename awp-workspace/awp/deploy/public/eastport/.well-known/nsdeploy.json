@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "eastport_produce",
+      "front_man": "eastport_produce",
+      "aliases": [
+        "eastport_produce"
+      ],
+      "url": "eastport_produce"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

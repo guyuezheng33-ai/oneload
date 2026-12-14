@@ -1,0 +1,33 @@
+{
+  "awp_version": "0.1",
+  "origin": "http://127.0.0.1:9203",
+  "updated_at": "2026-11-22",
+  "allow": [
+    {
+      "origin": "http://127.0.0.1:9201",
+      "tier": "trusted_peer",
+      "agent_id": "did:awp:quote-desk-sg",
+      "pub": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI"
+    },
+    {
+      "origin": "http://127.0.0.1:9202",
+      "tier": "trusted_peer",
+      "agent_id": "did:awp:greenbank-supply",
+      "pub": "-ie1i7vwyNy8KbmmBhKGJo1cdUMCQpYsyNP_IU-llTc"
+    },
+    {
+      "origin": "http://127.0.0.1:9204",
+      "tier": "trusted_peer",
+      "agent_id": "did:awp:eastport-produce",
+      "pub": "u4pP4G7h23E4_9BeeEAcNy1-_WNJgFmIRZ7YV3YbFFQ"
+    },
+    {
+      "origin": "http://127.0.0.1:9299",
+      "tier": "attested",
+      "agent_id": "did:awp:conformance-client",
+      "pub": "y10-QVDmt_MuhuNF-lygZFQtk0xLkdO0WcP9rb61Dqk"
+    }
+  ],
+  "deny": [],
+  "tiers_doc": "https://quote-desk-sg.pages.dev/spec/AWP-0.1.md#4"
+}

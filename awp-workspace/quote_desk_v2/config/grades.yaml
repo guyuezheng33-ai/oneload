@@ -1,0 +1,27 @@
+version: 1
+# Grade mapping. WFP records no commercial grade, so the canonical grade means
+# "retail survey grade for this commodity label", with factor 1.0 and an explicit reason.
+# The mapping exists so that an observation can never enter a band without a named grade,
+# and so that a future source with real grades can be added without reinterpreting old ones.
+grades:
+  RTL-A:
+    commodity: C1
+    definition: "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    source_label: Tomatoes
+    factor: 1.0
+    rationale: "WFP does not publish a grade field; the label itself is the specification."
+    confidence: low
+  RTL-B:
+    commodity: C2
+    definition: "Milled rice, retail pack, no broken-grain class recorded"
+    source_label: Rice
+    factor: 1.0
+    rationale: "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused."
+    confidence: low
+  RTL-C:
+    commodity: C3
+    definition: "Refined white sugar, retail pack"
+    source_label: Sugar
+    factor: 1.0
+    rationale: "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded."
+    confidence: low

@@ -1,0 +1,6 @@
+id,supplier,received_at,unit_price,freight,cold_chain,certificate,lead_days,verdict,receipt_id,locked_at
+Q-114,GreenBank Supply,2026-11-20T09:14:00+08:00,1.45,0.35,0.15,true,12,PASS,rc_8admx9zatzb001,2026-11-20T09:31:00+08:00
+Q-115,South Bay Traders,2026-11-20T10:02:00+08:00,1.38,0.30,,false,9,INCOMPLETE,,
+Q-116,East Port Produce,2026-11-20T11:40:00+08:00,1.95,0.22,0.18,true,7,FAIL,,
+Q-117,GreenBank Supply,2026-11-21T08:25:00+08:00,1.62,0.30,0.15,true,9,PASS,,
+Q-118,South Bay Traders,2026-11-21T09:50:00+08:00,1.58,0.40,0.20,true,7,PASS,,

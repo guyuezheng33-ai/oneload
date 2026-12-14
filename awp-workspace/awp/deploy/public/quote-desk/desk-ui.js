@@ -1,0 +1,384 @@
+// desk-ui.js — page-local controls for the Quote Desk static bundle.
+// Binds the existing business rules in script.js (App.page) to visible controls: the buyer's
+// private ceiling, per-quote settlement, receipts, the irreversible lock confirmation, and the
+// two things that make a receipt worth keeping — its expiry and the buyer's own chained ledger.
+// It adds no pricing rule and sends nothing anywhere.
+import { App } from "./script.js";
+import { DeskLedger, supplierMessage } from "./ledger.js";
+import { hoursLeft, receiptState } from "./expiry.js";
+
+const page = App.page;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
+  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+));
+
+const ceilInput = $("ceiling-input");
+const ceilStatus = $("ceiling-status");
+const ceilSet = $("ceiling-set");
+const ceilClear = $("ceiling-clear");
+const settleBar = $("settle-bar");
+const receiptList = $("receipt-list");
+const orderBox = $("order-box");
+const ledgerBox = $("ledger-box");
+const ledgerStatus = $("ledger-status");
+const ledgerExport = $("ledger-export");
+const ownUnit = $("own-unit");
+const ownFreight = $("own-freight");
+const ownCold = $("own-cold");
+const ownCert = $("own-cert");
+const ownSettle = $("own-settle");
+const ownStatus = $("own-status");
+
+const storage = (() => {
+  try { return window.localStorage; } catch { return null; }
+})();
+const ledger = new DeskLedger(storage, `quote_desk:v1:ledger:${(page.data && page.data.item) || "desk"}`);
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const pad2 = (n) => String(n).padStart(2, "0");
+
+/** One date format everywhere on the desk: 12 Dec 2026 · 09:21 UTC. */
+function fmtUtc(iso) {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return String(iso ?? "");
+  const d = new Date(t);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} · ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())} UTC`;
+}
+
+/** Same, without the year: for the compact ledger rows. */
+function fmtShort(iso) {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return "";
+  const d = new Date(t);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;
+}
+
+function nowIso() {
+  try { return new Date().toISOString(); } catch { return "1970-01-01T00:00:00.000Z"; }
+}
+
+function verifyUrl() {
+  try { return new URL("proof.html", window.location.href).href; } catch { return "proof.html"; }
+}
+
+function renderCeiling() {
+  if (!ceilStatus) return;
+  const c = page.ceiling;
+  if (c === null || c === undefined) {
+    ceilStatus.textContent = "No ceiling set. The assistant and the supplier sites cannot read one.";
+    ceilStatus.classList.remove("is-set");
+  } else {
+    ceilStatus.textContent = `Ceiling set on this page: ${c} USD/kg. It is enforced here and is never returned by a tool, sent to the model, or sent to a partner site.`;
+    ceilStatus.classList.add("is-set");
+  }
+}
+
+function badge(v) {
+  const cls = { PASS: "badge-pass", INCOMPLETE: "badge-incomplete", FAIL: "badge-fail" }[v] || "badge-unsettled";
+  return `<span class="badge ${cls}">${esc(v)}</span>`;
+}
+
+/** "current until <iso> · 41 h left" or "lapsed <iso>". Printed beside every receipt. */
+function validityLine(receipt) {
+  const now = nowIso();
+  const state = receiptState(receipt.validUntil, now);
+  if (state === "no-window") {
+    return '<p class="validity validity-old">No window: issued before the 48-hour rule. It still verifies, but it cannot lock.</p>';
+  }
+  if (state === "lapsed") {
+    return `<p class="validity validity-lapsed">Lapsed ${esc(fmtUtc(receipt.validUntil))}. Still a true record of that decision; no longer a price. Settle the quote again to lock it.</p>`;
+  }
+  const left = hoursLeft(receipt.validUntil, now);
+  return `<p class="validity validity-live">Current${left === null ? "" : ` · ${left} h left`} · until ${esc(fmtUtc(receipt.validUntil))}</p>`;
+}
+
+function renderReceipts() {
+  if (!receiptList) return;
+  const ids = page.data.quotes.map((q) => q.id);
+  // A quote the visitor typed is settled through the same path, so it earns a receipt here too.
+  for (const id of Object.keys(page.results || {})) {
+    if (!ids.includes(id)) ids.push(id);
+  }
+  const settled = ids.filter((id) => page.results[id]);
+  if (!settled.length) {
+    receiptList.innerHTML = '<p class="note">No receipt yet. Settle a quote above — this runs the same rule the assistant calls, with no model and no API key.</p>';
+  } else {
+    receiptList.innerHTML = settled.map((id) => {
+      const r = page.results[id];
+      const state = receiptState(r.validUntil, nowIso());
+      const checks = (r.checks || []).map((c) => {
+        const cls = c.status === "pass" ? "check-pass" : c.status === "fail" ? "check-fail" : "check-unknown";
+        return `<li><span class="check ${cls}">${esc(c.name)}</span><span>${esc(c.detail)}</span></li>`;
+      }).join("");
+      const sources = (r.sources || []).map((s) =>
+        `<p class="source">· ${esc(s.label)}${s.url ? ` — <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">source</a>` : ""}</p>`).join("");
+      const lock = r.verdict === "PASS" && state === "current"
+        ? `<button type="button" class="ghost lock-btn" data-quote="${esc(id)}" data-receipt="${esc(r.receiptId)}">Lock ${esc(id)} — irreversible</button>`
+        : "";
+      return `<article class="receipt" data-quote="${esc(id)}">
+        <div class="receipt-head"><p class="receipt-id">${esc(r.receiptId)} · ${esc(r.quoteId)} · ${esc(r.supplier)}</p>${badge(r.verdict)}${state === "lapsed" ? '<span class="badge badge-lapsed">LAPSED</span>' : ""}</div>
+        <p class="receipt-numbers">landed <strong>${r.landed === null || r.landed === undefined ? "—" : esc(r.landed)}</strong> ${esc(r.currency || "USD")}/${esc(r.unit || "kg")} · unit ${esc(r.unitPrice)} · flip ${r.flipPct === null || r.flipPct === undefined ? "—" : esc(r.flipPct) + "%"} · desk v${esc(r.deskVersion)}</p>
+        ${rangeSlack(r) ? `<p class="receipt-slack">${rangeSlack(r)}</p>` : ""}
+        <ul class="checks">${checks}</ul>
+        <div class="sources"><p class="sources-title">Sources</p>${sources}</div>
+        <p class="issued" title="${esc(r.issuedAt)}">issued ${esc(fmtUtc(r.issuedAt))}</p>
+        ${validityLine(r)}
+        <div class="receipt-actions">
+          <button type="button" class="ghost copy-btn" data-quote="${esc(id)}">Copy the message to send</button>
+          ${lock}
+        </div>
+      </article>`;
+    }).join("");
+    receiptList.querySelectorAll(".lock-btn").forEach((btn) => {
+      btn.addEventListener("click", () => confirmLock(btn.dataset.quote, btn.dataset.receipt));
+    });
+    receiptList.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const r = page.results[btn.dataset.quote];
+        if (r) copyText(supplierMessage(r, { verifyUrl: verifyUrl() }));
+      });
+    });
+  }
+  if (orderBox) {
+    const o = page.order;
+    orderBox.innerHTML = o ? `<div class="receipt">
+      <div class="receipt-head"><p class="receipt-id">${esc(o.orderId)} · locked purchase intent</p>${badge("PASS")}</div>
+      <p class="receipt-numbers">${esc(o.quoteId)} · ${esc(o.supplier)} · landed <strong>${esc(o.landed)}</strong> ${esc(o.currency)}/kg · receipt ${esc(o.receiptId)} · desk v${esc(o.deskVersion)} · ${esc(o.lockedAt)}</p>
+    </div>` : "";
+  }
+  renderLedger();
+}
+
+/**
+ * What this band's width is worth in money, stated on the receipt.
+ *
+ * A PASS is not a fair price: it is a position inside a range, and the range has a width. On the
+ * buyer's own lot that width is a number of dollars, which is the number they actually sign off.
+ * Rendered only when the band carries a median; nothing is guessed.
+ */
+function rangeSlack(r) {
+  const band = r.band || {};
+  if (!(band.median > 0) || !(band.high > band.median)) return "";
+  const pct = Math.round((band.high / band.median - 1) * 100);
+  const qty = r.qty || {};
+  const kg = qty.unit === "t" ? qty.value * 1000 : qty.unit === "kg" ? qty.value : null;
+  const money = kg ? Math.round(kg * (band.high - band.median)) : null;
+  const lot = money === null ? "" : ` — about ${money.toLocaleString("en-US")} USD on this ${qty.unit === "t" ? `${qty.value} t` : `${qty.value} kg`} load`;
+  return `This range's top sits +${pct}% over its own median${lot}. That width is what a PASS leaves open; it is stated, not removed.`;
+}
+
+/** The ledger panel: how many entries, when, and whether the chain still recomputes. */
+function renderLedger() {
+  if (!ledgerBox) return;
+  const entries = ledger.entries;
+  if (!entries.length) {
+    ledgerBox.innerHTML = '<p class="note">No entries yet. Every settlement is appended here, in this browser only, and each entry hashes the one before it.</p>';
+  } else {
+    const first = entries[0];
+    const last = entries[entries.length - 1];
+    ledgerBox.innerHTML = `<ol class="ledger-list">${entries.slice(-5).reverse().map((e) => `
+      <li><span class="ledger-seq">${esc(e.seq)}</span>
+        <span class="ledger-id">${esc(e.receiptId)} · ${esc(e.quoteId)}</span>
+        <span class="ledger-verdict">${esc(e.verdict)}</span>
+        <span class="ledger-landed">${e.landed === null ? "—" : esc(e.landed)}</span>
+        <code class="ledger-hash" title="${esc(e.hash)}">${esc(String(e.hash).slice(0, 10))}</code>
+        <span class="ledger-time">${esc(fmtShort(e.issuedAt))}</span>
+      </li>`).join("")}</ol>
+      <p class="note">${entries.length} ${entries.length === 1 ? "entry" : "entries"} · first ${esc(fmtShort(first.issuedAt))} · last ${esc(fmtShort(last.issuedAt))} · last hash <code>${esc(String(last.hash).slice(0, 12))}</code></p>
+      <div class="anchor-row">
+        <p class="note"><strong>A public date for this ledger.</strong> Your entries never leave this browser; only the last hash can. Send the line below to the desk and the next sealed day lists it, which fixes the moment this ledger existed in a file neither you nor the desk can rewrite afterwards.</p>
+        <button type="button" class="ghost" id="anchor-copy">Copy the anchor line</button>
+        <code class="anchor-head" id="anchor-head">${esc(String(last.hash))}</code>
+      </div>`;
+  }
+  const anchorBtn = $("anchor-copy");
+  if (anchorBtn && entries.length) {
+    const last = entries[entries.length - 1];
+    anchorBtn.addEventListener("click", () => {
+      const line = `ANCHOR head=${last.hash} entries=${entries.length}`;
+      copyAny(line, () => showNotice("Anchor line copied",
+        "Send it to the desk with the channel in README; the next sealed day lists the head, and from then on the file you hold has a public date."));
+    });
+  }
+
+  if (ledgerStatus) {
+    ledgerStatus.textContent = "Checking the chain…";
+    ledger.verify().then((res) => {
+      ledgerStatus.textContent = res.ok
+        ? (res.count ? `Chain intact: ${res.count} ${res.count === 1 ? "entry" : "entries"}, recomputed from genesis.` : "Nothing to verify yet.")
+        : `Chain broken at entry ${res.index}: ${res.reason}.`;
+      ledgerStatus.classList.toggle("is-broken", !res.ok);
+    }).catch(() => {
+      ledgerStatus.textContent = "This browser cannot compute SHA-256, so the chain cannot be shown here.";
+    });
+  }
+}
+
+function copyText(text) {
+  copyAny(text, () => showNotice("Message copied", "Paste it into the conversation with the supplier. It states the range, the receipt and where to check it."));
+}
+
+/** Copy, and fall back to a dialog when the clipboard is unavailable (http, old browser, refusal). */
+function copyAny(text, done) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => showText(text));
+    return;
+  }
+  showText(text);
+}
+
+/** Clipboard refused (or no secure context): still hand over the text. */
+function showText(text) {
+  const dlg = document.createElement("dialog");
+  dlg.className = "assistant-review";
+  const h = document.createElement("h2");
+  h.textContent = "Copy this message";
+  const area = document.createElement("textarea");
+  area.readOnly = true;
+  area.rows = 10;
+  area.className = "copy-area";
+  area.value = text;
+  const ok = document.createElement("button");
+  ok.type = "button";
+  ok.textContent = "Close";
+  dlg.append(h, area, ok);
+  document.body.appendChild(dlg);
+  dlg.showModal();
+  area.focus();
+  area.select();
+  ok.addEventListener("click", () => { dlg.close(); dlg.remove(); });
+  dlg.addEventListener("close", () => dlg.remove());
+}
+
+function showNotice(title, sentence) {
+  const dlg = document.createElement("dialog");
+  dlg.className = "assistant-review";
+  dlg.innerHTML = `<h2>${esc(title)}</h2><p>${esc(sentence)}</p><button type="button" class="notice-ok">OK</button>`;
+  document.body.appendChild(dlg);
+  dlg.showModal();
+  // Remove on the button itself as well as on close: close events can be queued, and a
+  // hidden leftover <dialog> would accumulate across repeated refusals.
+  dlg.querySelector(".notice-ok").addEventListener("click", () => { dlg.close(); dlg.remove(); });
+  dlg.addEventListener("close", () => dlg.remove());
+}
+
+function confirmLock(quoteId, receiptId) {
+  const check = page.checkOrder({ quoteId, receiptId });
+  if (!check.ok) { showNotice("Cannot lock this price", check.reason); return; }
+  const dlg = document.createElement("dialog");
+  dlg.className = "assistant-review";
+  dlg.innerHTML = `
+    <h2>Lock this price?</h2>
+    <p>This writes a purchase intent that carries the receipt, and it cannot be undone. The receipt is current now; once it lapses, the intent is the record, not the check.</p>
+    <dl>
+      <dt>Supplier</dt><dd>${esc(check.quote)}</dd>
+      <dt>Landed price</dt><dd>${esc(check.landed)} USD per kg</dd>
+      <dt>Receipt</dt><dd>${esc(check.receipt)}</dd>
+      <dt>Verdict</dt><dd>${esc(check.verdict)}</dd>
+      <dt>Sources</dt><dd>${esc(check.sources)}</dd>
+    </dl>
+    <details><summary>Technical details</summary><pre>${esc(JSON.stringify({ quoteId, receiptId, expectedVersion: page.version }, null, 2))}</pre></details>
+    <button type="button" class="lock-confirm">Lock the price</button>
+    <button type="button" class="assistant-decline lock-decline">Don't lock</button>`;
+  document.body.appendChild(dlg);
+  dlg.showModal();
+  dlg.querySelector(".lock-decline").addEventListener("click", () => { dlg.close("decline"); dlg.remove(); });
+  dlg.querySelector(".lock-confirm").addEventListener("click", () => {
+    const res = page.lockOrder({ quoteId, receiptId, expectedVersion: page.version });
+    dlg.close("confirm");
+    dlg.remove();
+    if (!res.ok) showNotice("Lock refused", res.reason);
+    renderReceipts();
+  });
+  dlg.addEventListener("close", () => dlg.remove());
+}
+
+// Wire the settle bar. Every settlement is also written to the local ledger: the page keeps
+// the buyer's own record, not only the latest answer.
+if (settleBar) {
+  for (const q of page.data.quotes) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ghost";
+    b.textContent = `Settle ${q.id}`;
+    b.addEventListener("click", async () => {
+      const res = page.settle(q.id);
+      if (res.ok) await ledger.add(res.receipt);
+      renderReceipts();
+    });
+    settleBar.appendChild(b);
+  }
+}
+if (ceilSet) ceilSet.addEventListener("click", () => {
+  const r = page.setCeiling(ceilInput.value);
+  if (r.ok && ceilInput) ceilInput.value = "";
+  renderCeiling();
+  renderReceipts();
+});
+if (ceilClear) ceilClear.addEventListener("click", () => {
+  page.setCeiling(null);
+  if (ceilInput) ceilInput.value = "";
+  renderCeiling();
+  renderReceipts();
+});
+if (ownSettle) ownSettle.addEventListener("click", async () => {
+  const res = page.settleCustom({
+    unitPrice: ownUnit ? ownUnit.value : "",
+    freight: ownFreight ? ownFreight.value : "",
+    coldChain: ownCold ? ownCold.value : "",
+    certificate: Boolean(ownCert && ownCert.checked),
+  });
+  if (!res.ok) {
+    if (ownStatus) ownStatus.textContent = res.reason;
+    return;
+  }
+  await ledger.add(res.receipt);
+  if (ownStatus) {
+    ownStatus.textContent = `${res.receipt.receiptId} · ${res.receipt.quoteId} · ${res.receipt.verdict}`
+      + `${res.receipt.landed === null ? "" : ` · landed ${res.receipt.landed}`} — the receipt is below and in your ledger.`;
+  }
+  renderReceipts();
+});
+if (ledgerExport) ledgerExport.addEventListener("click", () => {
+  const doc = ledger.exportDoc({
+    item: page.data.item,
+    month: page.data.month,
+    market: page.data.market,
+    asOf: page.data.asOf,
+  });
+  const blob = new Blob([JSON.stringify(doc, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "oneload-decision-ledger.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+/** Receipts settled before the ledger existed are carried over once, in issue order. */
+async function backfill() {
+  if (ledger.entries.length) return;
+  const receipts = Object.values(page.results || {}).filter((r) => r && r.receiptId);
+  if (!receipts.length) return;
+  receipts.sort((a, b) => String(a.issuedAt).localeCompare(String(b.issuedAt)));
+  for (const receipt of receipts) {
+    // eslint-disable-next-line no-await-in-loop
+    await ledger.add(receipt);
+  }
+  renderLedger();
+}
+
+renderCeiling();
+renderReceipts();
+backfill();
+
+// The assistant's site actions call the same page methods; re-render whenever the
+// monotonic desk version changes (settle / lock / ceiling all bump it).
+let lastVersion = page.version;
+setInterval(() => {
+  if (page.version !== lastVersion) {
+    lastVersion = page.version;
+    renderCeiling();
+    renderReceipts();
+  }
+}, 500);

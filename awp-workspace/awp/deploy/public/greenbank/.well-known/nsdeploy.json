@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "greenbank_supply",
+      "front_man": "greenbank_supply",
+      "aliases": [
+        "greenbank_supply"
+      ],
+      "url": "greenbank_supply"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

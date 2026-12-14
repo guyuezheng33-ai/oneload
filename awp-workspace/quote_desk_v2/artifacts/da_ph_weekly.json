@@ -1,0 +1,903 @@
+{
+  "source": "DA Bantay Presyo, Weekly Average Prices, NCR retail",
+  "commodity": "Tomato (first Tomato line in the weekly table)",
+  "unit": "PHP per kg",
+  "weeks": 70,
+  "rows": [
+    {
+      "week_end": "2023-09-11",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-September-11-15-2023.pdf"
+    },
+    {
+      "week_end": "2023-09-18",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-September-18-22-2023.pdf"
+    },
+    {
+      "week_end": "2023-09-25",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-September-25-29-2023.pdf"
+    },
+    {
+      "week_end": "2023-10-02",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-October-2-6-2023.pdf"
+    },
+    {
+      "week_end": "2023-10-09",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-October-9-13-2023.pdf"
+    },
+    {
+      "week_end": "2023-10-16",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-October-16-20-2023.pdf"
+    },
+    {
+      "week_end": "2023-10-23",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-October-23-27-2023.pdf"
+    },
+    {
+      "week_end": "2023-11-03",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-October-30-November-3-2023.pdf"
+    },
+    {
+      "week_end": "2023-11-06",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-November-6-10-2023.pdf"
+    },
+    {
+      "week_end": "2023-11-13",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-November-13-17-2023.pdf"
+    },
+    {
+      "week_end": "2023-11-20",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-November-20-24-2023.pdf"
+    },
+    {
+      "week_end": "2023-12-01",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-November-27-December-1-2023.pdf"
+    },
+    {
+      "week_end": "2023-12-04",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-4-8-2023.pdf"
+    },
+    {
+      "week_end": "2023-12-11",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-11-15-2023.pdf"
+    },
+    {
+      "week_end": "2023-12-18",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-18-22-2023.pdf"
+    },
+    {
+      "week_end": "2023-12-25",
+      "php_per_kg": 69.86,
+      "pdf": "Weekly-Average-Prices-December-25-29-2023.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 69.86"
+    },
+    {
+      "week_end": "2024-01-01",
+      "php_per_kg": 71.62,
+      "pdf": "Weekly-Average-Prices-January-1-5-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 71.62"
+    },
+    {
+      "week_end": "2024-01-08",
+      "php_per_kg": 68.0,
+      "pdf": "Weekly-Average-Prices-January-8-12-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 68.00"
+    },
+    {
+      "week_end": "2024-01-15",
+      "php_per_kg": 77.09,
+      "pdf": "Weekly-Average-Prices-January-15-19-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 77.09"
+    },
+    {
+      "week_end": "2024-01-22",
+      "php_per_kg": 116.98,
+      "pdf": "Weekly-Average-Prices-January-22-26-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 116.98"
+    },
+    {
+      "week_end": "2024-02-02",
+      "php_per_kg": 123.64,
+      "pdf": "Weekly-Average-Prices-January-29-February-2-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 123.64"
+    },
+    {
+      "week_end": "2024-02-05",
+      "php_per_kg": 122.42,
+      "pdf": "Weekly-Average-Prices-February-5-9-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 122.42"
+    },
+    {
+      "week_end": "2024-02-12",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-February-12-16-2024.pdf"
+    },
+    {
+      "week_end": "2024-02-19",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-February-19-23-2024.pdf"
+    },
+    {
+      "week_end": "2024-03-01",
+      "php_per_kg": 94.26,
+      "pdf": "Weekly-Average-Prices-February-26-March-1-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 94.26"
+    },
+    {
+      "week_end": "2024-03-04",
+      "php_per_kg": 81.99,
+      "pdf": "Weekly-Average-Prices-March-4-8-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 81.99"
+    },
+    {
+      "week_end": "2024-03-11",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-11-15-2024.pdf"
+    },
+    {
+      "week_end": "2024-03-18",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-18-22-2024.pdf"
+    },
+    {
+      "week_end": "2024-03-25",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-25-27-2024.pdf"
+    },
+    {
+      "week_end": "2024-04-01",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-April-1-5-2024.pdf"
+    },
+    {
+      "week_end": "2024-04-08",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-April-8-12-2024.pdf"
+    },
+    {
+      "week_end": "2024-04-15",
+      "php_per_kg": 62.48,
+      "pdf": "Weekly-Average-Prices-April-15-20-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 62.48"
+    },
+    {
+      "week_end": "2024-04-22",
+      "php_per_kg": 64.45,
+      "pdf": "Weekly-Average-Prices-April-22-27-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 64.45"
+    },
+    {
+      "week_end": "2024-05-04",
+      "php_per_kg": 63.56,
+      "pdf": "Weekly-Average-Prices-April-29-May-4-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 63.56"
+    },
+    {
+      "week_end": "2024-05-06",
+      "php_per_kg": 63.37,
+      "pdf": "Weekly-Average-Prices-May-6-11-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 63.37"
+    },
+    {
+      "week_end": "2024-05-13",
+      "php_per_kg": 62.87,
+      "pdf": "Weekly-Average-Prices-May-13-18-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 62.87"
+    },
+    {
+      "week_end": "2024-05-20",
+      "php_per_kg": 73.18,
+      "pdf": "Weekly-Average-Prices-May-20-25-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 73.18"
+    },
+    {
+      "week_end": "2024-06-10",
+      "php_per_kg": 81.88,
+      "pdf": "Weekly-Average-Prices-June-10-15-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 81.88"
+    },
+    {
+      "week_end": "2024-06-17",
+      "php_per_kg": 107.67,
+      "pdf": "Weekly-Average-Prices-June-17-22-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 107.67"
+    },
+    {
+      "week_end": "2024-06-24",
+      "php_per_kg": 129.73,
+      "pdf": "Weekly-Average-Prices-June-24-29-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 129.73"
+    },
+    {
+      "week_end": "2024-07-01",
+      "php_per_kg": 159.91,
+      "pdf": "Weekly-Average-Prices-July-1-6-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 159.91"
+    },
+    {
+      "week_end": "2024-07-08",
+      "php_per_kg": 177.4,
+      "pdf": "Weekly-Average-Prices-July-8-13-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 177.40"
+    },
+    {
+      "week_end": "2024-07-15",
+      "php_per_kg": 189.39,
+      "pdf": "Weekly-Average-Prices-July-15-20-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 189.39"
+    },
+    {
+      "week_end": "2024-07-22",
+      "php_per_kg": 180.58,
+      "pdf": "Weekly-Average-Prices-July-22-27-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 180.58"
+    },
+    {
+      "week_end": "2024-08-03",
+      "php_per_kg": 175.86,
+      "pdf": "Weekly-Average-Prices-July-29-August-3-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 175.86"
+    },
+    {
+      "week_end": "2024-08-05",
+      "php_per_kg": 127.07,
+      "pdf": "Weekly-Average-Prices-August-5-10-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 127.07"
+    },
+    {
+      "week_end": "2024-08-12",
+      "php_per_kg": 88.92,
+      "pdf": "Weekly-Average-Prices-August-12-17-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 88.92"
+    },
+    {
+      "week_end": "2024-08-19",
+      "php_per_kg": 82.32,
+      "pdf": "Weekly-Average-Prices-August-19-24-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 82.32"
+    },
+    {
+      "week_end": "2024-08-26",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-August-26-31-2024.pdf"
+    },
+    {
+      "week_end": "2024-09-02",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-September-2-7-2024.pdf"
+    },
+    {
+      "week_end": "2024-09-09",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-September-9-14-2024.pdf"
+    },
+    {
+      "week_end": "2024-09-16",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-September-16-21-2024.pdf"
+    },
+    {
+      "week_end": "2024-09-23",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-September-23-28-2024.pdf"
+    },
+    {
+      "week_end": "2024-10-05",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-September-30-October-5-2024.pdf"
+    },
+    {
+      "week_end": "2024-10-07",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-October-7-12-2024.pdf"
+    },
+    {
+      "week_end": "2024-10-14",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-October-14-19-2024.pdf"
+    },
+    {
+      "week_end": "2024-10-21",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-October-21-26-2024.pdf"
+    },
+    {
+      "week_end": "2024-11-02",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-October-28-November-2-2024.pdf"
+    },
+    {
+      "week_end": "2024-11-04",
+      "php_per_kg": 155.47,
+      "pdf": "Weekly-Average-Prices-November-4-9-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 155.47"
+    },
+    {
+      "week_end": "2024-11-11",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-November-11-16-2024.pdf"
+    },
+    {
+      "week_end": "2024-11-18",
+      "php_per_kg": 190.96,
+      "pdf": "Weekly-Average-Prices-November-18-23-2024.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 190.96"
+    },
+    {
+      "week_end": "2024-11-25",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-November-25-30-2024.pdf"
+    },
+    {
+      "week_end": "2024-12-02",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-2-7-2024.pdf"
+    },
+    {
+      "week_end": "2024-12-09",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-9-14-2024.pdf"
+    },
+    {
+      "week_end": "2024-12-16",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-16-21-2024.pdf"
+    },
+    {
+      "week_end": "2024-12-23",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-23-28-2024.pdf"
+    },
+    {
+      "week_end": "2025-01-04",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-30-2024-January-4-2025.pdf"
+    },
+    {
+      "week_end": "2025-01-06",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-January-6-11-2025.pdf"
+    },
+    {
+      "week_end": "2025-01-13",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-January-13-18-2025.pdf"
+    },
+    {
+      "week_end": "2025-01-20",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-January-20-25-2025.pdf"
+    },
+    {
+      "week_end": "2025-02-01",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-January-27-February-1-2025.pdf"
+    },
+    {
+      "week_end": "2025-02-03",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-February-3-8-2025.pdf"
+    },
+    {
+      "week_end": "2025-02-10",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-February-10-15-2025.pdf"
+    },
+    {
+      "week_end": "2025-02-17",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-February-17-22-2025.pdf"
+    },
+    {
+      "week_end": "2025-03-01",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-February-24-March-1-2025.pdf"
+    },
+    {
+      "week_end": "2025-03-03",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-3-8-2025.pdf"
+    },
+    {
+      "week_end": "2025-03-10",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-10-15-2025.pdf"
+    },
+    {
+      "week_end": "2025-03-17",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-17-22-2025.pdf"
+    },
+    {
+      "week_end": "2025-03-24",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-24-29-2025.pdf"
+    },
+    {
+      "week_end": "2025-04-05",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-31-April-5-2025.pdf"
+    },
+    {
+      "week_end": "2025-04-07",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-April-7-12-2025.pdf"
+    },
+    {
+      "week_end": "2025-04-14",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-April-14-16-2025.pdf"
+    },
+    {
+      "week_end": "2025-04-21",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-April-21-26-2025.pdf"
+    },
+    {
+      "week_end": "2025-05-03",
+      "php_per_kg": 66.97,
+      "pdf": "Weekly-Average-Prices-April-28-May-3-2025.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 66.97"
+    },
+    {
+      "week_end": "2025-05-05",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-May-5-10-2025.pdf"
+    },
+    {
+      "week_end": "2025-05-12",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-May-12-17-2025.pdf"
+    },
+    {
+      "week_end": "2025-05-19",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-May-19-24-2025.pdf"
+    },
+    {
+      "week_end": "2025-05-26",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-May-26-31-2025.pdf"
+    },
+    {
+      "week_end": "2025-06-02",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-June-2-7-2025.pdf"
+    },
+    {
+      "week_end": "2025-06-09",
+      "php_per_kg": 70.02,
+      "pdf": "Weekly-Average-Prices-June-9-14-2025.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 70.02"
+    },
+    {
+      "week_end": "2025-06-16",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-June-16-21-2025.pdf"
+    },
+    {
+      "week_end": "2025-06-23",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-June-23-28-2025.pdf"
+    },
+    {
+      "week_end": "2025-07-05",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-June-30-July-5-2025.pdf"
+    },
+    {
+      "week_end": "2025-07-07",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-July-7-12-2025.pdf"
+    },
+    {
+      "week_end": "2025-07-14",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-July-14-19-2025.pdf"
+    },
+    {
+      "week_end": "2025-07-21",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-July-21-26-2025.pdf"
+    },
+    {
+      "week_end": "2025-08-02",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-July-28-August-2-2025.pdf"
+    },
+    {
+      "week_end": "2025-08-04",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-August-4-9-2025.pdf"
+    },
+    {
+      "week_end": "2025-08-11",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-August-11-16-2025.pdf"
+    },
+    {
+      "week_end": "2025-08-18",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-August-18-23-2025.pdf"
+    },
+    {
+      "week_end": "2025-08-25",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-August-25-30-2025.pdf"
+    },
+    {
+      "week_end": "2025-09-01",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-September-1-6-2025.pdf"
+    },
+    {
+      "week_end": "2025-09-08",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-September-8-13-2025.pdf"
+    },
+    {
+      "week_end": "2025-09-15",
+      "php_per_kg": 121.33,
+      "pdf": "Weekly-Average-Prices-September-15-20-2025.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 121.33"
+    },
+    {
+      "week_end": "2025-09-22",
+      "php_per_kg": 165.29,
+      "pdf": "Weekly-Average-Prices-September-22-27-2025.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 165.29"
+    },
+    {
+      "week_end": "2025-10-04",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-September-29-October-4-2025.pdf"
+    },
+    {
+      "week_end": "2025-10-06",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-October-6-11-2025.pdf"
+    },
+    {
+      "week_end": "2025-10-13",
+      "php_per_kg": 132.36,
+      "pdf": "Weekly-Average-Prices-October-13-18-2025.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 132.36"
+    },
+    {
+      "week_end": "2025-10-20",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-October-20-25-2025.pdf"
+    },
+    {
+      "week_end": "2025-11-01",
+      "php_per_kg": 120.36,
+      "pdf": "Weekly-Average-Prices-October-27-November-1-2025.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 120.36"
+    },
+    {
+      "week_end": "2025-11-03",
+      "php_per_kg": 114.41,
+      "pdf": "Weekly-Average-Prices-November-3-8-2025.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 114.41"
+    },
+    {
+      "week_end": "2025-11-10",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-November-10-15-2025.pdf"
+    },
+    {
+      "week_end": "2025-11-17",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-November-17-22-2025.pdf"
+    },
+    {
+      "week_end": "2025-11-24",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-November-24-29-2025.pdf"
+    },
+    {
+      "week_end": "2025-12-01",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-1-6-2025.pdf"
+    },
+    {
+      "week_end": "2025-12-08",
+      "php_per_kg": 139.29,
+      "pdf": "Weekly-Average-Prices-December-8-13-2025.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 139.29"
+    },
+    {
+      "week_end": "2025-12-15",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-15-20-2025.pdf"
+    },
+    {
+      "week_end": "2025-12-22",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-22-27-2025.pdf"
+    },
+    {
+      "week_end": "2026-01-03",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-December-29-2025-January-3-2026.pdf"
+    },
+    {
+      "week_end": "2026-01-05",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-January-5-10-2026.pdf"
+    },
+    {
+      "week_end": "2026-01-12",
+      "php_per_kg": 161.5,
+      "pdf": "Weekly-Average-Prices-January-12-17-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 161.50"
+    },
+    {
+      "week_end": "2026-01-19",
+      "php_per_kg": 126.63,
+      "pdf": "Weekly-Average-Prices-January-19-24-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 126.63"
+    },
+    {
+      "week_end": "2026-02-02",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-February-2-7-2026.pdf"
+    },
+    {
+      "week_end": "2026-02-09",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-February-9-14-2026.pdf"
+    },
+    {
+      "week_end": "2026-02-16",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-February-16-21-2026.pdf"
+    },
+    {
+      "week_end": "2026-02-23",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-February-23-28-2026.pdf"
+    },
+    {
+      "week_end": "2026-03-02",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-2-7-2026.pdf"
+    },
+    {
+      "week_end": "2026-03-09",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-9-14-2026.pdf"
+    },
+    {
+      "week_end": "2026-03-16",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-16-21-2026.pdf"
+    },
+    {
+      "week_end": "2026-03-23",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-23-28-2026.pdf"
+    },
+    {
+      "week_end": "2026-04-04",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-March-30-April-4-2026.pdf"
+    },
+    {
+      "week_end": "2026-04-06",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-April-6-11-2026.pdf"
+    },
+    {
+      "week_end": "2026-04-13",
+      "php_per_kg": null,
+      "pdf": "Weekly-Average-Prices-April-13-18-2026.pdf"
+    },
+    {
+      "week_end": "2026-04-20",
+      "php_per_kg": 62.82,
+      "pdf": "Weekly-Average-Prices-April-20-25-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 62.82"
+    },
+    {
+      "week_end": "2026-05-02",
+      "php_per_kg": 62.73,
+      "pdf": "Weekly-Average-Prices-April-27-May-2-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 62.73"
+    },
+    {
+      "week_end": "2026-05-04",
+      "php_per_kg": 62.61,
+      "pdf": "Weekly-Average-Prices-May-4-9-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 62.61"
+    },
+    {
+      "week_end": "2026-05-11",
+      "php_per_kg": 62.24,
+      "pdf": "Weekly-Average-Prices-May-11-16-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 62.24"
+    },
+    {
+      "week_end": "2026-05-18",
+      "php_per_kg": 63.92,
+      "pdf": "Weekly-Average-Prices-May-18-23-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 63.92"
+    },
+    {
+      "week_end": "2026-05-25",
+      "php_per_kg": 67.38,
+      "pdf": "Weekly-Average-Prices-May-25-30-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 67.38"
+    },
+    {
+      "week_end": "2026-06-01",
+      "php_per_kg": 67.67,
+      "pdf": "Weekly-Average-Prices-June-1-6-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 67.67"
+    },
+    {
+      "week_end": "2026-06-08",
+      "php_per_kg": 70.01,
+      "pdf": "Weekly-Average-Prices-June-8-13-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 70.01"
+    },
+    {
+      "week_end": "2026-06-15",
+      "php_per_kg": 71.85,
+      "pdf": "Weekly-Average-Prices-June-15-20-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 71.85"
+    },
+    {
+      "week_end": "2026-06-22",
+      "php_per_kg": 72.51,
+      "pdf": "Weekly-Average-Prices-June-22-27-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 72.51"
+    },
+    {
+      "week_end": "2026-07-05",
+      "php_per_kg": 82.12,
+      "pdf": "Weekly-Average-Prices-June-29-July-5-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 82.12"
+    },
+    {
+      "week_end": "2026-07-06",
+      "php_per_kg": 118.95,
+      "pdf": "Weekly-Average-Prices-July-6-12-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 118.95"
+    },
+    {
+      "week_end": "2026-07-13",
+      "php_per_kg": 116.38,
+      "pdf": "Weekly-Average-Prices-July-13-19-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 116.38"
+    },
+    {
+      "week_end": "2026-07-20",
+      "php_per_kg": 118.16,
+      "pdf": "Weekly-Average-Prices-July-20-26-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 118.16"
+    },
+    {
+      "week_end": "2026-08-02",
+      "php_per_kg": 112.0,
+      "pdf": "Weekly-Average-Prices-July-27-August-2-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 112.00"
+    },
+    {
+      "week_end": "2026-08-03",
+      "php_per_kg": 107.92,
+      "pdf": "Weekly-Average-Prices-August-3-9-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 107.92"
+    },
+    {
+      "week_end": "2026-08-10",
+      "php_per_kg": 115.89,
+      "pdf": "Weekly-Average-Prices-August-10-16-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 115.89"
+    },
+    {
+      "week_end": "2026-08-17",
+      "php_per_kg": 112.8,
+      "pdf": "Weekly-Average-Prices-August-17-23-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 112.80"
+    },
+    {
+      "week_end": "2026-08-24",
+      "php_per_kg": 105.03,
+      "pdf": "Weekly-Average-Prices-August-24-30-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 105.03"
+    },
+    {
+      "week_end": "2026-09-06",
+      "php_per_kg": 108.5,
+      "pdf": "Weekly-Average-Prices-August-31-September-6-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 108.50"
+    },
+    {
+      "week_end": "2026-09-07",
+      "php_per_kg": 116.62,
+      "pdf": "Weekly-Average-Prices-September-7-13-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 116.62"
+    },
+    {
+      "week_end": "2026-09-14",
+      "php_per_kg": 126.74,
+      "pdf": "Weekly-Average-Prices-September-14-20-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 126.74"
+    },
+    {
+      "week_end": "2026-09-21",
+      "php_per_kg": 129.13,
+      "pdf": "Weekly-Average-Prices-September-21-27-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 129.13"
+    },
+    {
+      "week_end": "2026-10-04",
+      "php_per_kg": 121.23,
+      "pdf": "Weekly-Average-Prices-September-28-October-4-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 121.23"
+    },
+    {
+      "week_end": "2026-10-05",
+      "php_per_kg": 113.35,
+      "pdf": "Weekly-Average-Prices-October-5-11-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 113.35"
+    },
+    {
+      "week_end": "2026-10-12",
+      "php_per_kg": 106.37,
+      "pdf": "Weekly-Average-Prices-October-12-18-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 106.37"
+    },
+    {
+      "week_end": "2026-10-19",
+      "php_per_kg": 104.02,
+      "pdf": "Weekly-Average-Prices-October-19-25-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 104.02"
+    },
+    {
+      "week_end": "2026-11-01",
+      "php_per_kg": 99.58,
+      "pdf": "Weekly-Average-Prices-October-26-November-1-2026.pdf",
+      "raw_line": "Tomato 15-18 pcs/kg kg 99.58"
+    },
+    {
+      "week_end": "2026-11-09",
+      "php_per_kg": 128.56,
+      "pdf": "Weekly-Average-Prices-November-9-15-2026.pdf",
+      "raw_line": "Tomato Ripe, 15-18 pcs/kg kg 128.56"
+    },
+    {
+      "week_end": "2026-11-16",
+      "php_per_kg": 122.22,
+      "pdf": "Weekly-Average-Prices-November-16-22-2026.pdf",
+      "raw_line": "Tomato Ripe, 15-18 pcs/kg kg 122.22"
+    },
+    {
+      "week_end": "2026-11-23",
+      "php_per_kg": 107.58,
+      "pdf": "Weekly-Average-Prices-November-23-29-2026.pdf",
+      "raw_line": "Tomato Ripe, 15-18 pcs/kg kg 107.58"
+    },
+    {
+      "week_end": "2026-12-06",
+      "php_per_kg": 92.23,
+      "pdf": "Weekly-Average-Prices-November-30-December-6-2026.pdf",
+      "raw_line": "Tomato Ripe, 15-18 pcs/kg kg 92.23"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "PHL tomato retail price, November, 2024-2025",
+  "file": "data/bands.js",
+  "nature": "real",
+  "publisher": "World Food Programme VAM, distributed via HDX",
+  "source": "https://data.humdata.org/dataset/global-wfp-food-prices",
+  "resource": "wfp_food_prices_global_2024.csv, wfp_food_prices_global_2025.csv (filtered to countryiso3=PHL, commodity=Tomatoes, unit=KG, pricetype=Retail, usdprice>0, month=11)",
+  "license": "CC BY 4.0",
+  "accessed": "2026-11-21",
+  "sha256": "a01268a73130621bdb374ae7a2d4228e0157fb25a4b7f059731b8c4611217dda",
+  "inputs": [
+    {
+      "file": "wfp_food_prices_global_2024.csv",
+      "bytes": 60730512,
+      "rows_used": 888
+    },
+    {
+      "file": "wfp_food_prices_global_2025.csv",
+      "bytes": 59518085,
+      "rows_used": 902
+    }
+  ],
+  "unit": "USD per kg, retail, in-country",
+  "geography": "Philippines, pooled nationally",
+  "window": "November 2024 and November 2025",
+  "samples": 120,
+  "markets": { "fitted": 61, "total": 76 },
+  "method": "type-7 quantiles at the 10th and 90th percentile; median with a 2000-resample bootstrap 95% CI (seed 42); out-of-sample check on a market-level 80/20 split (seed 42)",
+  "estimate": { "low": 1.32, "high": 2.47, "median": 1.84, "ci_low": 1.76, "ci_high": 1.97 },
+  "out_of_sample": { "markets": 30, "inside": 23, "coverage_pct": 76.7 },
+  "season": { "month": 11, "median_index": 1.19, "label": "peak" },
+  "coverage_gaps": [
+    "Not a regional band: 17 regions had 2 to 14 November observations each, too few to fit one band per region, so the band is pooled nationally and the page says so.",
+    "Retail price in the origin country, not a landed cost: freight and cold chain are outside this dataset, which is why the desk compares unit price against the band and prints landed as arithmetic only.",
+    "Only tomatoes: no substitution good is modelled, so the band cannot be used to argue a substitute is cheaper.",
+    "One month: the band says nothing about a price held from another season; a quote that claims a held price is a claim, not a measurement."
+  ],
+  "caveat": "Retail prices from WFP VAM market surveys in the Philippines; they are not a contract price and not a landed cost. The out-of-sample coverage is 76.7 percent, printed on every receipt.",
+  "bias_and_validity": {
+    "look_ahead": "None in the fit: the band uses only November 2024 and November 2025, and no observation dated after the quote. The honest risk is the opposite one — the band is up to two years older than a 2026 quote, so a quote can be inside the range and still be a stale-market price. Staleness is printed as the band window, not explained away.",
+    "survivorship": "Markets that stopped reporting drop out of later windows, and a band pooled over markets inherits that. The 80/20 split is market-level and keeps every market in exactly one half, so the 76.7 percent coverage is measured on markets that did report, not on markets that vanished.",
+    "selection": "Only tomatoes, retail, KG, month 11, positive usd price. That filter is stated in the passport so a reader can see what the band never measured: wholesale, other units, other months, other vegetables.",
+    "regional": "Pooling the country is a coverage choice forced by sample size (2 to 14 observations per region), not an assumption that regions behave alike. A regional band would be a different band, and the desk does not have one."
+  },
+  "files": [
+    {
+      "file": "observations.csv",
+      "nature": "real",
+      "sha256": "f9321143f83dfdbe10eb9661232f61c75d5a459f95b1e9e638aa5601df9c6df2",
+      "rows": 1790,
+      "source": "filtered from wfp_food_prices_global_2024.csv and _2025.csv by tools/build_bands.mjs",
+      "caveat": "Only PHL, Tomatoes, KG, Retail, actual, positive USD, any month. 1,790 rows; the eleven-month filter is applied downstream, so this table contains all months."
+    },
+    {
+      "file": "bands.js",
+      "nature": "real",
+      "sha256": "a01268a73130621bdb374ae7a2d4228e0157fb25a4b7f059731b8c4611217dda",
+      "source": "tools/build_bands.mjs",
+      "caveat": "Generated: do not hand-edit. The band is fitted on November only; the table above is the wider slice it was taken from."
+    }
+  ],
+  "regenerate": "node tools/build_bands.mjs   (incremental: unchanged sources are not re-parsed, see data/ingest-ledger.json)"
+}

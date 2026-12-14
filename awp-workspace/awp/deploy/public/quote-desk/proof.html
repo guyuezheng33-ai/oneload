@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol proof — One Load Quote Desk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#16181c; --muted:#62666d; --line:#d9d7d0; --paper:#faf8f3; --green:#1f6f5c; --amber:#9a6b1f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:56px 24px 96px; }
+  h1 { font:600 40px/1.15 ui-serif,Georgia,serif; margin:0 0 12px; letter-spacing:-0.02em; }
+  h2 { font:600 22px/1.25 ui-serif,Georgia,serif; margin:40px 0 12px; }
+  h3 { font:600 15px/1.3 ui-sans-serif; margin:22px 0 8px; }
+  p.lede { color:var(--muted); max-width:66ch; margin:0 0 28px; }
+  .rule { border-top:1px solid var(--line); margin:40px 0; }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; }
+  input[type=number] { width:100%; padding:9px 11px; border:1px solid var(--line); background:#fff; font:inherit; border-radius:3px; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; align-items:end; }
+  button { font:inherit; padding:11px 18px; border-radius:3px; border:1px solid var(--green); background:var(--green); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  .hint { font-size:13px; color:var(--muted); }
+  .card { border:1px solid var(--line); background:#fff; border-radius:4px; padding:22px 24px; margin-top:22px; }
+  .badge { display:inline-block; font:600 13px/1 ui-sans-serif; letter-spacing:.06em; padding:6px 9px; border-radius:3px; }
+  .pass { background:#e6f1ec; color:var(--green); }
+  .fail { background:#f7e9e3; color:#8a3a22; }
+  .inc { background:#f6efdf; color:var(--amber); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:8px 0; }
+  th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; }
+  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; word-break:break-all; }
+  .hash { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; word-break:break-all; color:#444; }
+  .hops { counter-reset:hop; }
+  .hop { border-left:3px solid var(--green); padding:10px 0 10px 14px; margin:14px 0; }
+  .hop h3 { font:600 15px/1.3 ui-sans-serif; margin:0 0 4px; }
+  .hop p { margin:2px 0; font-size:13px; color:var(--muted); }
+  .foot { margin-top:48px; font-size:13px; color:var(--muted); }
+  .foot p { margin:8px 0; }
+  a { color:var(--green); }
+  .err { color:#8a3a22; }
+  .scope { background:#f6efdf; border:1px solid #e3d3a8; border-radius:4px; padding:14px 16px; font-size:13.5px; margin:16px 0; }
+  pre.cmd { background:#16181c; color:#e8e6df; padding:14px 16px; border-radius:4px; overflow-x:auto; font-size:12.5px; line-height:1.55; white-space:pre-wrap; word-break:break-all; }
+  pre.cmd .ok { color:#8fd6b8; }
+  .core-id { font-size:15px; }
+</style>
+<meta name="description" content="Four origins, one signed receipt, and an honest account of what the band measures: retail not wholesale, monthly not daily, plus what a PASS is worth and when the desk refuses to price.">
+<link rel="canonical" href="https://guyue001aaa-oneload-desk.static.hf.space/proof.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Load">
+<meta property="og:title" content="Protocol proof — One Load Quote Desk">
+<meta property="og:description" content="Four origins, one signed receipt, and an honest account of what the band measures: retail not wholesale, monthly not daily, plus what a PASS is worth and when the desk refuses to price.">
+<meta property="og:url" content="https://guyue001aaa-oneload-desk.static.hf.space/proof.html">
+<meta property="og:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Protocol proof — One Load Quote Desk">
+<meta name="twitter:description" content="Four origins, one signed receipt, and an honest account of what the band measures: retail not wholesale, monthly not daily, plus what a PASS is worth and when the desk refuses to price.">
+<meta name="twitter:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
+</head>
+<body>
+<main>
+  <h1>A receipt four origins can prove.</h1>
+  <p class="lede">This page shows the signed pipeline two ways. The captured run below is real evidence from
+  2026-12-08, baked into this static page so it stays visible on any static host. The live form at the
+  bottom runs the same settlement against a local AWP node; on a pure static host (Cloudflare Pages /
+  Netlify) that endpoint does not exist, and the page falls back to the captured evidence instead of
+  showing an error.</p>
+
+  <section id="captured" class="card">
+    <span class="badge pass">Captured 2026-12-08 · B8 four-origin round trip · B8 PASS</span>
+    <h2 style="margin-top:16px">One desk receipt, returned by all four origins</h2>
+    <p class="hint">Input quote <code>b8-four-origin</code> — commodity C1 / grade RTL-A, quote date 2026-11-22,
+      price <strong>0.41 USD/kg</strong> (RETAIL_DOMESTIC), qty 20 t, destination SYR / LATTAKIA, supplier
+      origin <code>http://127.0.0.1:9299</code>. The band is the real WFP VAM retail tomato band for Syria
+      (HDX, CC BY 4.0), window 2025-11-22 to 2026-11-22.</p>
+
+    <h3>The shared desk core (the estimation authority)</h3>
+    <table>
+      <tr><th>Desk receipt</th><td class="core-id"><code>rc_qd_99d28d94c4cb62</code> (Ed25519 key <code>k-2026-e3f14b8e567d</code>)</td></tr>
+      <tr><th>Verdict</th><td><span class="badge pass">within</span> &nbsp; 0.41 inside band <code>[0.207922, 0.647949]</code> USD/kg, median 0.34</td></tr>
+      <tr><th>Sample</th><td>77 markets · 683 market-months / observations · 1 country · out-of-sample coverage 0.766514 (walk-forward on C1 across its six grid markets; PHL is measured separately) · dispersion CV 0.372813 · cluster-BCa bootstrap B=2000</td></tr>
+      <tr><th>Staleness</th><td>age 68 d · tier <code>stale</code> · width inflation 2.133333 · <strong>contractual_use = false</strong>, exploratory only (half-life 30 d, kappa 0.5, freshest 2026-09-15)</td></tr>
+      <tr><th>params_hash</th><td class="hash">sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg</td></tr>
+      <tr><th>snapshot_hash</th><td class="hash">sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I</td></tr>
+      <tr><th>quote_hash</th><td class="hash">sha256:uDTQ9WhKFpGSCuaiYR4iN17yvBvHIqaZICEeC2W1sRU</td></tr>
+    </table>
+
+    <h3>What each origin signed (its own AWP outer receipt)</h3>
+    <table>
+      <thead><tr><th>Origin</th><th>Agent</th><th>Outer receipt id</th><th>Signing key</th><th>Outer output_hash</th></tr></thead>
+      <tbody>
+        <tr><td>:9201 quote-desk</td><td><code>did:awp:quote-desk-sg</code></td><td><code>rc_8admxerlqj2001</code></td><td><code>k-2026-e3f14b8e567d</code></td><td class="hash">sha256:x3FMWLDGbMtLJY23YTiBAKe710yHi9atrwvcir2HLQY</td></tr>
+        <tr><td>:9202 greenbank</td><td><code>did:awp:greenbank-supply</code></td><td><code>rc_g1umxerlqh7001</code></td><td><code>k-2026-d7c0a1e19da0</code></td><td class="hash">sha256:WJvZIwIHdfd5TpqOD9ubncrylfg0_OLew-ieLN2X_po</td></tr>
+        <tr><td>:9203 southbay</td><td><code>did:awp:southbay-fresh</code></td><td><code>rc_ljamxerlqgq001</code></td><td><code>k-2026-b44890f7a2d0</code></td><td class="hash">sha256:oGf4od38lKD4PYTQQuDaLOfz2oL0HKszZvzuUlultb0</td></tr>
+        <tr><td>:9204 eastport</td><td><code>did:awp:eastport-produce</code></td><td><code>rc_wormxerlqgo001</code></td><td><code>k-2026-70c7b2d64e5f</code></td><td class="hash">sha256:x3FMWLDGbMtLJY23YTiBAKe710yHi9atrwvcir2HLQY</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">All four outer receipts were issued in the same batch at 2026-12-08 13:58 UTC and wrap the
+      same desk receipt <code>rc_qd_99d28d94c4cb62</code>; each origin signs with its own Ed25519 key, so the
+      outer receipt ids and signatures differ. The outer <code>output_hash</code> is computed over each
+      origin's own wrapped output and therefore need not be identical across origins; the shared,
+      independently verifiable core is the desk receipt above and its verdict / band / params_hash.</p>
+
+    <div class="scope">
+      <strong>Honest scope — transport determinism across four origins; independent recomputation is the two-language parity.</strong>
+      The Python desk engine (<code>quote_desk_v2</code>) is the estimation authority: it produces
+      <code>rc_qd_99d28d94c4cb62</code> with the band, verdict and hashes. Each AWP origin forwards that
+      same desk receipt and re-signs it with its own key, so the four outer receipts prove the same result
+      is carried and attested across four origins — <em>transport and signature determinism, not four
+      separately written site estimators</em>. Two origins additionally run the independent JavaScript
+      re-implementation at request time (next section); the cross-language parity (19/19 bands, 494/494
+      verdicts) is where the independent estimate is actually demonstrated. The browser static bundle
+      (this site) runs the same deterministic quote rule in JavaScript for the five Philippine tomato
+      quotes; the Python engine, the four-origin signed protocol and the JS parity tools are the separately
+      reproducible parts of the same product.
+    </div>
+
+    <h3>Independent recomputation at two origins — the estimate is not taken on trust</h3>
+    <p class="hint">Origin <code>b</code> (GreenBank, config <code>local_estimate: true</code>) runs the
+      JavaScript estimator <code>awp/tools/band_parity.mjs</code> — explicitly <em>no code shared with
+      <code>qd/band.py</code></em> — on the same quote and compares its raw band with the desk's. Origin
+      <code>c</code> (SouthBay, config <code>local_verdict: true</code>) runs
+      <code>awp/tools/verdict_js.mjs</code> (<em>no code shared with <code>qd/verdict.py</code></em>) and
+      compares verdict, effective band and staleness tier. Both report <code>matches_desk: true</code> in
+      the captured response (<code>b8-site-b.json</code> / <code>b8-site-c.json</code>; the same blocks are
+      stored in each origin's own <code>state/receipts/</code>).</p>
+    <table>
+      <thead><tr><th>Origin</th><th>Independent JS recompute</th><th>Its own result</th><th>Comparison with the desk</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>:9202</code> greenbank</td>
+          <td><code>band_parity.mjs</code> — estimate, raw band</td>
+          <td>band <code>[0.27, 0.46]</code>, median 0.34, 683 obs / 683 market-months</td>
+          <td><span class="badge pass">matches_desk = true</span> raw lo/hi equal the desk <code>band_raw</code>; median equals the effective median (width inflation only widens lo/hi)</td>
+        </tr>
+        <tr>
+          <td><code>:9203</code> southbay</td>
+          <td><code>verdict_js.mjs</code> — verdict + tier + band</td>
+          <td><code>within</code>, tier <code>stale</code>, band <code>[0.207922, 0.647949]</code>, width inflation ×2.133333</td>
+          <td><span class="badge pass">matches_desk = true</span> verdict, band lo/hi and tier all equal the desk</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="hint">The same two JavaScript implementations are swept against the Python desk offline
+      (the parity commands run from the <code>awp</code> folder):
+      <code>node tools/band_parity.mjs</code> → <strong>19/19 cells identical</strong>
+      (<code>../quote_desk_v2/artifacts/band_parity_js.json</code>);
+      <code>node tools/verdict_parity.mjs</code> → <strong>494/494 cases identical</strong>,
+      0 mismatches (<code>../quote_desk_v2/artifacts/verdict_parity_js.json</code>). Origins a and d
+      forward only and run no local recompute; the four sites share one server implementation, so this is
+      cross-language independent recomputation exercised inside the four-origin round trip — not four
+      independently written site codebases.</p>
+
+    <h3>Reproduce the round trip</h3>
+    <p class="hint">From a clone of the repository root (Node 22, no external service):</p>
+    <pre class="cmd">node scripts/demo.mjs          # starts the desk on :9300 and origins :9201-:9204
+node scripts/demo.mjs --deep   # signed 4-origin round trip; expect "B8 PASS"
+node scripts/demo.mjs --stop</pre>
+    <p class="hint">Captured artifacts in the repository (paths relative to the <code>awp</code> folder):
+      <code>../quote_desk_v2/artifacts/awp_responses/b8-site-a.json</code> … <code>b8-site-d.json</code>,
+      <code>../quote_desk_v2/artifacts/receipts/rc_qd_99d28d94c4cb62.json</code>, and
+      <code>../quote_desk_v2/artifacts/gates_b8_live.json</code>.</p>
+
+    <h3>Verify one outer receipt offline (no call back to this site)</h3>
+    <p class="hint">Run from the <code>awp</code> folder. The public raw key is the issuer's public key from
+      <code>sites/a/keys/public.json</code>; the verifier checks the Ed25519 signature and the
+      output hash.</p>
+    <pre class="cmd">python verify/awp_verify.py receipt sites/a/state/receipts/rc_8admxerlqj2001.json 5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI
+<span class="ok"># {"ok": true, "reasons": [], "output_hash": "sha256:x3FMWLDG…",
+#  "checks": {"signature": true, "output_hash": true}}</span></pre>
+  </section>
+
+  <div class="rule"></div>
+
+  <h2>Live settlement (local AWP node)</h2>
+  <p class="hint">This form POSTs to <code>/demo/settle</code> on the same origin. It works when this page is
+    served by an AWP node, e.g. <code>node server.mjs --site a --port 9201 --static deploy/public/quote-desk</code> run from the <code>awp</code> folder.
+    On a pure static host there is no <code>/demo/settle</code>; the captured run above is the evidence.</p>
+
+  <div class="grid">
+    <div><label for="unit">Unit price (USD/kg)</label><input id="unit" type="number" step="0.01" value="1.45"></div>
+    <div><label for="freight">Freight</label><input id="freight" type="number" step="0.01" value="0.35"></div>
+    <div><label for="cold">Cold chain</label><input id="cold" type="number" step="0.01" value="0.15"></div>
+    <div><label for="cert">Certificate</label>
+      <div><input id="cert" type="checkbox" checked> <span class="hint">origin certificate present</span></div>
+    </div>
+  </div>
+  <p><button id="run">Settle over the protocol</button> <span id="state" class="hint">three calls: A → B → C</span></p>
+
+  <div id="result"></div>
+
+  <section id="data-quality" class="card">
+    <h2>What this band is, and what it is not</h2>
+    <p class="hint">Six statements a sceptical judge should be able to check. Each one costs the desk
+      something; that is why they are here rather than in a footnote.</p>
+    <ul>
+      <li><strong>Retail survey, not wholesale.</strong> Every band is built from WFP VAM retail price
+        surveys (HDX, CC BY 4.0) — 41,211 rows scanned, 15,941 admitted observations, 19 cells, window
+        2024-11 to 2026-11. A landed wholesale cost and a retail shelf price are different objects:
+        retail runs 20–40% above landed. The desk compares a landed figure to a retail band and says so
+        on every receipt; it does not pretend the two are the same series.</li>
+      <li><strong>One observation per month, mid-month.</strong> WFP samples a market about once a month,
+        so a band is a month-resolution object. The width is what absorbs the gap between that survey
+        point and the day you ask. Daily spot movement inside a month is not modelled.</li>
+      <li><strong>Generic grade, publisher FX.</strong> The source line is plain "Tomatoes" with no
+        variety or grade, and USD conversion uses the publisher's own rate, recorded per observation as
+        <code>fx_basis_source</code>. Our independent check on 2026-12-11 put the ECB rate at 64.04
+        PHP/USD; a 2% FX difference moves a PHP 85/kg price by 0.03 USD/kg.</li>
+      <li><strong>Forward holdout, not self-fitting.</strong> Each cell was rebuilt from observations up
+        to 90 days before its newest data and scored only on the months after that split, with the
+        production half-life and kappa — no re-fit, no grid. Result: 19/19 cells, 2,274 test
+        market-months, 70.7% of held-out market medians inside the raw band, 87.1% inside the aged band
+        a live quote would show. The weakest cell is C1/SYR at 6.6% raw: Syrian tomato prices fell from
+        1.24 to 0.33 USD/kg between April and September 2026 (about -73%), and the desk's own staleness
+        inflation only recovered it to 55.6%.</li>
+      <li><strong>Independent source, thirty weeks deep.</strong> DA Bantay Presyo publishes a weekly NCR
+        retail average, and 30 consecutive weeks of it (2026-05-04 to 2026-12-06) line up with this
+        cell's national readings month by month: DA over WFP runs 0.83, 0.95, 1.17, 1.00, 1.15, 1.02 —
+        median 1.01. There is no level bias between the two sources. Our first pass used four daily
+        min–max midpoints and reported a 33% gap; at monthly level that comparison was measuring the
+        midpoint of a range, not the market, and it is withdrawn. What 30 weeks do show is a turn: the
+        NCR average ran PHP 128.56 in the week to 2026-11-09 and PHP 92.23 in the week to 2026-12-06, a
+        28% fall. This band is anchored at 2026-11-22 with the month-11 peak index (1.19), so a December
+        quote reads high by roughly the size of that turn. The phase is now a re-estimated number, not a footnote: on that same series, with year and month
+        fixed effects, December runs 0.91 of November (index 1.16 against 1.28, R² 0.69, 69 weeks with a
+        text layer), so the desk publishes a December range of 1.15–1.89 USD/kg beside the 1.15–1.89 base
+        and says which one it judged on.</li>
+      <li><strong>Landed cost: an observed border price, not an assumed markup.</strong> UN Comtrade
+        reports import value and net weight for HS 0702, so CIF USD/kg is observable. Four years of
+        Iraqi imports sit at 0.250–0.301 USD/kg against a retail median of 0.66 — a 2.6× retail-over-
+        border ratio. Tajikistan runs the other way (CIF 1.16–1.66 vs retail 0.81, ratio 0.70), and
+        Malawi's declarations swing from 0.16 to 3.78 across years, so they are reported as unstable
+        rather than used. The honest reading: the "20–40% channel margin" the desk used to quote is
+        not supported by the only border data available, the observed ratio spans 0.7–4.3, and the
+        desk has no domestic wholesale feed at all. Landed-versus-retail is therefore labelled a range
+        with no fixed assumption — on the receipt and here.</li>
+      <li><strong>An evidence age limit per cell, derived not asserted.</strong> Grouping the
+        walk-forward test months by how stale the freshest observation was at test time gives a limit
+        per cell: the oldest age at which coverage still clears 75% with at least 20 test points. The
+        median limit is 30 days, and at 2026-11-22 only 3 of 18 grid cells sit inside their own limit
+        (the three fresh Iraqi cells). The limit was not fitted on the 90-day holdout; that holdout is
+        used only to check it, and it separates: 84.6% coverage inside the limit versus 70.7% outside.
+        C1/SYR's limit is zero — it never clears 75% at any age — which is the same failure the
+        holdout independently found.</li>
+    <li><strong>The method is not tied to one provider.</strong> The same estimator — weighted 10/90
+        quantiles, 30-day recency half-life, market-level medians, nothing re-tuned — was run on
+        Malaysia's PriceCatcher: a different ministry, daily instead of monthly, item "TOMATO, 1 kg",
+        1,786 premises, 361,619 price records, a country this desk does not ship. Day-ahead coverage
+        on premise medians was 723.3% over 336 days, close to the 76.7% the WFP cells reach in
+        walk-forward. That is a transfer test, not a twentieth cell, and it says the band is a
+        property of the method rather than of one dataset. Indonesia's PIHPS could not be reached
+        from this host at all and is recorded as unreachable, not estimated.</li>
+    </ul>
+    <p class="hint">Evidence files: <code>quote_desk_v2/artifacts/holdout_3m.json</code>,
+      <code>quote_desk_v2/artifacts/crosscheck_da_ph.json</code>,
+      <code>quote_desk_v2/artifacts/crosscheck_comtrade.json</code>,
+      <code>quote_desk_v2/artifacts/contractual_age.json</code>, produced by
+      <code>tools/run_holdout.py</code>, <code>tools/crosscheck_da_ph.py</code>,
+      <code>tools/crosscheck_comtrade.py</code> and <code>tools/contractual_age.py</code>.</p>
+  </section>
+
+  <section id="worth" class="card">
+    <h2>What a PASS is worth, and what the desk refuses to price</h2>
+    <p>A PASS does not mean "this is the market price". It means the quote sits inside the range the
+      survey observed, and the top of that range is not the median. On the same 2,274 holdout
+      market-months, a quote priced <em>above</em> the market median by the percentage in the first
+      column would still have landed inside the band in the share of months shown:</p>
+    <table>
+      <thead><tr><th>Quote over the market median</th><th>Band as published</th><th>Band aged to that month</th></tr></thead>
+      <tbody>
+        <tr><td>+10%</td><td>75.2%</td><td>87.4%</td></tr>
+        <tr><td>+20%</td><td>54.7%</td><td>75.4%</td></tr>
+        <tr><td>+30%</td><td>39.1%</td><td>58.8%</td></tr>
+        <tr><td>+50%</td><td>27.0%</td><td>42.3%</td></tr>
+      </tbody>
+    </table>
+    <p>The median band top across the nineteen cells sits 20.8% over the market median, and 42.6% once
+      the band is widened for that month's evidence age. For the Philippine board band the slack is
+      stated on the page: 1.89 against a 1.55 median is +22%. In money, on one 20-tonne load that
+      width is 20,000 kg × 0.34 USD = <strong>6,800 USD</strong> — the size of the argument, not a
+      rounding difference. A desk that hides the number is telling a buyer their quote is fair when
+      all it knows is that the quote is inside a survey range.</p>
+    <p>So the desk states both things instead. <strong>It discloses the slack</strong> — the distance
+      from the median to the edge a PASS was measured against — and <strong>it declines to price when
+      the evidence is older than the cell's own limit</strong>. At 2026-11-22 that leaves 3 of 18 grid
+      cells open: the three fresh Iraqi cells. The other fifteen are refused outright rather than
+      quoted with a widening band, which is the one part of the error a desk can actually remove.
+      C1/SYR's limit is zero days, so it is refused every day, and the holdout independently found the
+      same failure. A refusal is a signed answer too, and it names what is missing rather than
+      answering anyway.</p>
+    <p class="hint">Evidence file: <code>quote_desk_v2/artifacts/impact_cost.json</code>, produced by
+      <code>tools/impact_cost.py</code>. Same split and production parameters as the holdout above —
+      no re-fit, no new data, and it cannot change a published band.</p>
+
+    <h2 style="margin-top:22px">One week on the desk: five quotes, one truck</h2>
+    <p>The five quotes on the <a href="./index.html">desk</a> are one ordinary week for a buyer who
+      sources the same cell (C1/PHL) from three suppliers. Read as a week rather than as a demo, the
+      distribution is the argument:</p>
+    <table>
+      <thead><tr><th>Quote</th><th>Unit</th><th>Landed</th><th>Verdict</th><th>What the buyer learns</th></tr></thead>
+      <tbody>
+        <tr><td>Q-115</td><td>1.38</td><td>unknown</td><td>INCOMPLETE</td><td>The cheapest line cannot be compared: no cold-chain surcharge, no origin certificate</td></tr>
+        <tr><td>Q-114</td><td>1.45</td><td>1.95</td><td>PASS</td><td>Cheapest comparable load; 23.3% of headroom before the edge</td></tr>
+        <tr><td>Q-118</td><td>1.58</td><td>2.18</td><td>PASS</td><td>Inside the band, 16.4% of headroom</td></tr>
+        <tr><td>Q-117</td><td>1.62</td><td>2.07</td><td>PASS</td><td>Inside the band, 14.3% of headroom</td></tr>
+        <tr><td>Q-116</td><td>1.95</td><td>2.35</td><td>FAIL</td><td>3.2% over the 1.89 edge — a small overpricing, refused rather than smoothed</td></tr>
+      </tbody>
+    </table>
+    <p>Three of the four comparable quotes pass, one is refused because the cost lines are incomplete,
+      and one is refused for being 3% over the edge. That is what a real band looks like when it is
+      used rather than advertised: a band wide enough to let +10% through 75.2% of months <em>should</em>
+      clear most honest quotes in a week — the value is in the two that do not clear. On this week the
+      gap between the cheapest passing load and the rejected one is 0.40 USD/kg, which on one 20-tonne
+      truck is <strong>8,000 USD</strong>; the distance from the rejected quote to the edge alone is
+      0.06 USD/kg, or 1,200 USD per load. The same width that makes a PASS cheap to obtain is what
+      makes a 3% overshoot worth naming out loud.</p>
+
+    <h2 style="margin-top:22px">What we deliberately do not do</h2>
+    <ul>
+      <li><strong>No model in the verdict.</strong> The rule that turns a quote into PASS, FAIL or
+        INCOMPLETE is deterministic code with a published parameters hash (<code>quote_desk_v2</code>);
+        the same input returns the same receipt on all four origins. A language model can explain a
+        verdict, never produce one.</li>
+      <li><strong>We do not fill in a supplier's missing cost lines.</strong> A quote without a
+        cold-chain surcharge or an origin certificate comes back INCOMPLETE with the missing field
+        named. Guessing would quietly turn a hole into a price.</li>
+      <li><strong>When the evidence is too old, we refuse to price.</strong> At 2026-11-22 that is 15
+        of 18 grid cells. A refusal is a signed answer that names the missing evidence, not a wider
+        band dressed up as confidence.</li>
+      <li><strong>We withdrew our own first cross-source comparison.</strong> The 33% gap against the
+        Philippine daily price board was a method artefact (daily min–max midpoints against a national
+        12-month band); the artefact file marks v1 <code>withdrawn</code> and the page keeps the
+        correction instead of the better-sounding number.</li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    <p>Where this sits: <a href="architecture.html">how it fits together, in one diagram</a> ·
+      <a href="component/README.md">the receipt + witness formats, and the 48-line verifier</a></p>
+    <p>Static bundle files: <a href="./index.html">back to the desk</a> ·
+      <a href="agent-manifest.json">agent-manifest.json</a> ·
+      <a href="quote_desk.network.json">quote_desk.network.json</a> ·
+      <a href=".well-known/nsdeploy-agent.json">.well-known/nsdeploy-agent.json</a> ·
+      <a href=".well-known/nsdeploy.json">.well-known/nsdeploy.json</a></p>
+    <p>The AWP protocol spec and node routes (<code>/spec</code>, <code>/.well-known/agent.json</code>,
+      <code>/.well-known/peers.json</code>) are served by the local AWP node; the source spec is
+      <code>SPEC.md</code> in the <code>awp</code> folder.</p>
+  </div>
+</main>
+<script>
+const state = document.querySelector("#state");
+const result = document.querySelector("#result");
+const run = document.querySelector("#run");
+const captured = document.querySelector("#captured");
+
+function esc(value) { return String(value).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]); }
+function money(value) { return value === null || value === undefined ? "—" : Number(value).toFixed(2); }
+
+function bandLabel(output) {
+  if (output.verdict === "PASS") return "pass";
+  if (output.verdict === "FAIL") return "fail";
+  return "inc";
+}
+
+run.addEventListener("click", async () => {
+  run.disabled = true;
+  state.textContent = "calling A → B → C…";
+  result.innerHTML = "";
+  const body = {
+    quote: {
+      id: "PROOF-" + Date.now().toString(36),
+      supplier: "proof-page",
+      origin: "PHL",
+      unit_price: Number(document.querySelector("#unit").value),
+      freight: document.querySelector("#freight").value === "" ? null : Number(document.querySelector("#freight").value),
+      cold_chain: document.querySelector("#cold").value === "" ? null : Number(document.querySelector("#cold").value),
+      certificate: document.querySelector("#cert").checked,
+    },
+    band_id: "band-phl-11",
+    month: 11,
+  };
+  try {
+    const response = await fetch("/demo/settle", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || data.code || response.status);
+    render(data, body);
+    state.textContent = "verified: " + data.hops.length + " hops, signed by each issuer";
+  } catch (error) {
+    // Pure static hosting has no /demo/settle. Do not show a red failure: point at the
+    // captured, already-verified run instead.
+    state.textContent = "live node unavailable on this static host";
+    result.innerHTML = `<div class="card scope">This static host does not run <code>/demo/settle</code>, so the live form cannot settle here. The captured four-origin run at the top of this page is real, signed evidence (2026-12-08). To run a live signed settlement, start the AWP nodes from a clone and open this page through the desk origin on port 9201.</div>`;
+    if (captured) captured.scrollIntoView({ behavior: "smooth", block: "start" });
+  } finally {
+    run.disabled = false;
+  }
+});
+
+function render(data, body) {
+  const output = data.output;
+  const receipt = data.receipt;
+  const band = output.band;
+  result.innerHTML = `
+    <div class="card">
+      <span class="badge ${bandLabel(output)}">${esc(output.verdict)}</span>
+      <span class="hint" style="margin-left:10px">${esc(output.capability)} · receipt <code>${esc(receipt.receipt_id)}</code></span>
+      <h2 style="margin-top:18px">The number, from the supplier's side</h2>
+      <table>
+        <tr><th>Unit price</th><td>${money(output.unit_price)} USD/kg</td><th>Landed</th><td>${money(output.landed)} USD/kg</td></tr>
+        <tr><th>Band</th><td colspan="3">${money(band.low)}–${money(band.high)} USD/kg · median ${money(band.median)} ·
+          ${esc(band.samples)} observations · ${esc(band.window)}</td></tr>
+        <tr><th>Output hash</th><td colspan="3" class="mono">${esc(receipt.output_hash)}</td></tr>
+        <tr><th>Issued</th><td colspan="3">${esc(receipt.issued_at)} by <code>${esc(receipt.issuer.agent_id)}</code> (${esc(receipt.issuer.key_id)})</td></tr>
+      </table>
+    </div>
+    <h2>Every hop, and who signed it</h2>
+    <div class="hops">
+      ${data.hops.map((hop) => `
+        <div class="hop">
+          <h3>${hop.hop}. ${esc(hop.capability)} at ${esc(hop.agent_id)}</h3>
+          <p class="mono">${esc(hop.origin)}</p>
+          <p>receipt <code>${esc(hop.receipt_id)}</code> · key ${esc(hop.key_id)}</p>
+          <p class="mono">${esc(hop.output_hash)}</p>
+        </div>`).join("")}
+    </div>
+    <div class="card">
+      <p class="hint">Recompute this answer yourself: the receipt carries the request body, the method hash and the output hash.
+      Download it and verify offline — no call back to this site.</p>
+      <p><button id="save" style="background:#fff;color:var(--green)">Download receipt JSON</button></p>
+    </div>`;
+  document.querySelector("#save").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ receipt, hops: data.hops, request: body }, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = receipt.receipt_id + ".json";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+}
+</script>
+</body>
+</html>

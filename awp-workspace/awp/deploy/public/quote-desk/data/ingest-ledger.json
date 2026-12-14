@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "files": {
+    "wfp_food_prices_global_2024.csv": {
+      "sha256": "53893948f1c0b9348b8cf24aa1ad1808fd6268c30d3f6b40a44ccb2ac7a12c4e",
+      "rowsRead": 459544,
+      "rowsKept": 888
+    },
+    "wfp_food_prices_global_2025.csv": {
+      "sha256": "dec9c494a4557eeb14c78193ec6f1a01175995a45070fc4e6edca5d6c679bdae",
+      "rowsRead": 449932,
+      "rowsKept": 902
+    }
+  }
+}

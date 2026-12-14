@@ -1,0 +1,16 @@
+{
+  "awp_version": "0.1",
+  "slug": "d",
+  "agent_id": "did:awp:eastport-produce",
+  "display_name": "EastPort Produce",
+  "origin": "http://127.0.0.1:9204",
+  "port": 9204,
+  "capabilities": [
+    "quote.band",
+    "quote.verdict",
+    "trust.attest"
+  ],
+  "active_key_id": "k-2026-70c7b2d64e5f",
+  "history_key_id": null,
+  "note": "supplier that over-quotes; attests receipts it is shown"
+}

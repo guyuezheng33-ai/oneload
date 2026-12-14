@@ -1,0 +1,17 @@
+{
+  "name": "quote.band",
+  "version": "2.0",
+  "comparison": "unit price only; landed is arithmetic and is never compared to the band",
+  "month": 11,
+  "deterministic": true,
+  "band_id": "band-phl-11",
+  "band_source": "quote_desk/data/bands.js",
+  "band_sha256": "sha256:oBJopzEwYhvbN0rnotQijgFX-yWkt_BZcxuMRhEhfdo",
+  "judge_source": "quote_desk/judge.js",
+  "judge_sha256": "sha256:fsIU23kRkSu3hih_Jx-gwthyg0Ohb5XPkloz2a9x3sQ",
+  "params": {
+    "month": 11,
+    "rounding": "round half away from zero, one decimal for percentages"
+  },
+  "params_hash": "sha256:5PlgXuUAL_FK0v7Z_xET4XvhwTNx2LqwkTZlqzufVF8"
+}

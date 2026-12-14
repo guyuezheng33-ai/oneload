@@ -1,0 +1,20 @@
+{
+ "n": 1000,
+ "warmup": 60,
+ "concurrency": 16,
+ "wall_seconds": 2.7,
+ "quotes_per_second": 371.0,
+ "p50_ms": 22.0,
+ "p95_ms": 41.8,
+ "p99_ms": 541.6,
+ "max_ms": 1534.9,
+ "distinct_receipts": 1000,
+ "verdicts": {
+  "within": 836,
+  "above": 101,
+  "below": 63
+ },
+ "host": "one laptop, desk and client on the same machine, Python 3.13.18, numpy 2.5.5",
+ "as_of": "2026-11-22",
+ "note": "each response is a signed receipt; distinct id count shows nothing is cached"
+}

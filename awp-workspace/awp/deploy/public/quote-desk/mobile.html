@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Load — the desk on a phone</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<meta name="description" content="The same desk at 390 by 844, driven by a real browser engine: the board, the incomparable quote, the PASS receipt with its 48-hour window, and the 3% overshoot that is refused.">
+<link rel="canonical" href="https://guyue001aaa-oneload-desk.static.hf.space/mobile.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Load">
+<meta property="og:title" content="One Load — the desk on a phone">
+<meta property="og:description" content="The same desk at 390 by 844: board, incomparable quote, PASS receipt, and the 3% overshoot that is refused.">
+<meta property="og:url" content="https://guyue001aaa-oneload-desk.static.hf.space/mobile.html">
+<meta property="og:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
+</head>
+<body>
+<header class="masthead">
+  <p class="eyebrow">One Load · the same desk, 390 × 844</p>
+  <h1>Twelve centimetres of screen, same rule</h1>
+  <p class="lede">
+    A buyer on a market floor does not open a laptop. These four frames are the desk at iPhone width
+    (390 × 844, device pixel ratio 3), driven by a real browser engine over the DevTools protocol:
+    the buttons were clicked, the receipts came back, nothing was mocked. The settlement rule is the
+    same code the desktop runs — the receipt even prints its own parameter hash.
+  </p>
+  <p class="note">
+    Method, stated exactly: Chromium 132 in headless mode, iPhone 18 user agent, touch emulation on.
+    That is the layout and the behaviour, not a photograph of a handset. The flow itself asks the
+    browser for two things only — <code>fetch</code> and <code>crypto.subtle</code> — and where a
+    browser cannot check Ed25519 the page prints <em>unknown</em>, never <em>valid</em>: a phone that
+    cannot verify says so instead of pretending. Nothing here is a desktop-only path.
+  </p>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>1 · The board, before any click</h2>
+    <p>Five quotes, one cell (C1/PHL), the band note underneath: 836 observations, 1.15–1.89, median
+      1.55, and the December phase named. Nothing is hidden because the screen is small — the note
+      scrolls, it does not disappear.</p>
+    <figure><img src="mobile/01-board.png" alt="The desk board at iPhone width: five quote buttons and the band note" loading="lazy" style="width:100%;border:1px solid #d8d3c7;border-radius:10px"></figure>
+  </section>
+
+  <section class="card">
+    <h2>2 · The cheapest quote cannot be compared</h2>
+    <p>Q-115 at 1.38 is the lowest unit price on the board and comes back <strong>INCOMPLETE</strong>:
+      no cold-chain surcharge, no origin certificate. On a phone this matters more, not less — the
+      number a buyer reads first is the one that must not be trusted first.</p>
+    <figure><img src="mobile/02-incomplete.png" alt="Q-115 settled as INCOMPLETE at iPhone width, with the missing fields named" loading="lazy" style="width:100%;border:1px solid #d8d3c7;border-radius:10px"></figure>
+  </section>
+
+  <section class="card">
+    <h2>3 · A PASS, with the window printed on it</h2>
+    <p>Q-114: landed 1.95, unit 1.45, 23.3% of headroom to the edge, and the season line now reads
+      month 12 at 1.16 — the December phase the band was actually judged against, re-estimated from
+      an independent weekly series rather than inherited from November.</p>
+    <figure><img src="mobile/03-pass.png" alt="Q-114 PASS receipt at iPhone width: landed 1.95, unit 1.45, flip 23.3%, December season line" loading="lazy" style="width:100%;border:1px solid #d8d3c7;border-radius:10px"></figure>
+  </section>
+
+  <section class="card">
+    <h2>4 · The 3% overshoot, and the ledger behind it</h2>
+    <p>Q-116 at 1.95 is refused for sitting 3.2% over the 1.89 edge. Four settlements and the ledger
+      panel fit one thumb-scroll; each entry hashes the one before it, and the export is one JSON file
+      the buyer keeps.</p>
+    <figure><img src="mobile/04-fail-and-ledger.png" alt="Q-116 refused at iPhone width, with the browser ledger below" loading="lazy" style="width:100%;border:1px solid #d8d3c7;border-radius:10px"></figure>
+  </section>
+
+  <p class="note">Reproduce the frames: <code>node awp-workspace/awp/tools/mobile_shots.mjs</code> —
+    no dependencies, drives the installed browser over <code>--remote-debugging-port</code>, writes the
+    four PNGs into <code>deploy/public/quote-desk/mobile/</code>.</p>
+</main>
+</body>
+</html>

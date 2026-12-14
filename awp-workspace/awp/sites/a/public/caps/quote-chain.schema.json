@@ -1,0 +1,82 @@
+{
+  "input": {
+    "type": "object",
+    "required": [
+      "quote"
+    ],
+    "properties": {
+      "quote": {
+        "type": "object",
+        "required": [
+          "unit_price"
+        ]
+      },
+      "band_id": {
+        "type": "string"
+      },
+      "month": {
+        "type": "integer"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "verdict",
+      "band",
+      "hops",
+      "invariants"
+    ],
+    "properties": {
+      "verdict": {
+        "enum": [
+          "PASS",
+          "INCOMPLETE",
+          "FAIL"
+        ]
+      },
+      "unit_price": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "landed": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "delta_pct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "band": {
+        "type": "object"
+      },
+      "hops": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "object",
+          "required": [
+            "hop",
+            "origin",
+            "capability",
+            "receipt_id",
+            "output_hash"
+          ]
+        }
+      },
+      "invariants": {
+        "type": "object",
+        "required": [
+          "every_hop_verified",
+          "path"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "quote_desk",
+      "front_man": "quote_desk",
+      "aliases": [
+        "quote_desk",
+        "quote_desk_assistant"
+      ],
+      "url": "quote_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

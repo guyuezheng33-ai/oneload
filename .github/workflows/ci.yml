@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r awp-workspace/quote_desk_v2/requirements.lock
+      - run: python -m unittest discover -s tests -t .
+      - run: python awp-workspace/awp/spec/check_schema.py
+      - run: python awp-workspace/awp/spec/check_schema.py --responses
+  node-contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: browser-side suites (40 tests)
+        run: npm test --prefix awp-workspace/awp
+      - name: static bundle checks (111 today; the tool prints its own count)
+        run: node awp-workspace/awp/tools/verify_deploy.mjs
+      - name: the dated record still verifies
+        run: |
+          node awp-workspace/awp/tools/almanac.mjs --verify
+          node awp-workspace/awp/tools/witness.mjs --verify

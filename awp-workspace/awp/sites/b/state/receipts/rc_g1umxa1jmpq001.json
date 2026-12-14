@@ -1,0 +1,95 @@
+{
+  "receipt_version": "1.0",
+  "receipt_id": "rc_g1umxa1jmpq001",
+  "awp_version": "0.1",
+  "issuer": {
+    "agent_id": "did:awp:greenbank-supply",
+    "key_id": "k-2026-d7c0a1e19da0",
+    "origin": "http://127.0.0.1:9202"
+  },
+  "request": {
+    "method": "POST",
+    "body_hash": "sha256:kEhx0Px-vDjqwNw1eREbzKkxaog5Ze5I1ph4VAvkOqo",
+    "body": {
+      "quote": {
+        "id": "CONF-1",
+        "supplier": "conformance",
+        "origin": "PHL",
+        "unit_price": 1.9,
+        "freight": 0.35,
+        "cold_chain": 0.15,
+        "certificate": true
+      },
+      "band_id": "band-phl-11",
+      "month": 11
+    },
+    "ts": "2026-12-05T06:38:04.464Z",
+    "nonce": "ob-mxa1jmpc-uya4nbl3"
+  },
+  "method": {
+    "name": "quote.band",
+    "version": "2.0",
+    "method_hash": "sha256:d_tjnYTAopm7GaTcANrHjP_BguGOkq2jLdyL9Ra7kZ0",
+    "params_hash": "sha256:5PlgXuUAL_FK0v7Z_xET4XvhwTNx2LqwkTZlqzufVF8"
+  },
+  "inputs": {
+    "snapshot_hash": "sha256:oBJopzEwYhvbN0rnotQijgFX-yWkt_BZcxuMRhEhfdo",
+    "n_obs": 120,
+    "as_of": "2026-11-20",
+    "origins": [
+      "https://data.humdata.org/dataset/global-wfp-food-prices"
+    ]
+  },
+  "output": {
+    "capability": "quote.band@2.0",
+    "band_id": "band-phl-11",
+    "verdict": "PASS",
+    "unit_price": 1.9,
+    "landed": 2.4,
+    "delta_pct": null,
+    "flip_pct": 23.1,
+    "missing_lines": [],
+    "checks": [
+      {
+        "name": "definition",
+        "status": "pass",
+        "detail": "All three cost lines are present: unit 1.9 + freight 0.35 + cold chain 0.15 = landed 2.4."
+      },
+      {
+        "name": "season",
+        "status": "info",
+        "detail": "Month 11 runs at 1.19 times the all-month median in PHL (peak). Recorded as context, not as a gate: the band is already fitted on this month."
+      },
+      {
+        "name": "band",
+        "status": "pass",
+        "detail": "Unit price 1.9 sits inside the observed range 1.32-2.47 for PHL, month 11 (120 observations, 76.7% of held-out markets inside the same range)."
+      }
+    ],
+    "band": {
+      "origin": "PHL",
+      "low": 1.32,
+      "high": 2.47,
+      "median": 1.84,
+      "samples": 120,
+      "coverage": 76.7,
+      "window": "2024-2025, month 11"
+    }
+  },
+  "output_hash": "sha256:HhT_EI88Z5NLvoseuhIoYSRqVO2Irq3ThQK0eG_YHD8",
+  "recompute": {
+    "entrypoint": "http://127.0.0.1:9202/v1/receipt/{id}",
+    "command": "node awp/recompute.mjs <receipt.json>",
+    "note": "Re-running the same body reproduces output_hash; no private data is needed."
+  },
+  "issued_at": "2026-12-05T06:38:04.478Z",
+  "expires_at": "2026-12-12T06:38:04.478Z",
+  "settlement_hint": {
+    "implemented": false
+  },
+  "sig": {
+    "key_id": "k-2026-d7c0a1e19da0",
+    "alg": "ed25519",
+    "sig": "osQv0_x5lXHaT2kLvXeasKkweSNHj6__d9CfH_lqcR4wgAI4uK5l-YS8NH76_mujEDHc7JmGEtuPNt_ltbBTCQ"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "awp_version": "0.1",
+  "origin": "http://127.0.0.1:9202",
+  "updated_at": "2026-11-22",
+  "allow": [
+    {
+      "origin": "http://127.0.0.1:9201",
+      "tier": "trusted_peer",
+      "agent_id": "did:awp:quote-desk-sg",
+      "pub": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI"
+    },
+    {
+      "origin": "http://127.0.0.1:9203",
+      "tier": "trusted_peer",
+      "agent_id": "did:awp:southbay-fresh",
+      "pub": "poAirKNezMZHPdiCFTOLTkTdjNiAcmyBFpda8qUYvgM"
+    },
+    {
+      "origin": "http://127.0.0.1:9299",
+      "tier": "attested",
+      "agent_id": "did:awp:conformance-client",
+      "pub": "y10-QVDmt_MuhuNF-lygZFQtk0xLkdO0WcP9rb61Dqk"
+    }
+  ],
+  "deny": [],
+  "tiers_doc": "https://quote-desk-sg.pages.dev/spec/AWP-0.1.md#4"
+}

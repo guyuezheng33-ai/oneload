@@ -1,0 +1,29 @@
+version: 1
+# Estimator and gate parameters. Every number here is either a declared prior or a value
+# re-fitted by the walk-forward backtest; NUMBERS.md records which is which.
+estimator:
+  quantile_lo: 0.10
+  quantile_hi: 0.90
+  bootstrap_B: 2000
+  seed: 20270111
+  merge_below_markets: 8     # <8 markets -> fold market level into country, merged=true
+  min_markets: 3             # <3 markets -> insufficient_data, no band
+  lookback_days: 365
+  min_obs: 30                # estimator refuses below this even if markets >= 3
+weights:
+  source_quality:
+    public_retail_survey: 1.0
+    public_wholesale: 1.0
+    public_customs: 0.9
+    industry_site: 0.8
+    secondary: 0.5
+  qty_reference_t: 50        # qty_weight = min(1, log10(1+q_t)/log10(51)); absent qty -> 1.0
+staleness:
+  tiers: {fresh_max: 15, aging_max: 45, stale_max: 90}
+  expired_action: insufficient_data
+admission:
+  normalize_fail_max: 0.30
+  require_trace_steps: ["unit", "grade", "incoterm", "qty"]
+  price_flags_allowed: ["actual"]
+  price_types_allowed: ["Retail"]
+  units_allowed: ["KG"]

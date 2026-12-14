@@ -1,0 +1,90 @@
+{
+  "band": {
+    "hi": 0.508765,
+    "lo": 0.25003,
+    "median": 0.34,
+    "unit": "USD/kg"
+  },
+  "band_method": {
+    "bootstrap": "cluster_BCa_by_market",
+    "channel": "retail",
+    "estimator": "weighted_median+weighted_quantile_10_90",
+    "incoterm": "RETAIL_DOMESTIC"
+  },
+  "band_source": {
+    "dataset": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "license": "CC BY 4.0",
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "commodity": "C1",
+  "comparability": {
+    "adjusted": false,
+    "band_incoterm": "RETAIL_DOMESTIC",
+    "note": null,
+    "quote_incoterm": "RETAIL_DOMESTIC"
+  },
+  "country": "SYR",
+  "detail": {},
+  "grade": "RTL-A",
+  "normalize_fail_rate": 0,
+  "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+  "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+  "quote_date": "2026-10-05",
+  "quote_hash": "sha256:DaZxkolvvpQCyTs7UEwyHqFVz99B01L3WZFWgIThRos",
+  "quote_id": "q_c1_syr_within",
+  "receipt_id": "rc_qd_6a7f3d8fc21084",
+  "receipt_version": "1.0",
+  "sig": {
+    "alg": "ed25519",
+    "key_id": "k-2026-e3f14b8e567d",
+    "public_raw": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+    "sig": "IBdzCdBoH7C66YWAjVHMKpfryxx6ek-4Kji3CxYiGDEFjwjVm-S9hcxJmZ5sBHmuqGIkI1cimb0I_nz92J-tAw"
+  },
+  "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+  "staleness": {
+    "age_days": 20,
+    "as_of_freshest": "2026-09-15",
+    "band_effective": {
+      "hi": 0.508765,
+      "lo": 0.25003
+    },
+    "band_raw": {
+      "hi": 0.46,
+      "lo": 0.27
+    },
+    "contractual_use": true,
+    "exploratory": false,
+    "half_life_days": 30,
+    "kappa": 0.5,
+    "tier": "aging",
+    "width_inflation": 1.333333
+  },
+  "stats": {
+    "bootstrap": {
+      "B": 2000,
+      "acceleration": -0.018993,
+      "z0": -0.02695
+    },
+    "dispersion_cv": 0.372813,
+    "merged_market_to_country": false,
+    "n_countries": 1,
+    "n_market_months": 683,
+    "n_markets": 77,
+    "n_obs": 683,
+    "oos_covered": 0.766514
+  },
+  "supplier": {
+    "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+    "origin": "https://southbay.trycloudflare.com"
+  },
+  "verdict": "within",
+  "verdict_reason": [
+    "n_markets=77 >= 3",
+    "0.34 inside [0.25003, 0.508765]",
+    "age=20d -> aging"
+  ]
+}

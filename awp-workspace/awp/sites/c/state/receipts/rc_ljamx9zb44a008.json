@@ -1,0 +1,122 @@
+{
+  "receipt_version": "1.0",
+  "receipt_id": "rc_ljamx9zb44a008",
+  "awp_version": "0.1",
+  "issuer": {
+    "agent_id": "did:awp:southbay-fresh",
+    "key_id": "k-2026-b44890f7a2d0",
+    "origin": "http://127.0.0.1:9203"
+  },
+  "request": {
+    "method": "POST",
+    "body_hash": "sha256:CpsneevxA3jLeO3eSYo5NUPd-zYApqkUrbt3e-Qqlq8",
+    "body": {
+      "receipt": {
+        "receipt_version": "1.0",
+        "receipt_id": "rc_legacy0001",
+        "awp_version": "0.1",
+        "issuer": {
+          "agent_id": "did:awp:eastport-arbiter",
+          "key_id": "k-2025-e401ba5b87ba",
+          "origin": "http://127.0.0.1:9203"
+        },
+        "request": {
+          "method": "POST",
+          "body_hash": "sha256:wnFbNPOOqkbhz9WUmCyEHohURNbWkKeHXZl9eaOVV6k",
+          "body": {
+            "receipt": {
+              "receipt_id": "rc_legacy0001"
+            },
+            "public_raw": "sha256:legacy"
+          },
+          "ts": "2026-06-01T00:00:00.000Z",
+          "nonce": "legacy"
+        },
+        "method": {
+          "name": "trust.attest",
+          "version": "0.1",
+          "method_hash": "sha256:legacy-method",
+          "params_hash": "sha256:legacy-params"
+        },
+        "inputs": {
+          "snapshot_hash": "sha256:legacy",
+          "n_obs": 1,
+          "as_of": "2026-06-01",
+          "origins": [
+            "http://127.0.0.1:9203"
+          ]
+        },
+        "output": {
+          "capability": "trust.attest@0.1",
+          "valid": true,
+          "checks": {
+            "signature": true,
+            "output_hash": true
+          },
+          "reasons": [],
+          "receipt_id": "rc_legacy0001",
+          "issuer": "did:awp:quote-desk-sg",
+          "output_hash": "sha256:legacy",
+          "verified_at": null
+        },
+        "output_hash": "sha256:GTL4NOLOkXhiIvWKJP2YeuIXiWTgkkAKhHW0EnWJsLo",
+        "recompute": {
+          "entrypoint": "http://127.0.0.1:9203/v1/receipt/rc_legacy0001",
+          "command": "node awp/recompute.mjs <receipt.json>"
+        },
+        "issued_at": "2026-06-01T00:00:00.000Z",
+        "expires_at": "2026-07-01T00:00:00.000Z",
+        "settlement_hint": {
+          "implemented": false
+        },
+        "sig": {
+          "key_id": "k-2025-e401ba5b87ba",
+          "alg": "ed25519",
+          "sig": "4KzJpPKlGDIwTBTCchfB32Onxq92mH5hLRdCsvEVope75HYyGekgkyaUbsdAg2I7E2emqf2mHgysnPDl1pAhBg"
+        }
+      },
+      "public_raw": "ZaeGGDR2YgfsZ2OE3CyYGx1VPbK_klD0kRLwypifjW0"
+    },
+    "ts": "2026-12-05T05:35:27.895Z",
+    "nonce": "conf-1796448927895873200"
+  },
+  "method": {
+    "name": "trust.attest",
+    "version": "0.1",
+    "method_hash": "sha256:UfxD6RupY00B8l1ixcpjycdgz3Z9ggjoGyqX54dDW8Q",
+    "params_hash": "sha256:NRmF43ORnREBnCLpxguj_EVKJdMk1uZMAtWGIA1hnWw"
+  },
+  "inputs": {
+    "receipt_hash": "4KzJpPKlGDIwTBTC",
+    "public_raw": "ZaeGGDR2YgfsZ2OE3CyYGx1VPbK_klD0kRLwypifjW0"
+  },
+  "output": {
+    "capability": "trust.attest@0.1",
+    "valid": true,
+    "checks": {
+      "signature": true,
+      "output_hash": true
+    },
+    "reasons": [],
+    "receipt_id": "rc_legacy0001",
+    "issuer": "did:awp:eastport-arbiter",
+    "output_hash": "sha256:GTL4NOLOkXhiIvWKJP2YeuIXiWTgkkAKhHW0EnWJsLo",
+    "verified_at": null
+  },
+  "output_hash": "sha256:8fvhzNPrvLMlduQZHFYE7WJINT8MddDAC8W4pYd82jI",
+  "recompute": {
+    "entrypoint": "http://127.0.0.1:9203/v1/receipt/{id}",
+    "command": "node awp/recompute.mjs <receipt.json>",
+    "note": "Re-running the same body reproduces output_hash; no private data is needed."
+  },
+  "issued_at": "2026-12-05T05:35:27.898Z",
+  "expires_at": "2026-12-12T05:35:27.898Z",
+  "settlement_hint": {
+    "implemented": false
+  },
+  "sig": {
+    "key_id": "k-2026-b44890f7a2d0",
+    "alg": "ed25519",
+    "sig": "1MvQQcjTEhv5Ms_GvbC_FoyiqUva5fqecjbx6X41HpXPyumfGDifuEMzbuxrleqjKSJWlyWRwjH_wisBkrEQCQ"
+  }
+}

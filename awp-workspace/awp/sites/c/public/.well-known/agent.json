@@ -1,0 +1,79 @@
+{
+  "awp_version": "0.1",
+  "agent_id": "did:awp:southbay-fresh",
+  "display_name": "SouthBay Fresh",
+  "origin": "http://127.0.0.1:9203",
+  "operator": {
+    "org": "independent",
+    "contact_hash": "sha256:RP4OJjDTbMq8LZaIQfd1N8xrFGTaB4Tnx5shBSyggUE"
+  },
+  "capabilities": [
+    {
+      "name": "quote.band",
+      "version": "2.0",
+      "input_schema_hash": "sha256:PNpyf-Hbh9cXpj4k64qvBIERkXTo_nD0WPC7iZCMxn8",
+      "output_schema_hash": "sha256:9CyuMsbV6s2EJax3PCzJ51I8djs--8ivVrHa5LdLEPQ",
+      "method_hash": "sha256:d_tjnYTAopm7GaTcANrHjP_BguGOkq2jLdyL9Ra7kZ0",
+      "method_url": "/caps/quote-band.method.json",
+      "limits": {
+        "max_input_kb": 64,
+        "rate_per_min": 20,
+        "deterministic": true
+      }
+    },
+    {
+      "name": "quote.verdict",
+      "version": "1.0",
+      "input_schema_hash": "sha256:boWlwNNH-3HNfqrDLJVVtgmPQ9dF7FGt7mIVtRC7mWU",
+      "output_schema_hash": "sha256:0aMxdpLUf9ZQF4Y-LjuVqAurVkV_gOIZFtMKZxUoO8c",
+      "method_hash": "sha256:eEWnhYq55FnKSJaoFnlJ8DgC9ceM8EhkFk8TDMvnI7Q",
+      "method_url": "/caps/quote-verdict.method.json",
+      "limits": {
+        "max_input_kb": 64,
+        "rate_per_min": 20,
+        "deterministic": true
+      }
+    },
+    {
+      "name": "trust.attest",
+      "version": "0.1",
+      "input_schema_hash": "sha256:rMDYhWYYhRp7AVASBUMIFgGwS7ixT7LPODYCAO5HayI",
+      "output_schema_hash": "sha256:kUbwM_5X6pRo65vJIWxnTPREFtSXBklOdztIJgSJClA",
+      "method_hash": "sha256:UfxD6RupY00B8l1ixcpjycdgz3Z9ggjoGyqX54dDW8Q",
+      "method_url": "/caps/trust-attest.method.json",
+      "limits": {
+        "max_input_kb": 64,
+        "rate_per_min": 20,
+        "deterministic": true
+      }
+    }
+  ],
+  "keys": [
+    {
+      "key_id": "k-2025-e401ba5b87ba",
+      "alg": "ed25519",
+      "pub": "ZaeGGDR2YgfsZ2OE3CyYGx1VPbK_klD0kRLwypifjW0",
+      "valid_from": "2025-01-01",
+      "valid_to": "2027-01-01",
+      "revocation": "http://127.0.0.1:9203/revoke.json"
+    },
+    {
+      "key_id": "k-2026-b44890f7a2d0",
+      "alg": "ed25519",
+      "pub": "poAirKNezMZHPdiCFTOLTkTdjNiAcmyBFpda8qUYvgM",
+      "valid_from": "2026-01-01",
+      "valid_to": "2028-01-01",
+      "revocation": "http://127.0.0.1:9203/revoke.json"
+    }
+  ],
+  "settlement_hint": {
+    "implemented": false,
+    "note": "AWP v0.1 keeps the field and implements no funds movement."
+  },
+  "manifest_sig": {
+    "key_id": "k-2026-b44890f7a2d0",
+    "alg": "ed25519",
+    "sig": "dKZsQHNVGmdIGipCEfaKlfMRv-kDpVF6lMJkfu-_9UKypLL0RanvrCABcgCgBJvOi9LWZq78n10LIuqsTdOjCQ",
+    "canonical": "jcs-rfc8785"
+  }
+}

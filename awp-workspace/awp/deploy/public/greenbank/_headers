@@ -1,0 +1,29 @@
+/*.js
+  Content-Type: text/javascript; charset=utf-8
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/greenbank_supply.network.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json
+
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

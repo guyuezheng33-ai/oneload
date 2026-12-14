@@ -1,0 +1,46 @@
+{
+  "as_of": "2026-12-05",
+  "blocked": [],
+  "customer": {
+    "decision": "sign",
+    "margin_usd": 1292.31,
+    "over_band": false
+  },
+  "rows": [
+    {
+      "band": [
+        0.197792,
+        0.691806
+      ],
+      "cell": "C1/SYR",
+      "floor_usd_kg": 0.1681,
+      "median": 0.34,
+      "qty_tonnes": 20.0,
+      "quote_usd_kg": 0.41,
+      "sell_by": "2026-12-07",
+      "sell_days": 2,
+      "snapshot": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+      "status": "ok",
+      "tier": "stale"
+    },
+    {
+      "band": [
+        2.514931,
+        3.118877
+      ],
+      "cell": "C3/MWI",
+      "floor_usd_kg": 2.3137,
+      "median": 2.82,
+      "qty_tonnes": 6.0,
+      "quote_usd_kg": 2.55,
+      "sell_by": "2026-12-08",
+      "sell_days": 3,
+      "snapshot": "sha256:ILRum1G1Tp_2i5yhV8tFYeJYuC3TPr9DGn-IGRVQq70",
+      "status": "ok",
+      "tier": "aging"
+    }
+  ],
+  "sheet_id": "sh_20261205_2r",
+  "stage": "order",
+  "total_tonnes": 26.0
+}

@@ -1,0 +1,216 @@
+{
+  "receipt_version": "1.0",
+  "receipt_id": "rc_8admxkcing9001",
+  "awp_version": "0.1",
+  "issuer": {
+    "agent_id": "did:awp:quote-desk-sg",
+    "key_id": "k-2026-e3f14b8e567d",
+    "origin": "http://127.0.0.1:9201"
+  },
+  "request": {
+    "method": "POST",
+    "body_hash": "sha256:CogA8Kz3ujb-rAauIKfR0EffkvOazAGtRnfRdulSR9c",
+    "body": {
+      "quote": {
+        "id": "b8-four-origin",
+        "commodity": "C1",
+        "grade": "RTL-A",
+        "quote_date": "2026-11-22",
+        "price": {
+          "value": 0.41,
+          "unit": "USD/kg",
+          "incoterm": "RETAIL_DOMESTIC"
+        },
+        "qty": {
+          "value": 20,
+          "unit": "t"
+        },
+        "destination": {
+          "country": "SYR",
+          "port": "LATTAKIA"
+        },
+        "supplier": {
+          "id_hash": "sha256:b8-probe",
+          "origin": "http://127.0.0.1:9299"
+        }
+      }
+    },
+    "ts": "2026-12-12T11:42:53.978Z",
+    "nonce": "mxkcilne-sbkk38w2"
+  },
+  "method": {
+    "name": "quote.verdict",
+    "version": "1.0",
+    "method_hash": "sha256:eEWnhYq55FnKSJaoFnlJ8DgC9ceM8EhkFk8TDMvnI7Q",
+    "params_hash": "sha256:AIhHkuy6VMLfJPt9Wo7Wg7sQeC6vOgsn4-6gX-tud6k"
+  },
+  "inputs": {
+    "desk_origin": "http://127.0.0.1:9300",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+    "quote_hash": "sha256:uDTQ9WhKFpGSCuaiYR4iN17yvBvHIqaZICEeC2W1sRU",
+    "desk_receipt_id": "rc_qd_99d28d94c4cb62",
+    "quote": {
+      "quote_id": "b8-four-origin",
+      "commodity": "C1",
+      "grade": "RTL-A",
+      "quote_date": "2026-11-22",
+      "price": {
+        "value": 0.41,
+        "unit": "USD/kg",
+        "incoterm": "RETAIL_DOMESTIC"
+      },
+      "qty": {
+        "value": 20,
+        "unit": "t"
+      },
+      "destination": {
+        "country": "SYR",
+        "port": "LATTAKIA"
+      },
+      "supplier": {
+        "id_hash": "sha256:b8-probe",
+        "origin": "http://127.0.0.1:9299"
+      }
+    },
+    "note": "estimation authority is the desk; this site forwards and re-signs, it does not re-estimate"
+  },
+  "output": {
+    "capability": "quote.verdict@1.0",
+    "verdict_state": "within",
+    "verdict_reason": [
+      "n_markets=77 >= 3",
+      "0.41 inside [0.207922, 0.647949]",
+      "age=68d -> stale",
+      "stale band: exploratory only, not to be used as a contract basis"
+    ],
+    "band": {
+      "hi": 0.647949,
+      "lo": 0.207922,
+      "median": 0.34,
+      "unit": "USD/kg"
+    },
+    "staleness": {
+      "tier": "stale",
+      "age_days": 68,
+      "width_inflation": 2.133333,
+      "contractual_use": false,
+      "exploratory": true
+    },
+    "comparability": {
+      "adjusted": false,
+      "band_incoterm": "RETAIL_DOMESTIC",
+      "note": null,
+      "quote_incoterm": "RETAIL_DOMESTIC"
+    },
+    "detail": {},
+    "receipt_id": "rc_qd_99d28d94c4cb62",
+    "receipt": {
+      "band": {
+        "hi": 0.647949,
+        "lo": 0.207922,
+        "median": 0.34,
+        "unit": "USD/kg"
+      },
+      "band_method": {
+        "bootstrap": "cluster_BCa_by_market",
+        "channel": "retail",
+        "estimator": "weighted_median+weighted_quantile_10_90",
+        "incoterm": "RETAIL_DOMESTIC"
+      },
+      "band_source": {
+        "dataset": "https://data.humdata.org/dataset/global-wfp-food-prices",
+        "license": "CC BY 4.0",
+        "window": {
+          "days": 365,
+          "from": "2025-11-22",
+          "to": "2026-11-22"
+        }
+      },
+      "commodity": "C1",
+      "comparability": {
+        "adjusted": false,
+        "band_incoterm": "RETAIL_DOMESTIC",
+        "note": null,
+        "quote_incoterm": "RETAIL_DOMESTIC"
+      },
+      "country": "SYR",
+      "detail": {},
+      "grade": "RTL-A",
+      "normalize_fail_rate": 0,
+      "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+      "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+      "quote_date": "2026-11-22",
+      "quote_hash": "sha256:uDTQ9WhKFpGSCuaiYR4iN17yvBvHIqaZICEeC2W1sRU",
+      "quote_id": "b8-four-origin",
+      "receipt_id": "rc_qd_99d28d94c4cb62",
+      "receipt_version": "1.0",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "k-2026-e3f14b8e567d",
+        "public_raw": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+        "sig": "QiQY8Vb_AYrh_XbBPDOHdP0W40wEc3hvkesgUkB_9JVaMyYzXUsyql5zKb8hitPRQHGo8kaf48BOU5AOvHS_Cg"
+      },
+      "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+      "staleness": {
+        "age_days": 68,
+        "as_of_freshest": "2026-09-15",
+        "band_effective": {
+          "hi": 0.647949,
+          "lo": 0.207922
+        },
+        "band_raw": {
+          "hi": 0.46,
+          "lo": 0.27
+        },
+        "contractual_use": false,
+        "exploratory": true,
+        "half_life_days": 30,
+        "kappa": 0.5,
+        "tier": "stale",
+        "width_inflation": 2.133333
+      },
+      "stats": {
+        "bootstrap": {
+          "B": 2000,
+          "acceleration": -0.018993,
+          "z0": -0.02695
+        },
+        "dispersion_cv": 0.372813,
+        "merged_market_to_country": false,
+        "n_countries": 1,
+        "n_market_months": 683,
+        "n_markets": 77,
+        "n_obs": 683,
+        "oos_covered": 0.766514
+      },
+      "supplier": {
+        "id_hash": "sha256:b8-probe",
+        "origin": "http://127.0.0.1:9299"
+      },
+      "verdict": "within",
+      "verdict_reason": [
+        "n_markets=77 >= 3",
+        "0.41 inside [0.207922, 0.647949]",
+        "age=68d -> stale",
+        "stale band: exploratory only, not to be used as a contract basis"
+      ]
+    }
+  },
+  "output_hash": "sha256:x3FMWLDGbMtLJY23YTiBAKe710yHi9atrwvcir2HLQY",
+  "recompute": {
+    "entrypoint": "http://127.0.0.1:9201/v1/receipt/{id}",
+    "command": "node awp/recompute.mjs <receipt.json>",
+    "note": "Re-running the same body reproduces output_hash; no private data is needed."
+  },
+  "issued_at": "2026-12-12T11:42:56.313Z",
+  "expires_at": "2026-12-19T11:42:56.313Z",
+  "settlement_hint": {
+    "implemented": false
+  },
+  "sig": {
+    "key_id": "k-2026-e3f14b8e567d",
+    "alg": "ed25519",
+    "sig": "Ps3qdGiKRbwU5TaPHB3Gfz3a1h4ZDLiERA4hqZy0QFU-Or-_8voDsOe-k8CxlxfDbup-yLHunbaHcYdhNZuHDA"
+  }
+}

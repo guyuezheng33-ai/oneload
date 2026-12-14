@@ -1,0 +1,33 @@
+target-version = "py313"
+line-length = 110
+
+# 只 lint 本仓库自己的代码：官方上游随包（vendor）、上游 lock 快照（.forge_lock）、
+# cohort 研究脚本（不随产品交付）不参与风格判定。
+extend-exclude = [
+    "awp-workspace/vendor",
+    "awp-workspace/quote_desk/.forge_lock",
+    "cohort-proxy",
+    ".ruff_cache",
+]
+
+[lint]
+select = [
+    "E4", "E7", "E9",   # pycodestyle 错误
+    "F",                # pyflakes
+    "I",                # isort
+    "UP",               # pyupgrade
+    "B",                # bugbear
+    "SIM",              # simplify
+    "PERF",             # perflint
+    "RUF",              # ruff 自身规则
+]
+# 中文说明与全角标点是本项目正文的一部分，不按「易混字符」报错。
+ignore = [
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[lint.per-file-ignores]
+"awp-workspace/awp/conformance/run.py" = ["E402"]
+"awp-workspace/quote_desk/tests/*.py" = ["UP031"]

@@ -1,0 +1,10 @@
+{
+  "id": "b8-four-origin",
+  "commodity": "C1",
+  "grade": "RTL-A",
+  "quote_date": "2026-11-22",
+  "price": { "value": 0.41, "unit": "USD/kg", "incoterm": "RETAIL_DOMESTIC" },
+  "qty": { "value": 20, "unit": "t" },
+  "destination": { "country": "SYR", "port": "LATTAKIA" },
+  "supplier": { "id_hash": "sha256:b8-probe", "origin": "http://127.0.0.1:9299" }
+}

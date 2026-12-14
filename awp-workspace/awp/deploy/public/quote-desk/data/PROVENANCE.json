@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "note": "One passport per data file. A file without nature, source, licence, caveat and sha256 is not delivered. Peer-origin consistency is checked from the awp package: cd awp-workspace/awp && npm test (tests/peers_consistency.test.mjs); the five quote verdicts and lock rules are checked by node tools/verify_deploy.mjs and the root pytest suite.",
+  "files": [
+    {
+      "path": "data/quotes.js",
+      "nature": "synthetic",
+      "source": "Five hand-written supplier quotes. GreenBank Supply, SouthBay Fresh and EastPort Produce are fictional; the origins are two real Philippine tomato regions (PHL-CAR, PHL-R3).",
+      "license": "project-own demo data, no third-party rights attached",
+      "caveat": "The quotes are illustrative and claim nothing about any real supplier. The range they are settled against is data/bands.js, which is a measurement; this file only says what a fictional supplier asked.",
+      "asOf": "2026-11-20",
+      "sha256": "d9bc5b944fe571a0eb98093024fc8cac8c47efd33da76eee66af3650b37bed60"
+    },
+    {
+      "path": "data/bands.js",
+      "nature": "real",
+      "source": "WFP Food Prices (Vulnerability Analysis and Mapping), Global dataset on HDX: https://data.humdata.org/dataset/global-wfp-food-prices. Filters: country PHL, commodity Tomatoes (114), unit KG, priceflag actual, pricetype Retail, month 11, usdprice > 0. Built by tools/build_bands.mjs, which records the sha256 of every raw CSV it read.",
+      "license": "CC BY 4.0, as published on HDX for the Global WFP Food Prices dataset",
+      "caveat": "120 observations, month 11 of 2024-2025, fitted on 61 of 76 markets. The band is pooled nationally because no region carries enough month-11 prices for its own. Out-of-sample: 23 of 30 held-out market prices inside the range (76.7%). These are retail prices inside the origin country, not export or landed costs, which is why the band is compared with the unit price and never with the landed total.",
+      "asOf": "2026-11-21",
+      "sha256": "a01268a73130621bdb374ae7a2d4228e0157fb25a4b7f059731b8c4611217dda"
+    }
+  ]
+}

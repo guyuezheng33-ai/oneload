@@ -1,0 +1,141 @@
+{
+  "admitted_total": 15941,
+  "cells": {
+    "C1/ETH": {
+      "admitted": 340,
+      "fail_rate": 0.0,
+      "total": 340,
+      "trace_complete": 340,
+      "trace_complete_rate": 1.0
+    },
+    "C1/IRQ": {
+      "admitted": 415,
+      "fail_rate": 0.0,
+      "total": 415,
+      "trace_complete": 415,
+      "trace_complete_rate": 1.0
+    },
+    "C1/LBY": {
+      "admitted": 420,
+      "fail_rate": 0.0,
+      "total": 420,
+      "trace_complete": 420,
+      "trace_complete_rate": 1.0
+    },
+    "C1/MWI": {
+      "admitted": 1069,
+      "fail_rate": 0.0,
+      "total": 1069,
+      "trace_complete": 1069,
+      "trace_complete_rate": 1.0
+    },
+    "C1/PHL": {
+      "admitted": 1810,
+      "fail_rate": 0.0,
+      "total": 1810,
+      "trace_complete": 1810,
+      "trace_complete_rate": 1.0
+    },
+    "C1/SYR": {
+      "admitted": 1624,
+      "fail_rate": 0.0,
+      "total": 1624,
+      "trace_complete": 1624,
+      "trace_complete_rate": 1.0
+    },
+    "C1/TJK": {
+      "admitted": 345,
+      "fail_rate": 0.0,
+      "total": 345,
+      "trace_complete": 345,
+      "trace_complete_rate": 1.0
+    },
+    "C2/ETH": {
+      "admitted": 634,
+      "fail_rate": 0.0,
+      "total": 634,
+      "trace_complete": 634,
+      "trace_complete_rate": 1.0
+    },
+    "C2/IRQ": {
+      "admitted": 414,
+      "fail_rate": 0.0,
+      "total": 414,
+      "trace_complete": 414,
+      "trace_complete_rate": 1.0
+    },
+    "C2/LBY": {
+      "admitted": 420,
+      "fail_rate": 0.0,
+      "total": 420,
+      "trace_complete": 420,
+      "trace_complete_rate": 1.0
+    },
+    "C2/MWI": {
+      "admitted": 1496,
+      "fail_rate": 0.0,
+      "total": 1496,
+      "trace_complete": 1496,
+      "trace_complete_rate": 1.0
+    },
+    "C2/SYR": {
+      "admitted": 1627,
+      "fail_rate": 0.0,
+      "total": 1627,
+      "trace_complete": 1627,
+      "trace_complete_rate": 1.0
+    },
+    "C2/TJK": {
+      "admitted": 345,
+      "fail_rate": 0.0,
+      "total": 345,
+      "trace_complete": 345,
+      "trace_complete_rate": 1.0
+    },
+    "C3/ETH": {
+      "admitted": 285,
+      "fail_rate": 0.0,
+      "total": 285,
+      "trace_complete": 285,
+      "trace_complete_rate": 1.0
+    },
+    "C3/IRQ": {
+      "admitted": 415,
+      "fail_rate": 0.0,
+      "total": 415,
+      "trace_complete": 415,
+      "trace_complete_rate": 1.0
+    },
+    "C3/LBY": {
+      "admitted": 420,
+      "fail_rate": 0.0,
+      "total": 420,
+      "trace_complete": 420,
+      "trace_complete_rate": 1.0
+    },
+    "C3/MWI": {
+      "admitted": 1890,
+      "fail_rate": 0.0,
+      "total": 1890,
+      "trace_complete": 1890,
+      "trace_complete_rate": 1.0
+    },
+    "C3/SYR": {
+      "admitted": 1627,
+      "fail_rate": 0.0,
+      "total": 1627,
+      "trace_complete": 1627,
+      "trace_complete_rate": 1.0
+    },
+    "C3/TJK": {
+      "admitted": 345,
+      "fail_rate": 0.0,
+      "total": 345,
+      "trace_complete": 345,
+      "trace_complete_rate": 1.0
+    }
+  },
+  "params_hash": "sha256:WNcB3iEp7b51VG-CCSU2RYovYKf1fDXtmH72glVeiuI",
+  "quarantine_reasons": {},
+  "quarantined_total": 0
+}

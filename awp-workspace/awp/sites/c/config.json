@@ -1,0 +1,17 @@
+{
+  "awp_version": "0.1",
+  "slug": "c",
+  "agent_id": "did:awp:southbay-fresh",
+  "display_name": "SouthBay Fresh",
+  "origin": "http://127.0.0.1:9203",
+  "port": 9203,
+  "capabilities": [
+    "quote.band",
+    "quote.verdict",
+    "trust.attest"
+  ],
+  "active_key_id": "k-2026-b44890f7a2d0",
+  "local_verdict": true,
+  "history_key_id": "k-2025-e401ba5b87ba",
+  "note": "supplier that under-quotes; also attests receipts it is shown, and holds a rotated key pair for C14"
+}

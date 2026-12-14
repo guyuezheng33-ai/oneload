@@ -1,0 +1,527 @@
+{
+  "cells": {
+    "C1/ETH": {
+      "band": {
+        "hi": 0.82,
+        "lo": 0.39,
+        "median": 0.66
+      },
+      "coverage_aged": 0.943396,
+      "coverage_raw": 0.735849,
+      "covered_aged": 50,
+      "covered_raw": 39,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.211549,
+      "median_drift": -0.029412,
+      "n_test": 53,
+      "n_test_markets": 53,
+      "n_train_markets": 30,
+      "n_train_obs": 184,
+      "published_band_median": 0.68,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C1/IRQ": {
+      "band": {
+        "hi": 0.76,
+        "lo": 0.38,
+        "median": 0.57
+      },
+      "coverage_aged": 0.974359,
+      "coverage_raw": 0.846154,
+      "covered_aged": 38,
+      "covered_raw": 33,
+      "cutoff": "2026-08-17",
+      "horizon_days": 90,
+      "last_observation": "2026-11-15",
+      "mape_vs_median": 0.233018,
+      "median_drift": -0.136364,
+      "n_test": 39,
+      "n_test_markets": 39,
+      "n_train_markets": 18,
+      "n_train_obs": 196,
+      "published_band_median": 0.66,
+      "status": "ok",
+      "test_months": [
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ]
+    },
+    "C1/LBY": {
+      "band": {
+        "hi": 1.11,
+        "lo": 0.39,
+        "median": 0.78
+      },
+      "coverage_aged": 1,
+      "coverage_raw": 0.761905,
+      "covered_aged": 63,
+      "covered_raw": 48,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.322344,
+      "median_drift": -0.257143,
+      "n_test": 63,
+      "n_test_markets": 63,
+      "n_train_markets": 21,
+      "n_train_obs": 189,
+      "published_band_median": 1.05,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C1/MWI": {
+      "band": {
+        "hi": 2.08,
+        "lo": 0.69,
+        "median": 1.73
+      },
+      "coverage_aged": 0.969925,
+      "coverage_raw": 0.766917,
+      "covered_aged": 258,
+      "covered_raw": 204,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.501543,
+      "median_drift": 1.507246,
+      "n_test": 266,
+      "n_test_markets": 266,
+      "n_train_markets": 97,
+      "n_train_obs": 803,
+      "published_band_median": 0.69,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C1/PHL": {
+      "band": {
+        "hi": 1.96,
+        "lo": 0.94,
+        "median": 1.42
+      },
+      "coverage_aged": 0.964912,
+      "coverage_raw": 0.70614,
+      "covered_aged": 220,
+      "covered_raw": 161,
+      "cutoff": "2026-07-17",
+      "horizon_days": 90,
+      "last_observation": "2026-10-15",
+      "mape_vs_median": 0.269366,
+      "median_drift": -0.169591,
+      "n_test": 228,
+      "n_test_markets": 228,
+      "n_train_markets": 76,
+      "n_train_obs": 912,
+      "published_band_median": 1.71,
+      "status": "ok",
+      "test_months": [
+        "2026-08",
+        "2026-09",
+        "2026-10"
+      ]
+    },
+    "C1/SYR": {
+      "band": {
+        "hi": 1.17,
+        "lo": 0.47,
+        "median": 0.65
+      },
+      "coverage_aged": 0.556122,
+      "coverage_raw": 0.066327,
+      "covered_aged": 109,
+      "covered_raw": 13,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.457064,
+      "median_drift": 0.911765,
+      "n_test": 196,
+      "n_test_markets": 196,
+      "n_train_markets": 73,
+      "n_train_obs": 852,
+      "published_band_median": 0.34,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C1/TJK": {
+      "band": {
+        "hi": 2.32,
+        "lo": 0.48,
+        "median": 1.02
+      },
+      "coverage_aged": 0.977778,
+      "coverage_raw": 0.844444,
+      "covered_aged": 44,
+      "covered_raw": 38,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.386275,
+      "median_drift": 0.259259,
+      "n_test": 45,
+      "n_test_markets": 45,
+      "n_train_markets": 15,
+      "n_train_obs": 180,
+      "published_band_median": 0.81,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C2/ETH": {
+      "band": {
+        "hi": 1.14,
+        "lo": 0.79,
+        "median": 0.93
+      },
+      "coverage_aged": 0.95283,
+      "coverage_raw": 0.849057,
+      "covered_aged": 101,
+      "covered_raw": 90,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.124366,
+      "median_drift": 0.01087,
+      "n_test": 106,
+      "n_test_markets": 106,
+      "n_train_markets": 43,
+      "n_train_obs": 350,
+      "published_band_median": 0.92,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C2/IRQ": {
+      "band": {
+        "hi": 1.91,
+        "lo": 1.34,
+        "median": 1.53
+      },
+      "coverage_aged": 0.871795,
+      "coverage_raw": 0.692308,
+      "covered_aged": 34,
+      "covered_raw": 27,
+      "cutoff": "2026-08-17",
+      "horizon_days": 90,
+      "last_observation": "2026-11-15",
+      "mape_vs_median": 0.171946,
+      "median_drift": -0.110465,
+      "n_test": 39,
+      "n_test_markets": 39,
+      "n_train_markets": 18,
+      "n_train_obs": 195,
+      "published_band_median": 1.72,
+      "status": "ok",
+      "test_months": [
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ]
+    },
+    "C2/LBY": {
+      "band": {
+        "hi": 1.05,
+        "lo": 0.78,
+        "median": 0.86
+      },
+      "coverage_aged": 0.650794,
+      "coverage_raw": 0.365079,
+      "covered_aged": 41,
+      "covered_raw": 23,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.333333,
+      "median_drift": -0.264957,
+      "n_test": 63,
+      "n_test_markets": 63,
+      "n_train_markets": 21,
+      "n_train_obs": 189,
+      "published_band_median": 1.17,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C2/MWI": {
+      "band": {
+        "hi": 2.31,
+        "lo": 1.44,
+        "median": 1.73
+      },
+      "coverage_aged": 0.950758,
+      "coverage_raw": 0.901515,
+      "covered_aged": 251,
+      "covered_raw": 238,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.18554,
+      "median_drift": -0.117347,
+      "n_test": 264,
+      "n_test_markets": 264,
+      "n_train_markets": 97,
+      "n_train_obs": 957,
+      "published_band_median": 1.96,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C2/SYR": {
+      "band": {
+        "hi": 1.26,
+        "lo": 1.02,
+        "median": 1.13
+      },
+      "coverage_aged": 0.877551,
+      "coverage_raw": 0.693878,
+      "covered_aged": 172,
+      "covered_raw": 136,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.081723,
+      "median_drift": 0.046296,
+      "n_test": 196,
+      "n_test_markets": 196,
+      "n_train_markets": 73,
+      "n_train_obs": 852,
+      "published_band_median": 1.08,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C2/TJK": {
+      "band": {
+        "hi": 2.28,
+        "lo": 1.31,
+        "median": 1.76
+      },
+      "coverage_aged": 0.977778,
+      "coverage_raw": 0.777778,
+      "covered_aged": 44,
+      "covered_raw": 35,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.183712,
+      "median_drift": 0.017341,
+      "n_test": 45,
+      "n_test_markets": 45,
+      "n_train_markets": 15,
+      "n_train_obs": 180,
+      "published_band_median": 1.73,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C3/ETH": {
+      "band": {
+        "hi": 1.56,
+        "lo": 0.8,
+        "median": 1.16
+      },
+      "coverage_aged": 0.914894,
+      "coverage_raw": 0.851064,
+      "covered_aged": 43,
+      "covered_raw": 40,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.244681,
+      "median_drift": -0.064516,
+      "n_test": 47,
+      "n_test_markets": 47,
+      "n_train_markets": 16,
+      "n_train_obs": 161,
+      "published_band_median": 1.24,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C3/IRQ": {
+      "band": {
+        "hi": 1.15,
+        "lo": 0.76,
+        "median": 1.04
+      },
+      "coverage_aged": 1,
+      "coverage_raw": 1,
+      "covered_aged": 39,
+      "covered_raw": 39,
+      "cutoff": "2026-08-17",
+      "horizon_days": 90,
+      "last_observation": "2026-11-15",
+      "mape_vs_median": 0.117604,
+      "median_drift": 0.050505,
+      "n_test": 39,
+      "n_test_markets": 39,
+      "n_train_markets": 18,
+      "n_train_obs": 196,
+      "published_band_median": 0.99,
+      "status": "ok",
+      "test_months": [
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ]
+    },
+    "C3/LBY": {
+      "band": {
+        "hi": 0.95,
+        "lo": 0.59,
+        "median": 0.78
+      },
+      "coverage_aged": 0.587302,
+      "coverage_raw": 0.571429,
+      "covered_aged": 37,
+      "covered_raw": 36,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.264143,
+      "median_drift": -0.071429,
+      "n_test": 63,
+      "n_test_markets": 63,
+      "n_train_markets": 21,
+      "n_train_obs": 189,
+      "published_band_median": 0.84,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C3/MWI": {
+      "band": {
+        "hi": 3.37,
+        "lo": 2.68,
+        "median": 2.96
+      },
+      "coverage_aged": 0.825623,
+      "coverage_raw": 0.758007,
+      "covered_aged": 232,
+      "covered_raw": 213,
+      "cutoff": "2026-08-17",
+      "horizon_days": 90,
+      "last_observation": "2026-11-15",
+      "mape_vs_median": 0.068529,
+      "median_drift": 0.034965,
+      "n_test": 281,
+      "n_test_markets": 281,
+      "n_train_markets": 97,
+      "n_train_obs": 1076,
+      "published_band_median": 2.86,
+      "status": "ok",
+      "test_months": [
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ]
+    },
+    "C3/SYR": {
+      "band": {
+        "hi": 0.85,
+        "lo": 0.64,
+        "median": 0.76
+      },
+      "coverage_aged": 0.836735,
+      "coverage_raw": 0.795918,
+      "covered_aged": 164,
+      "covered_raw": 156,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.088279,
+      "median_drift": -0.025641,
+      "n_test": 196,
+      "n_test_markets": 196,
+      "n_train_markets": 73,
+      "n_train_obs": 852,
+      "published_band_median": 0.78,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "C3/TJK": {
+      "band": {
+        "hi": 1.38,
+        "lo": 1.05,
+        "median": 1.15
+      },
+      "coverage_aged": 0.911111,
+      "coverage_raw": 0.866667,
+      "covered_aged": 41,
+      "covered_raw": 39,
+      "cutoff": "2026-06-17",
+      "horizon_days": 90,
+      "last_observation": "2026-09-15",
+      "mape_vs_median": 0.080773,
+      "median_drift": -0.025424,
+      "n_test": 45,
+      "n_test_markets": 45,
+      "n_train_markets": 15,
+      "n_train_obs": 180,
+      "published_band_median": 1.18,
+      "status": "ok",
+      "test_months": [
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    }
+  },
+  "horizon_days": 90,
+  "method": "forward holdout: band rebuilt from observations <= last_observation - horizon, with the production half-life and kappa (no re-fit); scored on market medians of the months that start after the split",
+  "overall": {
+    "cells_ok": 19,
+    "cells_total": 19,
+    "coverage_aged": 0.871152,
+    "coverage_raw": 0.707124,
+    "mape_vs_median": 0.23284,
+    "n_test_market_months": 2274
+  }
+}

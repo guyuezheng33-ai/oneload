@@ -1,0 +1,45 @@
+{
+  "model": "log(PHP per kg) ~ year fixed effects + month fixed effects, monthly OLS",
+  "source": "DA Bantay Presyo, Weekly Average Prices, NCR retail tomato",
+  "source_artifact": "artifacts/da_ph_weekly.json",
+  "weeks_used": 69,
+  "years": [
+    2024,
+    2025,
+    2026
+  ],
+  "reference_year": 2024,
+  "weeks_by_month": {
+    "01": 6,
+    "02": 2,
+    "03": 2,
+    "04": 3,
+    "05": 10,
+    "06": 8,
+    "07": 8,
+    "08": 9,
+    "09": 6,
+    "10": 5,
+    "11": 8,
+    "12": 2
+  },
+  "indices": {
+    "january": 0.948,
+    "february": 1.13,
+    "march": 0.807,
+    "april": 0.611,
+    "may": 0.646,
+    "june": 0.815,
+    "july": 1.364,
+    "august": 1.115,
+    "september": 1.316,
+    "october": 1.207,
+    "november": 1.281,
+    "december": 1.161
+  },
+  "november": 1.281,
+  "december": 1.161,
+  "phase_factor_december_over_november": 0.906,
+  "r2": 0.688,
+  "coverage_caveat": "95 of the 165 published weekly PDFs are image-only scans with no text layer and are excluded. The index therefore rests on 70 weeks that cluster in 2024 and 2026; 2025 is thin. Read it as an independent second estimate, not as a three-year census."
+}

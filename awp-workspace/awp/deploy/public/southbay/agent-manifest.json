@@ -1,0 +1,64 @@
+{
+  "brand": "SouthBay Fresh Assistant",
+  "networks": [
+    {
+      "name": "southbay_fresh",
+      "front_man": "southbay_fresh",
+      "hocon": "./southbay_fresh.network.json",
+      "description": "SouthBay Fresh: Region III lowland tomatoes at the lowest unit price on the desk.",
+      "tags": ["agentified-website", "supplier-quote"],
+      "sample_queries": [
+        "What is your landed cost per kg for tomatoes this month?",
+        "Is the cold-chain surcharge included in your unit price, or is it a separate line?",
+        "Do you attach an origin certificate, and how many days until you can load?",
+        "A buyer's desk says your price is outside the published band. What do you say to that?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This supplier site calls no other site. A buyer's desk may call it after its visitor agrees on a consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "southbay_fresh",
+    "front_man": "southbay_fresh",
+    "available": false,
+    "reason": "Static bundle; a public MCP facade needs an application host."
+  },
+  "theme": { "primary": "#8a5a12" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "southbay_fresh",
+        "front_man": "southbay_fresh",
+        "aliases": ["southbay_fresh"],
+        "url": "southbay_fresh"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_supplier_quote"]
+  }
+}

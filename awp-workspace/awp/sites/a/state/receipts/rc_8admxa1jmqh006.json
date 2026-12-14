@@ -1,0 +1,109 @@
+{
+  "receipt_version": "1.0",
+  "receipt_id": "rc_8admxa1jmqh006",
+  "awp_version": "0.1",
+  "issuer": {
+    "agent_id": "did:awp:quote-desk-sg",
+    "key_id": "k-2026-e3f14b8e567d",
+    "origin": "http://127.0.0.1:9201"
+  },
+  "request": {
+    "method": "POST",
+    "body_hash": "sha256:YRWoGJhQseIySqNEpe3T1-rw687mqXNuBdMhsUeZ9sc",
+    "body": {
+      "quote": {
+        "id": "CONF-1",
+        "supplier": "conformance",
+        "origin": "PHL",
+        "unit_price": 1.9,
+        "freight": 0.35,
+        "cold_chain": 0.15,
+        "certificate": true
+      },
+      "band_id": "band-phl-11"
+    },
+    "ts": "2026-12-05T06:38:04.423Z",
+    "nonce": "conf-1796452684423850600"
+  },
+  "method": {
+    "name": "quote.chain",
+    "version": "1.0",
+    "method_hash": "sha256:1RO0droKdaafifXaRPURPjAULPMeDG5n2lj8YwM2C4U",
+    "params_hash": "sha256:s4_x6D64EhofYt3gUjBP0DYtNx4JtdEpcTqwd9-oHXU"
+  },
+  "inputs": {
+    "band_id": "band-phl-11",
+    "supplier_origin": "http://127.0.0.1:9202",
+    "arbiter_origin": "http://127.0.0.1:9203",
+    "hop_receipts": [
+      {
+        "receipt_id": "rc_g1umxa1jmpq001",
+        "output_hash": "sha256:HhT_EI88Z5NLvoseuhIoYSRqVO2Irq3ThQK0eG_YHD8"
+      },
+      {
+        "receipt_id": "rc_ljamxa1jmqa021",
+        "output_hash": "sha256:TrhXaS_FxsVh3dlGkCYKXZkP_SV_I41vXtl6-SRNRuk"
+      }
+    ]
+  },
+  "output": {
+    "capability": "quote.chain@1.0",
+    "band_id": "band-phl-11",
+    "verdict": "PASS",
+    "unit_price": 1.9,
+    "landed": 2.4,
+    "delta_pct": null,
+    "flip_pct": 23.1,
+    "band": {
+      "origin": "PHL",
+      "low": 1.32,
+      "high": 2.47,
+      "median": 1.84,
+      "samples": 120,
+      "coverage": 76.7,
+      "window": "2024-2025, month 11"
+    },
+    "invariants": {
+      "every_hop_verified": true,
+      "path": "A->B->C",
+      "attestation": true
+    },
+    "hops": [
+      {
+        "hop": 1,
+        "origin": "http://127.0.0.1:9202",
+        "agent_id": "did:awp:greenbank-supply",
+        "capability": "quote.band",
+        "receipt_id": "rc_g1umxa1jmpq001",
+        "output_hash": "sha256:HhT_EI88Z5NLvoseuhIoYSRqVO2Irq3ThQK0eG_YHD8",
+        "key_id": "k-2026-d7c0a1e19da0"
+      },
+      {
+        "hop": 2,
+        "origin": "http://127.0.0.1:9203",
+        "agent_id": "did:awp:southbay-fresh",
+        "capability": "trust.attest",
+        "receipt_id": "rc_ljamxa1jmqa021",
+        "output_hash": "sha256:TrhXaS_FxsVh3dlGkCYKXZkP_SV_I41vXtl6-SRNRuk",
+        "key_id": "k-2026-b44890f7a2d0"
+      }
+    ]
+  },
+  "output_hash": "sha256:Mb8fY87fiFWeEtiSzCNKJWLLnPGa4rl8Dq3S_FKudSo",
+  "recompute": {
+    "entrypoint": "node awp/tools/call.mjs --cap quote.chain",
+    "command": "node awp/conformance/run.py --only C15",
+    "mode": "verify_children",
+    "note": "This capability composes two deterministic calls. Its own output binds both child receipts by id and hash, so a third party verifies the children offline instead of re-running A."
+  },
+  "issued_at": "2026-12-05T06:38:04.505Z",
+  "expires_at": "2026-12-12T06:38:04.505Z",
+  "settlement_hint": {
+    "implemented": false
+  },
+  "sig": {
+    "key_id": "k-2026-e3f14b8e567d",
+    "alg": "ed25519",
+    "sig": "3HwhHm3UEvQrDpLes1j9i0N-RYbIRlnowDgr7PV43E_6Oa2MzQlCz4d6w-EOb2NRvuQQkoiFj70rfc-6MBOPDg"
+  }
+}

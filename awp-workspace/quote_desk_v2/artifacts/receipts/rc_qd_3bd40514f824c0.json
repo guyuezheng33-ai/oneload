@@ -1,0 +1,87 @@
+{
+  "band": null,
+  "band_method": {
+    "bootstrap": "cluster_BCa_by_market",
+    "channel": "retail",
+    "estimator": "weighted_median+weighted_quantile_10_90",
+    "incoterm": "RETAIL_DOMESTIC"
+  },
+  "band_source": {
+    "dataset": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "license": "CC BY 4.0",
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "commodity": "C1",
+  "comparability": {
+    "adjusted": false,
+    "band_incoterm": "RETAIL_DOMESTIC",
+    "note": null,
+    "quote_incoterm": "RETAIL_DOMESTIC"
+  },
+  "country": "SYR",
+  "detail": {
+    "missing": [
+      "observations newer than 90 days before the quote date"
+    ]
+  },
+  "grade": "RTL-A",
+  "normalize_fail_rate": null,
+  "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+  "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+  "quote_date": "2027-01-13",
+  "quote_hash": "sha256:-3Ys4kwrRNekWLPpur3myakCgDGWZsqrjeyKZN0-xrs",
+  "quote_id": "q_c1_syr_expired",
+  "receipt_id": "rc_qd_3bd40514f824c0",
+  "receipt_version": "1.0",
+  "sig": {
+    "alg": "ed25519",
+    "key_id": "k-2026-e3f14b8e567d",
+    "public_raw": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+    "sig": "Xs9xYxHeipqqskryIMr0kDCAFBHWagFyRnd2U_r0--yGOQBWVm2Vzbfh9x61WijY7ArUzcA1bNUHVi8exFwUAA"
+  },
+  "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+  "staleness": {
+    "age_days": 120,
+    "as_of_freshest": "2026-09-15",
+    "band_effective": {
+      "hi": 0.842007,
+      "lo": 0.170268
+    },
+    "band_raw": {
+      "hi": 0.46,
+      "lo": 0.27
+    },
+    "contractual_use": false,
+    "exploratory": false,
+    "half_life_days": 30,
+    "kappa": 0.5,
+    "tier": "expired",
+    "width_inflation": 3
+  },
+  "stats": {
+    "bootstrap": {
+      "B": 2000,
+      "acceleration": -0.018993,
+      "z0": -0.02695
+    },
+    "dispersion_cv": 0.372813,
+    "merged_market_to_country": false,
+    "n_countries": 1,
+    "n_market_months": 683,
+    "n_markets": 77,
+    "n_obs": 683
+  },
+  "supplier": {
+    "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+    "origin": "https://southbay.trycloudflare.com"
+  },
+  "verdict": "insufficient_data",
+  "verdict_reason": [
+    "staleness_expired",
+    "age=120d > 90d, band withdrawn"
+  ]
+}

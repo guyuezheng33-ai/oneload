@@ -1,0 +1,27 @@
+{
+  "name": "one-load-awp-sites",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Four AWP origins + the JS parity tools for One Load. No third-party dependencies: every import is a node: builtin or a relative file.",
+  "engines": {
+    "node": "22.23.2"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "scripts": {
+    "test": "node --test tests/peers_consistency.test.mjs tests/ledger.test.mjs tests/own_quote.test.mjs tests/almanac.test.mjs tests/witness.test.mjs tests/anchor.test.mjs tests/seal_lock.test.mjs tests/first_load.test.mjs",
+    "verify": "node tools/verify_deploy.mjs",
+    "anchor": "node tools/stamp_day.mjs",
+    "anchor:verify": "node tools/verify_anchors.mjs",
+    "judge": "node tools/judge_path.mjs",
+    "prepare": "node tools/prepare_deploy.mjs",
+    "site:a": "node server.mjs --site a --port 9201 --static deploy/public/quote-desk",
+    "site:b": "node server.mjs --site b --port 9202 --static deploy/public/greenbank",
+    "site:c": "node server.mjs --site c --port 9203 --static deploy/public/southbay",
+    "site:d": "node server.mjs --site d --port 9204 --static deploy/public/eastport",
+    "parity:band": "node tools/band_parity.mjs",
+    "parity:verdict": "node tools/verdict_parity.mjs",
+    "b8": "node tools/b8_origins.mjs"
+  }
+}
+

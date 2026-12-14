@@ -1,0 +1,795 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://one-load.example/awp/quote.verdict.schema.json",
+  "title": "quote.verdict@1.0 — invocation and answer",
+  "description": "Machine-readable form of what AWP-0.1 §5-§6 describes in prose. Two objects: the envelope a caller signs, and the answer a responder signs back. A responder that validates against this schema satisfies the shape half of the spec; the signature half is covered by awp/spec/awp_verify.py and `python -m qd verify`.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/invocation"
+    },
+    {
+      "$ref": "#/$defs/response"
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+    },
+    "receiptId": {
+      "type": "string",
+      "pattern": "^rc_[a-z0-9]+(_[a-z0-9]+)*$",
+      "minLength": 10,
+      "maxLength": 32,
+      "description": "desk receipts look like rc_qd_<14 hex>; an origin's own invocation receipt looks like rc_<base36>. Both are opaque to callers."
+    },
+    "incoterm": {
+      "type": "string",
+      "enum": [
+        "RETAIL_DOMESTIC",
+        "FOB",
+        "CIF"
+      ]
+    },
+    "commodity": {
+      "type": "string",
+      "enum": [
+        "C1",
+        "C2",
+        "C3"
+      ]
+    },
+    "market": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "fresh",
+        "aging",
+        "stale"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "within",
+        "above",
+        "below",
+        "insufficient_data"
+      ]
+    },
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "commodity",
+        "grade",
+        "quote_date",
+        "price",
+        "qty",
+        "destination",
+        "supplier"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "commodity": {
+          "$ref": "#/$defs/commodity"
+        },
+        "grade": {
+          "type": "string",
+          "enum": [
+            "RTL-A"
+          ]
+        },
+        "quote_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "price": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit",
+            "incoterm"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "USD/kg"
+              ]
+            },
+            "incoterm": {
+              "$ref": "#/$defs/incoterm"
+            }
+          }
+        },
+        "qty": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "t",
+                "kg"
+              ]
+            }
+          }
+        },
+        "destination": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "country"
+          ],
+          "properties": {
+            "country": {
+              "$ref": "#/$defs/market"
+            },
+            "port": {
+              "type": "string"
+            }
+          }
+        },
+        "supplier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id_hash"
+          ],
+          "properties": {
+            "id_hash": {
+              "type": "string"
+            },
+            "origin": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      }
+    },
+    "invocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "awp_version",
+        "agent_id",
+        "origin",
+        "capability",
+        "method",
+        "path",
+        "ts",
+        "nonce",
+        "body",
+        "sig"
+      ],
+      "properties": {
+        "awp_version": {
+          "const": "0.1"
+        },
+        "agent_id": {
+          "type": "string",
+          "pattern": "^did:awp:"
+        },
+        "origin": {
+          "type": "string",
+          "format": "uri"
+        },
+        "capability": {
+          "const": "quote.verdict"
+        },
+        "method": {
+          "const": "POST"
+        },
+        "path": {
+          "const": "/v1/invoke"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64
+        },
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "quote"
+          ],
+          "properties": {
+            "quote": {
+              "$ref": "#/$defs/quote"
+            }
+          }
+        },
+        "sig": {
+          "type": "string",
+          "minLength": 64
+        }
+      }
+    },
+    "band": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lo",
+        "median",
+        "hi",
+        "unit"
+      ],
+      "properties": {
+        "lo": {
+          "type": "number"
+        },
+        "median": {
+          "type": "number"
+        },
+        "hi": {
+          "type": "number"
+        },
+        "unit": {
+          "const": "USD/kg"
+        },
+        "method": {
+          "type": "string"
+        }
+      }
+    },
+    "staleness": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "age_days",
+        "tier",
+        "width_inflation",
+        "band_raw",
+        "band_effective",
+        "contractual_use",
+        "exploratory"
+      ],
+      "properties": {
+        "age_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tier": {
+          "enum": [
+            "fresh",
+            "aging",
+            "stale",
+            "expired"
+          ],
+          "description": "expired = no observation inside the usable window; the band is empty and the quote is refused."
+        },
+        "width_inflation": {
+          "type": "number",
+          "minimum": 1
+        },
+        "band_raw": {
+          "$ref": "#/$defs/rawBand"
+        },
+        "band_effective": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lo",
+            "hi"
+          ],
+          "properties": {
+            "lo": {
+              "type": "number"
+            },
+            "hi": {
+              "type": "number"
+            }
+          }
+        },
+        "contractual_use": {
+          "type": "boolean"
+        },
+        "exploratory": {
+          "type": "boolean"
+        },
+        "half_life_days": {
+          "type": "number"
+        },
+        "kappa": {
+          "type": "number"
+        },
+        "as_of_freshest": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "allOf": [
+        {
+          "description": "a stale band is exploratory only: it cannot carry a contractual price.",
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "stale"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "contractual_use": {
+                "const": false
+              },
+              "exploratory": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "description": "an expired band refuses the quote outright.",
+          "if": {
+            "properties": {
+              "tier": {
+                "const": "expired"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "contractual_use": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "awp_version",
+        "status",
+        "code",
+        "tier",
+        "capability",
+        "output",
+        "receipt",
+        "response_sig"
+      ],
+      "properties": {
+        "awp_version": {
+          "const": "0.1"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "code": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "attested",
+            "peer",
+            "untrusted"
+          ]
+        },
+        "capability": {
+          "const": "quote.verdict"
+        },
+        "output": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "verdict_state",
+            "receipt_id",
+            "receipt"
+          ],
+          "properties": {
+            "capability": {
+              "type": "string",
+              "pattern": "^quote\\.verdict@1\\.0$"
+            },
+            "verdict_state": {
+              "$ref": "#/$defs/verdict",
+              "description": "same value the receipt carries; duplicated at the envelope level so a relay can be checked without opening the receipt"
+            },
+            "verdict_reason": {
+              "$ref": "#/$defs/decision"
+            },
+            "band": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/band"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "staleness": {
+              "$ref": "#/$defs/stalenessSummary"
+            },
+            "comparability": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "detail": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "receipt_id": {
+              "$ref": "#/$defs/receiptId"
+            },
+            "receipt": {
+              "$ref": "#/$defs/quoteReceipt"
+            },
+            "local_estimate": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "present only when the origin computes the band itself (site b)"
+            },
+            "local_verdict": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "present only when the origin judges itself (site c)"
+            }
+          }
+        },
+        "receipt": {
+          "$ref": "#/$defs/invocationReceipt"
+        },
+        "response_sig": {
+          "$ref": "#/$defs/response_sig"
+        }
+      }
+    },
+    "rawBand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lo",
+        "hi"
+      ],
+      "properties": {
+        "lo": {
+          "type": "number"
+        },
+        "hi": {
+          "type": "number"
+        }
+      }
+    },
+    "stalenessSummary": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "envelope-level summary of the receipt's staleness block: tier, age and inflation only, without the band copies. The full block travels inside the receipt.",
+      "required": [
+        "tier",
+        "age_days",
+        "contractual_use"
+      ],
+      "properties": {
+        "tier": {
+          "$ref": "#/$defs/staleness/properties/tier"
+        },
+        "age_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width_inflation": {
+          "type": "number",
+          "minimum": 1
+        },
+        "contractual_use": {
+          "type": "boolean"
+        },
+        "exploratory": {
+          "type": "boolean"
+        }
+      }
+    },
+    "quoteReceipt": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "receipt_id",
+        "receipt_version",
+        "quote_hash",
+        "snapshot_hash",
+        "params_hash",
+        "band",
+        "staleness",
+        "sig"
+      ],
+      "properties": {
+        "receipt_id": {
+          "$ref": "#/$defs/receiptId"
+        },
+        "receipt_version": {
+          "const": "1.0"
+        },
+        "quote_hash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "snapshot_hash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "params_hash": {
+          "$ref": "#/$defs/sha256"
+        },
+        "band": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/band"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null only when verdict is insufficient_data"
+        },
+        "staleness": {
+          "$ref": "#/$defs/staleness"
+        },
+        "sig": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "alg",
+            "key_id",
+            "public_raw",
+            "sig"
+          ],
+          "properties": {
+            "alg": {
+              "const": "ed25519"
+            },
+            "key_id": {
+              "type": "string"
+            },
+            "public_raw": {
+              "type": "string"
+            },
+            "sig": {
+              "type": "string"
+            }
+          }
+        },
+        "verdict_reason": {
+          "$ref": "#/$defs/decision"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "const": "insufficient_data"
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "band": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "within",
+                  "above",
+                  "below"
+                ]
+              }
+            },
+            "required": [
+              "verdict"
+            ]
+          },
+          "then": {
+            "properties": {
+              "band": {
+                "$ref": "#/$defs/band"
+              }
+            }
+          }
+        }
+      ],
+      "description": "the quote desk's price receipt: band, staleness, params and snapshot hashes, signature"
+    },
+    "decision": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "invocationReceipt": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "the invoking origin's own receipt for the call it served; it wraps the request, the output hash and the recompute recipe, and it is signed by the origin key.",
+      "required": [
+        "receipt_version",
+        "receipt_id",
+        "awp_version",
+        "issuer",
+        "request",
+        "output_hash",
+        "sig"
+      ],
+      "properties": {
+        "receipt_version": {
+          "type": "string"
+        },
+        "receipt_id": {
+          "$ref": "#/$defs/receiptId"
+        },
+        "awp_version": {
+          "const": "0.1"
+        },
+        "issuer": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "agent_id",
+            "key_id",
+            "origin"
+          ]
+        },
+        "request": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "method",
+            "body_hash",
+            "ts"
+          ]
+        },
+        "output_hash": {
+          "type": "string",
+          "pattern": "^sha256:[A-Za-z0-9_-]{43}$"
+        },
+        "expires_at": {
+          "type": "string"
+        },
+        "issued_at": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "method": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "output": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "recompute": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "settlement_hint": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "sig": {
+          "$ref": "#/$defs/detachedSig"
+        }
+      }
+    },
+    "response_sig": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "key_id",
+        "alg",
+        "signed",
+        "sig"
+      ],
+      "properties": {
+        "key_id": {
+          "type": "string"
+        },
+        "alg": {
+          "const": "ed25519"
+        },
+        "signed": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "status",
+            "body_hash",
+            "receipt_id",
+            "request_hash",
+            "ts"
+          ],
+          "properties": {
+            "status": {
+              "type": "integer"
+            },
+            "body_hash": {
+              "$ref": "#/$defs/sha256"
+            },
+            "receipt_id": {
+              "$ref": "#/$defs/receiptId"
+            },
+            "request_hash": {
+              "$ref": "#/$defs/sha256"
+            },
+            "ts": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "sig": {
+          "type": "string"
+        }
+      }
+    },
+    "detachedSig": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "a bare ed25519 signature over an object the receipt already contains",
+      "required": [
+        "alg",
+        "key_id",
+        "sig"
+      ],
+      "properties": {
+        "alg": {
+          "const": "ed25519"
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "sig": {
+          "type": "string",
+          "minLength": 64
+        }
+      }
+    }
+  }
+}

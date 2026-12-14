@@ -1,0 +1,39 @@
+{
+  "kind": "oneload.band-history",
+  "bandId": "band-phl-11",
+  "note": "the board's band, and every change to it. A seal records the band of its own day; this file records what the board serves now and what it served before.",
+  "entries": [
+    {
+      "from": "2024-11-01",
+      "to": "2026-12-12",
+      "low": 1.32,
+      "median": 1.84,
+      "high": 2.47,
+      "samples": 120,
+      "scope": "national, month 11 of 2024-2025",
+      "source": "hand-filtered month-11 slice, kept as a historical exhibit"
+    },
+    {
+      "from": "2026-12-13",
+      "to": "2026-12-13",
+      "low": 1.27,
+      "median": 1.71,
+      "high": 2.09,
+      "samples": 836,
+      "scope": "national, C1 tomatoes, 12 months to 2026-11-22",
+      "source": "engine C1/PHL, artifacts/bands.json",
+      "reason": "the month-11 slice was a year old and contradicted the desk's own evidence-age rule"
+    },
+    {
+      "from": "2026-12-13",
+      "to": null,
+      "low": 1.15,
+      "median": 1.55,
+      "high": 1.89,
+      "samples": 836,
+      "scope": "national, 12 months to 2026-11-22, December phase",
+      "source": "engine C1/PHL x re-estimated December/November factor 0.906 (artifacts/season_ph.json)",
+      "reason": "DA weekly NCR series puts December at 0.91 of November; judging a December lot against the November peak overstated the band by ~9%"
+    }
+  ]
+}

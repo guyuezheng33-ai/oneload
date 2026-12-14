@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it fits together — One Load Quote Desk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#16181c; --muted:#62666d; --line:#d9d7d0; --paper:#faf8f3; --green:#1f6f5c; --amber:#9a6b1f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:56px 24px 96px; }
+  h1 { font:600 40px/1.15 ui-serif,Georgia,serif; margin:0 0 12px; letter-spacing:-0.02em; }
+  h2 { font:600 22px/1.25 ui-serif,Georgia,serif; margin:44px 0 12px; }
+  h3 { font:600 15px/1.3 ui-sans-serif; margin:20px 0 6px; }
+  p.lede { color:var(--muted); max-width:66ch; margin:0 0 28px; }
+  p { margin:10px 0; }
+  .fig { border:1px solid var(--line); background:#fff; border-radius:4px; padding:18px 18px 10px; margin:8px 0 6px; }
+  .fig svg { display:block; width:100%; height:auto; }
+  .cap { font-size:12.5px; color:var(--muted); margin:6px 0 0; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:6px; }
+  .cols div { border-top:2px solid var(--green); padding-top:10px; }
+  .cols p { font-size:13.5px; color:var(--muted); margin:4px 0 0; }
+  .cols h3 { margin-top:0; }
+  pre.cmd { background:#16181c; color:#e8e6df; padding:14px 16px; border-radius:4px; overflow-x:auto; font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap; word-break:break-all; }
+  pre.cmd .ok { color:#8fd6b8; }
+  pre.cmd .no { color:#e8a68c; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; word-break:break-all; }
+  .take { border:1px solid var(--green); background:#f2f7f4; border-radius:4px; padding:18px 20px; margin-top:10px; }
+  .take ul { margin:6px 0 0; padding-left:18px; font-size:14px; }
+  .take li { margin:4px 0; }
+  .scope { background:#f6efdf; border:1px solid #e3d3a8; border-radius:4px; padding:14px 16px; font-size:13.5px; margin:18px 0; }
+  .scope ul { margin:6px 0 0; padding-left:18px; }
+  .scope li { margin:4px 0; }
+  .foot { margin-top:48px; border-top:1px solid var(--line); padding-top:14px; font-size:13px; color:var(--muted); }
+  a { color:var(--green); }
+  /* The corridor comparison: a real table, so the two columns line up row by row. Scoped to this
+     page, because this page carries its own stylesheet rather than the desk's. */
+  .cmp { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0 0; }
+  .cmp th, .cmp td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  .cmp th { font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .cmp td:first-child { color:var(--muted); white-space:nowrap; }
+  .cmp tbody tr:last-child td { border-bottom:none; }
+  .cmp-wrap { border:1px solid var(--line); border-radius:4px; overflow-x:auto; }
+  @media (max-width:720px) { h1 { font-size:30px; } .cols { grid-template-columns:1fr; } .cmp { min-width:520px; } }
+</style>
+<meta name="description" content="One page, thirty seconds: how the buyer's ledger, the desk's band and rule, the signed receipt, three supplier witnesses, the daily seal chain and an outside timestamp fit together — and which three pieces another team can take.">
+<link rel="canonical" href="https://guyue001aaa-oneload-desk.static.hf.space/architecture.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Load">
+<meta property="og:title" content="How it fits together — One Load Quote Desk">
+<meta property="og:description" content="Six parts, one page, thirty seconds. What is signed by whom, what a stranger can check offline, and the three pieces another team can take.">
+<meta property="og:url" content="https://guyue001aaa-oneload-desk.static.hf.space/architecture.html">
+<meta property="og:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How it fits together — One Load Quote Desk">
+<meta name="twitter:description" content="Six parts, one page, thirty seconds. What is signed by whom, what a stranger can check offline, and the three pieces another team can take.">
+<meta name="twitter:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
+</head>
+<body>
+<main>
+  <h1>How it fits together.</h1>
+  <p class="lede">Six parts, one page, thirty seconds. Everything drawn below is running on this
+    domain right now; nothing here is a plan. The question this page answers is narrow: <strong>who signs
+    what, and what can a stranger check without asking us.</strong></p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 486" role="img" aria-label="Buyer tab sends a quote to the desk origin, which settles it against one band and one rule and signs a receipt with Ed25519 over JCS for 48 hours; three supplier origins each sign their own copy and a daily witness; the daily seal chain is timestamped by DigiCert RFC 3161. A stranger can verify the signature, the output hash, the chain and the timestamp offline.">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#62666d"/>
+        </marker>
+      </defs>
+
+      <g font-family="ui-sans-serif,Segoe UI,Arial">
+        <rect x="8" y="10" width="172" height="136" rx="4" fill="#fff" stroke="#d9d7d0"/>
+        <text x="24" y="38" font-size="14" font-weight="600" fill="#16181c">Buyer tab</text>
+        <text x="24" y="64" font-size="12" fill="#62666d">ledger: every</text>
+        <text x="24" y="83" font-size="12" fill="#62666d">settlement hashes</text>
+        <text x="24" y="102" font-size="12" fill="#62666d">the one before it</text>
+        <text x="24" y="130" font-size="11.5" fill="#1f6f5c">no server, no key</text>
+
+        <rect x="198" y="10" width="172" height="136" rx="4" fill="#fff" stroke="#d9d7d0"/>
+        <text x="214" y="38" font-size="14" font-weight="600" fill="#16181c">Desk origin</text>
+        <text x="214" y="64" font-size="12" fill="#62666d">one observed band,</text>
+        <text x="214" y="83" font-size="12" fill="#62666d">one deterministic rule</text>
+        <text x="214" y="102" font-size="12" fill="#62666d">no model in the path</text>
+        <text x="214" y="130" font-size="11.5" fill="#1f6f5c">params_hash pins it</text>
+
+        <rect x="388" y="10" width="172" height="136" rx="4" fill="#fff" stroke="#d9d7d0"/>
+        <text x="404" y="38" font-size="14" font-weight="600" fill="#16181c">Signed receipt</text>
+        <text x="404" y="64" font-size="12" fill="#62666d">Ed25519 over JCS,</text>
+        <text x="404" y="83" font-size="12" fill="#62666d">public key inside,</text>
+        <text x="404" y="102" font-size="12" fill="#62666d">output addressed by hash</text>
+        <text x="404" y="130" font-size="11.5" fill="#1f6f5c">expires in 48 h</text>
+
+        <rect x="578" y="10" width="172" height="136" rx="4" fill="#fff" stroke="#d9d7d0"/>
+        <text x="594" y="38" font-size="14" font-weight="600" fill="#16181c">3 supplier origins</text>
+        <text x="594" y="64" font-size="12" fill="#62666d">each re-signs its own</text>
+        <text x="594" y="83" font-size="12" fill="#62666d">copy with its own key,</text>
+        <text x="594" y="102" font-size="12" fill="#62666d">plus a daily witness</text>
+        <text x="594" y="130" font-size="11.5" fill="#1f6f5c">different domains</text>
+
+        <rect x="768" y="10" width="124" height="136" rx="4" fill="#fff" stroke="#d9d7d0"/>
+        <text x="782" y="38" font-size="14" font-weight="600" fill="#16181c">Outside clock</text>
+        <text x="782" y="64" font-size="12" fill="#62666d">DigiCert</text>
+        <text x="782" y="83" font-size="12" fill="#62666d">RFC 3161 token</text>
+        <text x="782" y="102" font-size="12" fill="#62666d">over the day&#8217;s head</text>
+        <text x="782" y="130" font-size="11.5" fill="#1f6f5c">not our clock</text>
+
+        <line x1="180" y1="78" x2="196" y2="78" stroke="#62666d" marker-end="url(#a)"/>
+        <line x1="370" y1="78" x2="386" y2="78" stroke="#62666d" marker-end="url(#a)"/>
+        <line x1="560" y1="78" x2="576" y2="78" stroke="#62666d" marker-end="url(#a)"/>
+        <line x1="750" y1="78" x2="766" y2="78" stroke="#62666d" marker-end="url(#a)"/>
+      </g>
+
+      <g font-family="ui-sans-serif,Segoe UI,Arial">
+        <rect x="8" y="166" width="884" height="106" rx="4" fill="#fff" stroke="#d9d7d0"/>
+        <text x="26" y="194" font-size="14" font-weight="600" fill="#16181c">Daily seal chain &#8212; the part that makes deleting the last day visible</text>
+        <text x="26" y="218" font-size="12" fill="#62666d">Each day&#8217;s entry hashes the day before it. The desk can stop publishing and delete its tail: the chain still verifies, and <tspan font-weight="600">the page says so</tspan>.</text>
+        <text x="26" y="238" font-size="12" fill="#62666d">A witness closes it &#8212; a second origin signs &#8220;on this day the head was X at entry N&#8221; and serves it from a domain the desk cannot rewrite.</text>
+        <text x="26" y="260" font-size="11.5" fill="#1f6f5c">/almanac.html recomputes the whole chain in your browser  &#183;  /anchor.html shows the outside timestamp</text>
+      </g>
+
+      <g font-family="ui-sans-serif,Segoe UI,Arial">
+        <text x="8" y="306" font-size="13" font-weight="600" fill="#16181c">A stranger checks four things &#8212; offline, no key, no trust in us</text>
+        <rect x="8" y="318" width="214" height="62" rx="3" fill="#f2f7f4" stroke="#1f6f5c"/>
+        <text x="22" y="342" font-size="12" font-weight="600" fill="#1f6f5c">1 &#183; the signature</text>
+        <text x="22" y="362" font-size="11.5" fill="#62666d">Ed25519 over the body, key inside</text>
+
+        <rect x="232" y="318" width="214" height="62" rx="3" fill="#f2f7f4" stroke="#1f6f5c"/>
+        <text x="246" y="342" font-size="12" font-weight="600" fill="#1f6f5c">2 &#183; the output hash</text>
+        <text x="246" y="362" font-size="11.5" fill="#62666d">the answer you read is the one signed</text>
+
+        <rect x="456" y="318" width="214" height="62" rx="3" fill="#f2f7f4" stroke="#1f6f5c"/>
+        <text x="470" y="342" font-size="12" font-weight="600" fill="#1f6f5c">3 &#183; the chain</text>
+        <text x="470" y="362" font-size="11.5" fill="#62666d">no day rewrites without a break</text>
+
+        <rect x="680" y="318" width="212" height="62" rx="3" fill="#f2f7f4" stroke="#1f6f5c"/>
+        <text x="694" y="342" font-size="12" font-weight="600" fill="#1f6f5c">4 &#183; the timestamp</text>
+        <text x="694" y="362" font-size="11.5" fill="#62666d">an outside clock dates the day</text>
+      </g>
+
+      <g font-family="ui-sans-serif,Segoe UI,Arial">
+        <rect x="8" y="400" width="884" height="76" rx="4" fill="#16181c"/>
+        <text x="26" y="428" font-size="13" font-weight="600" fill="#8fd6b8">And three of those pieces are yours to take, not ours to keep</text>
+        <text x="26" y="450" font-size="12" fill="#e8e6df">the receipt format &#183; the witness format &#183; verify_receipt.mjs &#8212; 48 lines, zero dependencies, no network</text>
+        <text x="26" y="468" font-size="11.5" fill="#8fd6b8">/component/README.md    &#183;    node component/verify_receipt.mjs receipt.json</text>
+      </g>
+    </svg>
+    <p class="cap">Read left to right in ten seconds: a quote goes in, one rule decides, a receipt comes
+      out, three other domains attest it, an outside clock dates it. Then four checks anyone can run.</p>
+  </div>
+
+  <h2>What each part actually is</h2>
+  <div class="cols">
+    <div>
+      <h3>The desk decides</h3>
+      <p>One band from WFP VAM retail tomato prices (836 market-month observations, 76 markets,
+        1.15–1.89), one deterministic rule, no language model anywhere in the path. 19 cells,
+        re-run on 7,542 held-out rows. <code>params_hash</code> pins the thresholds: change one and
+        every old receipt stops matching.</p>
+    </div>
+    <div>
+      <h3>The receipt carries it</h3>
+      <p>Ed25519 over RFC 8785 canonical JSON of the body without <code>sig</code>.
+        <code>output_hash</code> covers the answer, not the page around it. The raw public key rides
+        inside the receipt, so verification needs nothing from us — not a URL, not a key server, not
+        an account.</p>
+    </div>
+    <div>
+      <h3>Three others attest it</h3>
+      <p>GreenBank, SouthBay and EastPort each sign their own copy of the same desk receipt, and each
+        publishes a daily witness over the seal chain head. A desk that deletes its last day cannot
+        delete their copy.</p>
+    </div>
+  </div>
+
+  <h2>One rule, two corridors</h2>
+  <p>The rule is not allowed to know which corridor it is in. <code>judge.js</code> contains no country
+    code, no commodity name and no branch for the second market — a test asserts that. What changes
+    between the corridors is only the data handed to it:</p>
+  <div class="cmp-wrap">
+  <table class="cmp">
+    <thead><tr><th></th><th>C1 · PHL tomato</th><th>C4 · MYS red onion</th></tr></thead>
+    <tbody>
+    <tr><td>Provider</td><td>WFP VAM via HDX, monthly, market level</td><td>PriceCatcher (KPDN Malaysia), daily, premise level</td></tr>
+    <tr><td>Band</td><td>1.15–1.89, median 1.55</td><td>0.836–1.675, median 1.078</td></tr>
+    <tr><td>Samples</td><td>836 market-months, 76 markets</td><td>13,119 premise-months, 1,610 premises</td></tr>
+    <tr><td>Held-out coverage</td><td>76.7%</td><td>82.8%</td></tr>
+    <tr><td>Five quotes</td><td>3 PASS · 1 INCOMPLETE · 1 FAIL (+3.2%)</td><td>3 PASS · 1 INCOMPLETE · 1 FAIL (+6.3%)</td></tr>
+    <tr><td>Rule file</td><td colspan="2"><code>judge.js</code> — the same bytes</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:13px;color:#62666d;margin:10px 0 0">The second corridor is
+    <a href="corridor-2.html">a page of its own</a>, built by the same class, judged by the same file, and
+    checked against <a href="component/vectors.json">twelve more answered cases</a> that were generated
+    from its band rather than typed by hand. It is deliberately <em>not</em> a fifth origin: it is not
+    signed with Ed25519 and it is not witnessed by the three suppliers.</p>
+
+  <h2>The piece another team can reuse</h2>
+  <p>This is the part that outlives the competition entry. Not a service — a format and a file.</p>
+  <div class="take">
+    <ul>
+      <li><strong>Receipt format</strong> — <code>receipt_version · issuer · request · method{params_hash} · inputs{snapshot_hash} · output · output_hash · recompute · issued_at · expires_at · sig</code></li>
+      <li><strong>Witness format</strong> — <code>kind: "oneload.almanac.witness" · witness · desk · day{date,seq,hash,count} · hash · signature</code></li>
+      <li><strong>Verifier</strong> — <code>component/verify_receipt.mjs</code>: 48 lines, <code>node:fs</code> and <code>node:crypto</code> only, prints one JSON object, exits 0 only if every check passed.</li>
+    </ul>
+    <p style="margin:16px 0 8px"><strong>Run against the two samples shipped with it:</strong></p>
+    <pre class="cmd">$ node component/verify_receipt.mjs component/samples/receipt.json
+{ "kind": "receipt", "receipt_id": "rc_8admx9zatzb001",
+  <span class="ok">"checks": { "signature": true, "hash": true, "expired": true }</span> }
+
+$ node component/verify_receipt.mjs component/samples/witness.json
+{ "kind": "witness", "day": "2026-12-12",
+  <span class="ok">"checks": { "signature": true, "hash": true }</span> }
+
+$ # change one field of the receipt, run it again
+{ "receipt_id": "rc_8admx9zatzb001",
+  <span class="no">"checks": { "signature": false, "hash": false, "expired": true }</span> }   exit 1</pre>
+    <p style="font-size:13px;color:#62666d;margin:10px 0 0"><code>expired: true</code> on that sample is
+      not a failure: the signature still holds. What lapsed is the right to lock that price. A receipt is
+      a statement about a moment, not a live quote — and saying so is cheaper than pretending otherwise.</p>
+  </div>
+
+  <div class="scope">
+    <strong>What this page does not claim.</strong>
+    <ul>
+      <li>Not that the <em>rule</em> is right. <code>params_hash</code> proves it did not change; whether it is good is a separate claim, argued on held-out rows in public.</li>
+      <li>Not that the <em>inputs</em> are true. <code>snapshot_hash</code> pins bytes; the upstream (WFP VAM via HDX, CC BY 4.0) is cited, not audited by us.</li>
+      <li>Not <em>who</em> owns a key. No CA, no registry, no revocation. Trust comes from the domain serving the key and three other domains signing over the same chain.</li>
+      <li>Not <em>that the tail is intact</em> without a witness — which is exactly why the witness exists, and why <code>/almanac.html</code> shows both states.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <p>Next: <a href="tour.html">the 60-second tour</a> · <a href="proof.html">protocol proof, with the
+      captured four-origin run</a> · <a href="almanac.html">daily seal chain</a> ·
+      <a href="anchor.html">outside timestamp</a> · <a href="component/README.md">the component</a> ·
+      <a href="component/vectors.json">the rule as twenty-four answered cases, in two corridors</a> ·
+      <a href="corridor-2.html">the second corridor</a> ·
+      <a href="red-team.html">four attacks, and what still fails</a> ·
+      <a href="pilot/README.md">the pilot kit</a> ·
+      <a href="prior-art.html">what already exists, and what does not</a></p>
+    <p>One Load Quote Desk · static, no install, no key · <a href="./">back to the desk</a></p>
+  </div>
+</main>
+</body>
+</html>

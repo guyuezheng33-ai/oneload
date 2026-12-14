@@ -1,0 +1,62 @@
+version: 3
+# Three commodities, three markets, all admitted on the same public observation set.
+# The commodity identity is the WFP label itself, so no grade fusion is silently performed
+# across differently-specified products (e.g. "Rice (well milled)" is NOT pooled with "Rice").
+commodities:
+  C1:
+    label: Tomatoes
+    display: "Tomatoes (fresh, retail)"
+    wfp_labels: ["Tomatoes"]
+    grade: RTL-A
+    half_life_days: 21
+    kappa: 0.35
+    note: "Perishable. Shelf life measured in days, so the recency half-life must be short."
+  C2:
+    label: Rice
+    display: "Rice (milled, retail)"
+    wfp_labels: ["Rice"]
+    grade: RTL-B
+    half_life_days: 90
+    kappa: 0.35
+    note: "Storable staple. A 90-day half-life is a prior, not a claim; it is re-fitted by backtest."
+  C3:
+    label: Sugar
+    display: "Sugar (refined, retail)"
+    wfp_labels: ["Sugar"]
+    grade: RTL-C
+    half_life_days: 120
+    kappa: 0.35
+    note: "Long shelf life, thin monthly variation; longest half-life of the three."
+
+markets:
+  SYR:
+    name: "Syria"
+    role: "market"
+    currency_note: "WFP publishes its own USD conversion; the rate basis is not re-derived here."
+  MWI:
+    name: "Malawi"
+    role: "market"
+    currency_note: "MWK; WFP USD conversion used as published."
+  LBY:
+    name: "Libya"
+    role: "market"
+    currency_note: "LYD; parallel-rate exposure is a caveat, recorded in PROVENANCE."
+  PHL:
+    name: "Philippines"
+    role: "continuity"
+    currency_note: "PHP; keeps the legacy C1 band comparable, not part of the 6x3 gate."
+  ETH:
+    name: "Ethiopia"
+    role: "market"
+    currency_note: "ETB; WFP USD conversion used as published. 16-44 markets per commodity, so the band is cross-market rather than a single bazaar."
+  IRQ:
+    name: "Iraq"
+    role: "market"
+    currency_note: "IQD; WFP USD conversion used as published. 18 markets for all three commodities, the most even coverage of the new entries."
+  TJK:
+    name: "Tajikistan"
+    role: "market"
+    currency_note: "TJS; WFP USD conversion used as published. 15 markets, all three commodities, 23 months."
+
+# The 6x3 grid is a coverage claim, not a corridor claim. There is no FOB->CIF chain in this data,
+# so the desk does not pretend to price one; see README "deviations".

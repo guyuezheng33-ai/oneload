@@ -1,0 +1,39 @@
+{
+  "kind": "oneload.pilot.passport",
+  "version": 1,
+  "nature": "pilot material, not observations. Two CSVs: an empty five-row template and one filled worked example built from the desk's public quotes Q-114 through Q-118. Neither is a dataset; the verdict column is re-decided by rollup.mjs against the published judge.js and is reported as an error when the sheet and the desk disagree.",
+  "files": [
+    {
+      "path": "quotes.csv",
+      "nature": "empty template — five rows, header only; filled in by a buyer during a real week",
+      "unit": "USD/kg",
+      "columns": [
+        "id",
+        "supplier",
+        "received_at",
+        "unit_price",
+        "freight",
+        "cold_chain",
+        "certificate",
+        "lead_days",
+        "verdict",
+        "receipt_id",
+        "locked_at"
+      ]
+    },
+    {
+      "path": "example-week.csv",
+      "nature": "worked example — the five public desk quotes, used to prove the sheet format and the rollup; evidence of shape, not of a real week",
+      "unit": "USD/kg",
+      "source": "awp-workspace/awp/deploy/public/quote-desk/data/quotes.js",
+      "as_of": "2026-11-20"
+    }
+  ],
+  "decision_source": "awp-workspace/awp/deploy/public/quote-desk/judge.js",
+  "band": "band-phl-11",
+  "what_this_is_not": [
+    "not a measured saving",
+    "not supplier-verified",
+    "not a substitute for a real week recorded by a buyer"
+  ]
+}

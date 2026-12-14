@@ -1,0 +1,165 @@
+{
+  "checked_at": "2026-12-12T13:49:51.694Z",
+  "capability": "quote.verdict@1.0",
+  "quote": {
+    "id": "b8-four-origin",
+    "commodity": "C1",
+    "country": "SYR",
+    "price": 0.41,
+    "quote_date": "2026-11-22"
+  },
+  "origins_expected": 4,
+  "origins_answered": 4,
+  "desk_receipt_ids": [
+    "rc_qd_99d28d94c4cb62"
+  ],
+  "verdict_states": [
+    "within"
+  ],
+  "one_desk_receipt": true,
+  "one_verdict": true,
+  "one_snapshot": true,
+  "one_band": true,
+  "independent_estimate": {
+    "origins": [
+      "b"
+    ],
+    "matches_desk": true,
+    "band": {
+      "lo": 0.27,
+      "hi": 0.46
+    },
+    "median": 0.34,
+    "implementation": "awp/tools/band_parity.mjs (JavaScript; shares no code with qd/band.py)"
+  },
+  "per_origin": [
+    {
+      "slug": "a",
+      "ok": true,
+      "status": 200,
+      "issuer": "did:awp:quote-desk-sg",
+      "awp_receipt_id": "rc_8admxkh1vhb001",
+      "desk_receipt_id": "rc_qd_99d28d94c4cb62",
+      "verdict_state": "within",
+      "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+      "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+      "band": {
+        "hi": 0.647949,
+        "lo": 0.207922,
+        "median": 0.34,
+        "unit": "USD/kg"
+      },
+      "staleness_tier": "stale",
+      "local_estimate": null,
+      "local_verdict": null,
+      "response_sig_ok": true
+    },
+    {
+      "slug": "b",
+      "ok": true,
+      "status": 200,
+      "issuer": "did:awp:greenbank-supply",
+      "awp_receipt_id": "rc_g1umxkh1vht001",
+      "desk_receipt_id": "rc_qd_99d28d94c4cb62",
+      "verdict_state": "within",
+      "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+      "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+      "band": {
+        "hi": 0.647949,
+        "lo": 0.207922,
+        "median": 0.34,
+        "unit": "USD/kg"
+      },
+      "staleness_tier": "stale",
+      "local_estimate": {
+        "status": "ok",
+        "as_of": "2026-11-22",
+        "implementation": "awp/tools/band_parity.mjs (JavaScript; shares no code with qd/band.py)",
+        "band": {
+          "lo": 0.27,
+          "hi": 0.46
+        },
+        "median": 0.34,
+        "n_obs": 683,
+        "n_market_months": 683,
+        "desk_band_raw": {
+          "hi": 0.46,
+          "lo": 0.27
+        },
+        "desk_band_effective": {
+          "lo": 0.207922,
+          "hi": 0.647949,
+          "median": 0.34
+        },
+        "matches_desk": true
+      },
+      "local_verdict": null,
+      "response_sig_ok": true
+    },
+    {
+      "slug": "c",
+      "ok": true,
+      "status": 200,
+      "issuer": "did:awp:southbay-fresh",
+      "awp_receipt_id": "rc_ljamxkh1vhd001",
+      "desk_receipt_id": "rc_qd_99d28d94c4cb62",
+      "verdict_state": "within",
+      "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+      "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+      "band": {
+        "hi": 0.647949,
+        "lo": 0.207922,
+        "median": 0.34,
+        "unit": "USD/kg"
+      },
+      "staleness_tier": "stale",
+      "local_estimate": null,
+      "local_verdict": {
+        "status": "ok",
+        "implementation": "awp/tools/verdict_js.mjs (JavaScript; shares no code with qd/verdict.py)",
+        "verdict": "within",
+        "tier": "stale",
+        "band": {
+          "lo": 0.207922,
+          "hi": 0.647949,
+          "median": 0.34,
+          "unit": "USD/kg"
+        },
+        "width_inflation": 2.133333,
+        "matches_desk": true
+      },
+      "response_sig_ok": true
+    },
+    {
+      "slug": "d",
+      "ok": true,
+      "status": 200,
+      "issuer": "did:awp:eastport-produce",
+      "awp_receipt_id": "rc_wormxkh1vh7001",
+      "desk_receipt_id": "rc_qd_99d28d94c4cb62",
+      "verdict_state": "within",
+      "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+      "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+      "band": {
+        "hi": 0.647949,
+        "lo": 0.207922,
+        "median": 0.34,
+        "unit": "USD/kg"
+      },
+      "staleness_tier": "stale",
+      "local_estimate": null,
+      "local_verdict": null,
+      "response_sig_ok": true
+    }
+  ],
+  "independent_verdict": {
+    "origins": [
+      "c"
+    ],
+    "matches_desk": true,
+    "verdict": "within",
+    "tier": "stale",
+    "implementation": "awp/tools/verdict_js.mjs (JavaScript; shares no code with qd/verdict.py)"
+  },
+  "claim": "Four origins returned the same desk receipt, so agreement across origins proves transport and signature determinism rather than four independent estimations. The independent-estimate claim is carried separately: origin b recomputes the band with its own JavaScript implementation and reports matches_desk, and awp/tools/band_parity.mjs compares that implementation against the Python desk on all nineteen cells."
+}

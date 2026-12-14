@@ -1,0 +1,32 @@
+{
+  "input": {
+    "type": "object",
+    "required": [
+      "receipt",
+      "public_raw"
+    ],
+    "properties": {
+      "receipt": {
+        "type": "object"
+      },
+      "public_raw": {
+        "type": "string"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "valid",
+      "checks"
+    ],
+    "properties": {
+      "valid": {
+        "type": "boolean"
+      },
+      "checks": {
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "band": {
+    "hi": 1.214426,
+    "lo": 0.588338,
+    "median": 0.84,
+    "unit": "USD/kg"
+  },
+  "band_method": {
+    "bootstrap": "cluster_BCa_by_market",
+    "channel": "retail",
+    "estimator": "weighted_median+weighted_quantile_10_90",
+    "incoterm": "RETAIL_DOMESTIC"
+  },
+  "band_source": {
+    "dataset": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "license": "CC BY 4.0",
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "commodity": "C3",
+  "comparability": {
+    "adjusted": false,
+    "band_incoterm": "RETAIL_DOMESTIC",
+    "note": null,
+    "quote_incoterm": "RETAIL_DOMESTIC"
+  },
+  "country": "LBY",
+  "detail": {
+    "discount_pct": 11.955373,
+    "lowest_observations": [
+      {
+        "as_of": "2026-05-15",
+        "market_id": "wfp:LBY:2339",
+        "obs_id": "obs_4be428c70fd1ad1f78a9",
+        "source": "public_retail_survey",
+        "usd_per_kg": 0.47
+      },
+      {
+        "as_of": "2026-05-15",
+        "market_id": "wfp:LBY:2351",
+        "obs_id": "obs_23d39627b49736df830b",
+        "source": "public_retail_survey",
+        "usd_per_kg": 0.47
+      },
+      {
+        "as_of": "2026-03-15",
+        "market_id": "wfp:LBY:2354",
+        "obs_id": "obs_65aaa1ae8f5fe2784e6f",
+        "source": "public_retail_survey",
+        "usd_per_kg": 0.47
+      }
+    ]
+  },
+  "grade": "RTL-C",
+  "normalize_fail_rate": 0,
+  "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+  "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+  "quote_date": "2026-10-05",
+  "quote_hash": "sha256:eQ1O6fpvebC15-h4JQUBNCTEMdltO2M8rzPHFKrLxuc",
+  "quote_id": "q_c3_lby_below",
+  "receipt_id": "rc_qd_926d9a9d4abd23",
+  "receipt_version": "1.0",
+  "sig": {
+    "alg": "ed25519",
+    "key_id": "k-2026-e3f14b8e567d",
+    "public_raw": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+    "sig": "2GEb9vSYT4wHBIvEABIFdBoI5EKQ-W0J_o1a_4jy56P-2gNuehYoapYFkwwrBOa9IgFDU3G0_4MaG1fJji1oBA"
+  },
+  "snapshot_hash": "sha256:C4abn7Q6me6RAwVj3Ooj3ySGEtSZMNblflCPCjziGvs",
+  "staleness": {
+    "age_days": 20,
+    "as_of_freshest": "2026-09-15",
+    "band_effective": {
+      "hi": 1.214426,
+      "lo": 0.588338
+    },
+    "band_raw": {
+      "hi": 1.19,
+      "lo": 0.6
+    },
+    "contractual_use": true,
+    "exploratory": false,
+    "half_life_days": 120,
+    "kappa": 0.35,
+    "tier": "aging",
+    "width_inflation": 1.058333
+  },
+  "stats": {
+    "bootstrap": {
+      "B": 2000,
+      "acceleration": -0.022948,
+      "z0": -0.51436
+    },
+    "dispersion_cv": 0.237608,
+    "merged_market_to_country": false,
+    "n_countries": 1,
+    "n_market_months": 210,
+    "n_markets": 21,
+    "n_obs": 210,
+    "oos_covered": 0.772073
+  },
+  "supplier": {
+    "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
+    "origin": "https://eastport.trycloudflare.com"
+  },
+  "verdict": "below",
+  "verdict_reason": [
+    "n_markets=21 >= 3",
+    "0.518 < 0.588338 (band lo)",
+    "abnormally low: check grade, incoterm and listing date against the clues below",
+    "age=20d -> aging"
+  ]
+}

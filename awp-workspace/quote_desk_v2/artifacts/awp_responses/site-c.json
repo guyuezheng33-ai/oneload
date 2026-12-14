@@ -1,0 +1,383 @@
+{
+  "awp_version": "0.1",
+  "status": 200,
+  "code": "ok",
+  "tier": "attested",
+  "capability": "quote.verdict",
+  "output": {
+    "capability": "quote.verdict@1.0",
+    "verdict_state": "within",
+    "verdict_reason": [
+      "n_markets=77 >= 3",
+      "0.4 inside [0.197792, 0.691806]",
+      "age=81d -> stale",
+      "stale band: exploratory only, not to be used as a contract basis"
+    ],
+    "band": {
+      "hi": 0.691806,
+      "lo": 0.197792,
+      "median": 0.34,
+      "unit": "USD/kg"
+    },
+    "staleness": {
+      "tier": "stale",
+      "age_days": 81,
+      "width_inflation": 2.35,
+      "contractual_use": false,
+      "exploratory": true
+    },
+    "comparability": {
+      "adjusted": false,
+      "band_incoterm": "RETAIL_DOMESTIC",
+      "note": null,
+      "quote_incoterm": "RETAIL_DOMESTIC"
+    },
+    "detail": {},
+    "receipt_id": "rc_qd_a9d586cac4e326",
+    "receipt": {
+      "band": {
+        "hi": 0.691806,
+        "lo": 0.197792,
+        "median": 0.34,
+        "unit": "USD/kg"
+      },
+      "band_method": {
+        "bootstrap": "cluster_BCa_by_market",
+        "channel": "retail",
+        "estimator": "weighted_median+weighted_quantile_10_90",
+        "incoterm": "RETAIL_DOMESTIC"
+      },
+      "band_source": {
+        "dataset": "https://data.humdata.org/dataset/global-wfp-food-prices",
+        "license": "CC BY 4.0",
+        "window": {
+          "days": 365,
+          "from": "2025-11-22",
+          "to": "2026-11-22"
+        }
+      },
+      "commodity": "C1",
+      "comparability": {
+        "adjusted": false,
+        "band_incoterm": "RETAIL_DOMESTIC",
+        "note": null,
+        "quote_incoterm": "RETAIL_DOMESTIC"
+      },
+      "country": "SYR",
+      "detail": {},
+      "grade": "Tomatoes",
+      "normalize_fail_rate": 0,
+      "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+      "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+      "quote_date": "2026-12-05",
+      "quote_hash": "sha256:WP6AAu2aA5BxBp3_V4bh1917rWeu-0fKeZoRczGspLc",
+      "quote_id": "SCHEMA-CAPTURE",
+      "receipt_id": "rc_qd_a9d586cac4e326",
+      "receipt_version": "1.0",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "k-2026-e3f14b8e567d",
+        "public_raw": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+        "sig": "Oo1n5J_CZvUwkUyAl2bBuMERIjljzYSfjxm23SZsPUdRMQUXTuxuhXAerlga2XREH56nqTxuCOYRQ0DjoRkFBA"
+      },
+      "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+      "staleness": {
+        "age_days": 81,
+        "as_of_freshest": "2026-09-15",
+        "band_effective": {
+          "hi": 0.691806,
+          "lo": 0.197792
+        },
+        "band_raw": {
+          "hi": 0.46,
+          "lo": 0.27
+        },
+        "contractual_use": false,
+        "exploratory": true,
+        "half_life_days": 30,
+        "kappa": 0.5,
+        "tier": "stale",
+        "width_inflation": 2.35
+      },
+      "stats": {
+        "bootstrap": {
+          "B": 2000,
+          "acceleration": -0.018993,
+          "z0": -0.02695
+        },
+        "dispersion_cv": 0.372813,
+        "merged_market_to_country": false,
+        "n_countries": 1,
+        "n_market_months": 683,
+        "n_markets": 77,
+        "n_obs": 683,
+        "oos_covered": 0.766514
+      },
+      "supplier": {
+        "id_hash": "sha256:capture",
+        "origin": "http://127.0.0.1:9203"
+      },
+      "verdict": "within",
+      "verdict_reason": [
+        "n_markets=77 >= 3",
+        "0.4 inside [0.197792, 0.691806]",
+        "age=81d -> stale",
+        "stale band: exploratory only, not to be used as a contract basis"
+      ]
+    },
+    "local_verdict": {
+      "status": "ok",
+      "implementation": "awp/tools/verdict_js.mjs (JavaScript; shares no code with qd/verdict.py)",
+      "verdict": "within",
+      "tier": "stale",
+      "band": {
+        "lo": 0.197792,
+        "hi": 0.691806,
+        "median": 0.34,
+        "unit": "USD/kg"
+      },
+      "width_inflation": 2.35,
+      "matches_desk": true
+    }
+  },
+  "receipt": {
+    "receipt_version": "1.0",
+    "receipt_id": "rc_ljamx9zb8qy023",
+    "awp_version": "0.1",
+    "issuer": {
+      "agent_id": "did:awp:southbay-fresh",
+      "key_id": "k-2026-b44890f7a2d0",
+      "origin": "http://127.0.0.1:9203"
+    },
+    "request": {
+      "method": "POST",
+      "body_hash": "sha256:uCX1C8iz58RA_LMXxWasNqnz5fo6aDDrtaZKziih090",
+      "body": {
+        "quote": {
+          "id": "SCHEMA-CAPTURE",
+          "commodity": "C1",
+          "grade": "Tomatoes",
+          "quote_date": "2026-12-05",
+          "price": {
+            "value": 0.4,
+            "unit": "USD/kg",
+            "incoterm": "RETAIL_DOMESTIC"
+          },
+          "qty": {
+            "value": 20,
+            "unit": "t"
+          },
+          "destination": {
+            "country": "SYR"
+          },
+          "supplier": {
+            "id_hash": "sha256:capture"
+          }
+        }
+      },
+      "ts": "2026-12-05T05:35:33.881Z",
+      "nonce": "c-mx9zb8qh"
+    },
+    "method": {
+      "name": "quote.verdict",
+      "version": "1.0",
+      "method_hash": "sha256:eEWnhYq55FnKSJaoFnlJ8DgC9ceM8EhkFk8TDMvnI7Q",
+      "params_hash": "sha256:AIhHkuy6VMLfJPt9Wo7Wg7sQeC6vOgsn4-6gX-tud6k"
+    },
+    "inputs": {
+      "desk_origin": "http://127.0.0.1:9300",
+      "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+      "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+      "quote_hash": "sha256:WP6AAu2aA5BxBp3_V4bh1917rWeu-0fKeZoRczGspLc",
+      "desk_receipt_id": "rc_qd_a9d586cac4e326",
+      "quote": {
+        "quote_id": "SCHEMA-CAPTURE",
+        "commodity": "C1",
+        "grade": "Tomatoes",
+        "quote_date": "2026-12-05",
+        "price": {
+          "value": 0.4,
+          "unit": "USD/kg",
+          "incoterm": "RETAIL_DOMESTIC"
+        },
+        "qty": {
+          "value": 20,
+          "unit": "t"
+        },
+        "destination": {
+          "country": "SYR",
+          "port": "unspecified"
+        },
+        "supplier": {
+          "id_hash": "sha256:capture",
+          "origin": "http://127.0.0.1:9203"
+        }
+      },
+      "note": "estimation authority is the desk; this site forwards and re-signs, it does not re-estimate"
+    },
+    "output": {
+      "capability": "quote.verdict@1.0",
+      "verdict_state": "within",
+      "verdict_reason": [
+        "n_markets=77 >= 3",
+        "0.4 inside [0.197792, 0.691806]",
+        "age=81d -> stale",
+        "stale band: exploratory only, not to be used as a contract basis"
+      ],
+      "band": {
+        "hi": 0.691806,
+        "lo": 0.197792,
+        "median": 0.34,
+        "unit": "USD/kg"
+      },
+      "staleness": {
+        "tier": "stale",
+        "age_days": 81,
+        "width_inflation": 2.35,
+        "contractual_use": false,
+        "exploratory": true
+      },
+      "comparability": {
+        "adjusted": false,
+        "band_incoterm": "RETAIL_DOMESTIC",
+        "note": null,
+        "quote_incoterm": "RETAIL_DOMESTIC"
+      },
+      "detail": {},
+      "receipt_id": "rc_qd_a9d586cac4e326",
+      "receipt": {
+        "band": {
+          "hi": 0.691806,
+          "lo": 0.197792,
+          "median": 0.34,
+          "unit": "USD/kg"
+        },
+        "band_method": {
+          "bootstrap": "cluster_BCa_by_market",
+          "channel": "retail",
+          "estimator": "weighted_median+weighted_quantile_10_90",
+          "incoterm": "RETAIL_DOMESTIC"
+        },
+        "band_source": {
+          "dataset": "https://data.humdata.org/dataset/global-wfp-food-prices",
+          "license": "CC BY 4.0",
+          "window": {
+            "days": 365,
+            "from": "2025-11-22",
+            "to": "2026-11-22"
+          }
+        },
+        "commodity": "C1",
+        "comparability": {
+          "adjusted": false,
+          "band_incoterm": "RETAIL_DOMESTIC",
+          "note": null,
+          "quote_incoterm": "RETAIL_DOMESTIC"
+        },
+        "country": "SYR",
+        "detail": {},
+        "grade": "Tomatoes",
+        "normalize_fail_rate": 0,
+        "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+        "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+        "quote_date": "2026-12-05",
+        "quote_hash": "sha256:WP6AAu2aA5BxBp3_V4bh1917rWeu-0fKeZoRczGspLc",
+        "quote_id": "SCHEMA-CAPTURE",
+        "receipt_id": "rc_qd_a9d586cac4e326",
+        "receipt_version": "1.0",
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "k-2026-e3f14b8e567d",
+          "public_raw": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+          "sig": "Oo1n5J_CZvUwkUyAl2bBuMERIjljzYSfjxm23SZsPUdRMQUXTuxuhXAerlga2XREH56nqTxuCOYRQ0DjoRkFBA"
+        },
+        "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+        "staleness": {
+          "age_days": 81,
+          "as_of_freshest": "2026-09-15",
+          "band_effective": {
+            "hi": 0.691806,
+            "lo": 0.197792
+          },
+          "band_raw": {
+            "hi": 0.46,
+            "lo": 0.27
+          },
+          "contractual_use": false,
+          "exploratory": true,
+          "half_life_days": 30,
+          "kappa": 0.5,
+          "tier": "stale",
+          "width_inflation": 2.35
+        },
+        "stats": {
+          "bootstrap": {
+            "B": 2000,
+            "acceleration": -0.018993,
+            "z0": -0.02695
+          },
+          "dispersion_cv": 0.372813,
+          "merged_market_to_country": false,
+          "n_countries": 1,
+          "n_market_months": 683,
+          "n_markets": 77,
+          "n_obs": 683,
+          "oos_covered": 0.766514
+        },
+        "supplier": {
+          "id_hash": "sha256:capture",
+          "origin": "http://127.0.0.1:9203"
+        },
+        "verdict": "within",
+        "verdict_reason": [
+          "n_markets=77 >= 3",
+          "0.4 inside [0.197792, 0.691806]",
+          "age=81d -> stale",
+          "stale band: exploratory only, not to be used as a contract basis"
+        ]
+      },
+      "local_verdict": {
+        "status": "ok",
+        "implementation": "awp/tools/verdict_js.mjs (JavaScript; shares no code with qd/verdict.py)",
+        "verdict": "within",
+        "tier": "stale",
+        "band": {
+          "lo": 0.197792,
+          "hi": 0.691806,
+          "median": 0.34,
+          "unit": "USD/kg"
+        },
+        "width_inflation": 2.35,
+        "matches_desk": true
+      }
+    },
+    "output_hash": "sha256:i4-6dyhvNkut5Beg3fdnCGUl-6Ehtt-heybyzot5MN0",
+    "recompute": {
+      "entrypoint": "http://127.0.0.1:9203/v1/receipt/{id}",
+      "command": "node awp/recompute.mjs <receipt.json>",
+      "note": "Re-running the same body reproduces output_hash; no private data is needed."
+    },
+    "issued_at": "2026-12-05T05:35:33.898Z",
+    "expires_at": "2026-12-12T05:35:33.898Z",
+    "settlement_hint": {
+      "implemented": false
+    },
+    "sig": {
+      "key_id": "k-2026-b44890f7a2d0",
+      "alg": "ed25519",
+      "sig": "AKSgyRPMz3UYE-gl3VyX5c8GDKmGUwh-lur1lpJGBzukauxXzivGzp_VcOx8ThvGr_Dz5w255h2eShCzcXIFDg"
+    }
+  },
+  "response_sig": {
+    "key_id": "k-2026-b44890f7a2d0",
+    "alg": "ed25519",
+    "signed": {
+      "status": 200,
+      "body_hash": "sha256:ZoCGQ-Td-dDmfEUBCnfkw3aMXYF3RcZQqOML_a0882s",
+      "receipt_id": "rc_ljamx9zb8qy023",
+      "request_hash": "sha256:uCX1C8iz58RA_LMXxWasNqnz5fo6aDDrtaZKziih090",
+      "ts": "2026-12-05T05:35:33.899Z"
+    },
+    "sig": "ipO6x3ooiptnJUtvmO3_YcRto-aJvPX9Tfb24-WVA1qFtWRGQ2SbdEPZVKelFEUQM8OB7vhDr4cJNeuz7M44DQ"
+  }
+}

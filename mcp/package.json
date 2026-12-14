@@ -1,0 +1,16 @@
+{
+  "name": "oneload-mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol server for the One Load quote desk: settle a supplier quote, verify a receipt, read the sealed record.",
+  "type": "module",
+  "bin": { "oneload-mcp": "./oneload-mcp.mjs" },
+  "main": "./oneload-mcp.mjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node oneload-mcp.mjs",
+    "test": "node selftest.mjs"
+  },
+  "keywords": ["mcp", "quote-desk", "receipts", "agentic-web", "procurement"],
+  "license": "MIT",
+  "private": true
+}

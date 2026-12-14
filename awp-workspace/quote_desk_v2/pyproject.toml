@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qd-desk"
+version = "2.0.0"
+description = "One Load quote desk: a price band with an age, and a receipt you can recompute"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "MIT" }
+dependencies = ["numpy==2.5.5", "cryptography==50.0.2", "pyyaml==6.0.3", "pandas==3.1.2"]
+
+[project.optional-dependencies]
+verify = ["jsonschema==4.26.0", "pytest==9.2.0"]
+
+[project.scripts]
+qd = "qd.cli:main"
+qd-desk = "qd.cli:main"
+
+[tool.setuptools]
+packages = ["qd"]
+
+[tool.setuptools.package-data]
+qd = ["*.yaml"]

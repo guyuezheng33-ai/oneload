@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>一车货 · One Load</title>
+<style>
+  :root {
+    --paper: #f7f6f2;
+    --ink: #191c21;
+    --muted: #6b6f76;
+    --line: #d9d5cb;
+    --teal: #0d6154;
+    --amber: #9a6a10;
+    --grey: #6b6f76;
+    --red: #8c2f2f;
+    --card: #fffefb;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.55 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 28px 64px; }
+
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+    border-bottom: 2px solid var(--ink); padding-bottom: 14px; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: .01em; font-weight: 650; }
+  h1 span { font-family: var(--mono); font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 10px; }
+  .stamp { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; line-height: 1.7; }
+
+  .lede { margin: 22px 0 8px; max-width: 780px; color: #3c4046; }
+  .lede strong { font-weight: 620; }
+
+  section { margin-top: 38px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  h2 { font-size: 15px; margin: 0; letter-spacing: .06em; text-transform: uppercase; }
+  .rule { flex: 1; height: 1px; background: var(--line); }
+  .hint { font-size: 12px; color: var(--muted); }
+
+  /* 三段：一个入口，只亮当前段 */
+  .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--ink); }
+  .stagebox { padding: 12px 14px 13px; border-right: 1px solid var(--line); background: #f1f0ea; opacity: .55; }
+  .stagebox:last-child { border-right: 0; }
+  .stagebox.on { background: var(--card); opacity: 1; box-shadow: inset 0 3px 0 var(--ink); }
+  .stagebox .sname { font-size: 17px; font-weight: 650; letter-spacing: .02em; }
+  .stagebox .stag { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+  .stagebox .sdesc { font-size: 12px; color: #4a4e54; margin-top: 6px; }
+  .stagebox.on .sdesc { color: var(--ink); }
+
+  table.sheet { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  table.sheet th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    background: #efeee8; font-weight: 600; padding: 8px 10px; text-align: left; border: 1px solid var(--line); }
+  table.sheet td { border: 1px solid var(--line); padding: 9px 10px; vertical-align: top; background: var(--card); }
+  table.sheet td.num, table.sheet td.cellfoot { font-family: var(--mono); }
+  table.sheet small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; font-family: var(--mono); }
+  table.sheet input { width: 100%; padding: 5px 7px; border: 1px solid var(--line); background: #fff;
+    font: 13px/1.4 var(--mono); border-radius: 0; }
+  table.sheet tr.blocked td { background: repeating-linear-gradient(135deg, #f1f0ea, #f1f0ea 6px, #eeede6 6px, #eeede6 12px); }
+  .cut { color: var(--red); font-weight: 650; }
+  .sign { color: var(--teal); font-weight: 650; }
+
+  .bar { display: flex; align-items: center; gap: 18px; margin-top: 14px; flex-wrap: wrap; }
+  .bar .tot { font-family: var(--mono); font-size: 13px; color: #3c4046; }
+  .bar button { width: auto; padding: 11px 22px; }
+  .sheetout { margin-top: 14px; display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 18px; align-items: start; }
+  .sheetout .out { border: 1px solid var(--line); background: var(--card); padding: 12px 14px; }
+  .sheetout .out .row { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px;
+    border-bottom: 1px dotted #e2dfd6; padding: 3px 0; }
+  .sheetout .out .row span:first-child { color: var(--muted); }
+  .basis { border-left: 2px solid var(--line); padding: 2px 0 2px 12px; text-align: right;
+    font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1.9; }
+
+  .matrixwrap { overflow-x: auto; }
+  table.matrix { width: 100%; min-width: 1060px; border-collapse: collapse; }
+  table.matrix th, table.matrix td { border: 1px solid var(--line); vertical-align: top; }
+  table.matrix thead th {
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    background: #efeee8; font-weight: 600; padding: 7px 10px; text-align: left;
+  }
+  table.matrix tbody th {
+    width: 150px; text-align: left; padding: 12px; background: #efeee8; font-weight: 600; font-size: 14px;
+  }
+  table.matrix tbody th small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; margin-top: 3px; }
+  .cell { padding: 12px 12px 11px; background: var(--card); min-height: 128px; }
+  .cell.empty { background: repeating-linear-gradient(135deg, #f1f0ea, #f1f0ea 6px, #eeede6 6px, #eeede6 12px);
+    color: var(--muted); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .band { font-family: var(--mono); font-size: 19px; letter-spacing: -.01em; }
+  .band .dash { color: var(--muted); padding: 0 3px; }
+  .sub { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase;
+    padding: 2px 7px; border: 1px solid currentColor; }
+  .chip.fresh { color: var(--teal); } .chip.aging { color: var(--amber); }
+  .chip.stale { color: var(--grey); } .chip.expired { color: var(--red); }
+  .cellfoot { font-size: 11px; color: var(--muted); margin-top: 8px; font-family: var(--mono); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; font-size: 12px; color: #4a4e54; }
+  .legend i { font-style: normal; font-family: var(--mono); }
+  .legend b { font-weight: 600; }
+
+  .split { display: grid; grid-template-columns: 330px 1fr; gap: 26px; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--line); padding: 18px 18px 20px; }
+  .panel h3 { margin: 0 0 14px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 5px; }
+  select, input { width: 100%; padding: 8px 9px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+    font: inherit; font-size: 14px; border-radius: 0; }
+  input[type="date"] { font-family: var(--mono); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button { margin-top: 16px; width: 100%; padding: 10px 12px; border: 1px solid var(--ink); background: var(--ink);
+    color: #fff; font: 600 13px/1 inherit; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  button:hover { background: #2c3138; }
+  button.ghost { background: transparent; color: var(--ink); }
+  button:disabled { opacity: .5; cursor: default; }
+
+  .verdict { min-height: 300px; }
+  .verdict.empty { display: flex; align-items: center; color: var(--muted); font-size: 13px; }
+  .vhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .state { font-size: 30px; font-weight: 650; letter-spacing: -.01em; }
+  .state.within { color: var(--teal); } .state.above { color: var(--red); }
+  .state.below { color: var(--amber); } .state.insufficient_data { color: var(--grey); font-size: 22px; }
+  .vband { font-family: var(--mono); font-size: 14px; text-align: right; color: #3c4046; }
+  ul.reasons { margin: 16px 0 0; padding-left: 0; list-style: none; border-top: 1px solid var(--line); }
+  ul.reasons li { padding: 7px 0; border-bottom: 1px solid #ece9e1; font-family: var(--mono); font-size: 12px; color: #3c4046; }
+  .meta { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px 18px; margin-top: 16px; font-size: 12px; }
+  .meta div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted #e2dfd6; padding: 3px 0; }
+  .meta span:first-child { color: var(--muted); }
+  .meta span:last-child { font-family: var(--mono); }
+  .rid { margin-top: 14px; font-family: var(--mono); font-size: 12px; word-break: break-all; color: #3c4046; }
+  .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .actions button { width: auto; flex: 1; }
+  pre { margin: 12px 0 0; background: #f2f0ea; border: 1px solid var(--line); padding: 12px; overflow: auto;
+    max-height: 300px; font: 11.5px/1.6 var(--mono); color: #2f343a; }
+
+  .checks { margin-top: 12px; display: grid; gap: 4px; font-family: var(--mono); font-size: 12px; }
+  .checks div { display: flex; justify-content: space-between; border-bottom: 1px dotted #e2dfd6; padding: 2px 0; }
+  .yes { color: var(--teal); } .no { color: var(--red); }
+
+  footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 12px; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 4px 26px; }
+
+  /* 手机上一屏也要读得下去：段条竖排、表可横滑、头不再并排 */
+  @media (max-width: 760px) {
+    .wrap { padding: 18px 14px 48px; }
+    header { flex-direction: column; align-items: flex-start; gap: 6px; }
+    h1 { font-size: 21px; }
+    h1 span { display: block; margin: 6px 0 0; }
+    .lede { margin-top: 16px; font-size: 15px; }
+    .stages { grid-template-columns: 1fr; }
+    .stagebox { border-right: 0; border-bottom: 1px solid var(--line); }
+    .stagebox:last-child { border-bottom: 0; }
+    section { margin-top: 26px; }
+    .sheetwrap, section:has(table.sheet) { overflow-x: auto; }
+    table.sheet { min-width: 0; font-size: 12px; }
+    table.sheet th, table.sheet td { padding: 6px 5px; }
+    #failStrip { flex-direction: column; }
+  }
+  footer a { color: inherit; }
+  .err { color: var(--red); font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>一车货 <span>One Load · 订多少 / 几天出手 / 哪行签</span></h1>
+    </div>
+    <div class="stamp" id="stamp">载入中…</div>
+  </header>
+
+  <p class="lede" data-one-load="v2">
+    <strong>食品价格会过期。过期的价格不该配同样的报价窗口。</strong>
+    一张单上，每一行的价带按数据旧到什么程度自动加宽：以番茄 C1 为例，7 天 ×1.117、38 天 ×1.633、68 天 ×2.133（κ=0.5、半衰期 30 天，对数空间拟合；各品类参数不同）。
+    周五下午，一间食品批发商的老板打开这一页，只做一件事：把下周这车货的单定下来——订多少、几天内出手、客户那一行签不签。
+  </p>
+
+  <p style="margin:0 0 18px;font-size:13px;color:#5b6068">
+    <code>quote.verdict@1.0</code> · 四个来源共用同一份定价内核与 desk 回执（传输/签名确定性）；各来源另用自己的密钥签发外层回执，其中两个来源在往返中用与 Python 无共享代码的 JavaScript 独立复算，结果一致（19/19 带、494/494 判价）。
+  </p>
+
+  <div id="failStrip" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;font-size:12px;color:#5b6068">
+    <span style="border:1px solid #e3e3e3;padding:3px 8px">报价高过带上沿 → 行尾 <b>above</b>，写出上沿与超了几成</span>
+    <span style="border:1px solid #e3e3e3;padding:3px 8px">报价低于带下沿 → 行尾 <b>below</b>，同上</span>
+    <span style="border:1px solid #e3e3e3;padding:3px 8px">这格没有观测 → <b>gap</b>，写缺哪张表，不给数</span>
+    <span style="border:1px solid #e3e3e3;padding:3px 8px">数据过旧 → <b>stale</b>，照算，但写「先别落合同」</span>
+    <span style="border:1px solid #e3e3e3;padding:3px 8px">复算不过 → 作废，写出失败的那一步</span>
+  </div>
+
+  <section>
+    <div class="sec-head"><h2>这张单</h2><div class="rule"></div>
+      <div class="hint" id="stageHint">这批货现在在「订」这一段</div></div>
+
+    <div class="stages" id="stages">
+      <div class="stagebox on" data-stage="order">
+        <div class="stag">01 · order</div>
+        <div class="sname">订</div>
+        <div class="sdesc">量、价、目的地一次写完；这一段只有你能改。</div>
+      </div>
+      <div class="stagebox" data-stage="stock">
+        <div class="stag">02 · stock</div>
+        <div class="sname">在库</div>
+        <div class="sdesc">货到了，能卖几天从落单那天开始倒数。</div>
+      </div>
+      <div class="stagebox" data-stage="ship">
+        <div class="stag">03 · ship</div>
+        <div class="sname">交</div>
+        <div class="sdesc">客户那行要么签，要么砍，不留中间态。</div>
+      </div>
+    </div>
+
+    <div class="sheetwrap">
+    <table class="sheet">
+      <thead>
+        <tr>
+          <th style="width:20%">货 / 产地</th>
+          <th style="width:12%">量 t</th>
+          <th style="width:14%">报价 $/kg</th>
+          <th style="width:16%">能卖到</th>
+          <th style="width:14%">保底价</th>
+          <th style="width:14%">时效</th>
+        </tr>
+      </thead>
+      <tbody id="sheetBody">
+        <tr><td colspan="6" style="padding:18px;color:#6b6f76">载入这张单…</td></tr>
+      </tbody>
+      <tbody id="customerBody"></tbody>
+    </table>
+    </div>
+
+    <div class="bar">
+      <button id="placeBtn" type="button">落单，写进这张单</button>
+      <div class="tot" id="totals">合计 — t</div>
+      <div class="err" id="sheetErr"></div>
+    </div>
+
+    <div class="sheetout">
+      <div class="out" id="sheetOut">
+        <div class="row"><span>单号</span><span>—</span></div>
+        <div class="row"><span>落盘</span><span>未落单</span></div>
+        <div class="row"><span>读回</span><span>—</span></div>
+      </div>
+      <div class="basis" id="basis">
+        <div>带 — – —</div>
+        <div>档 — · —d</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第 2 屏：要一份依据的人才往下看 -->
+  <section>
+    <div class="sec-head"><h2>单行背后的依据</h2><div class="rule"></div>
+      <div class="hint">POST /v1/quote · 一行一判，回执可离线复算</div></div>
+    <div class="split">
+      <form class="panel" id="qform">
+        <h3>单行</h3>
+        <label for="commodity">品类</label>
+        <select id="commodity">
+          <option value="C1">C1 · 番茄 Tomatoes</option>
+          <option value="C2">C2 · 大米 Rice</option>
+          <option value="C3">C3 · 食糖 Sugar</option>
+        </select>
+        <label for="country">目的国</label>
+        <select id="country">
+          <option value="SYR">SYR 叙利亚</option>
+          <option value="MWI">MWI 马拉维</option>
+          <option value="LBY">LBY 利比亚</option>
+          <option value="PHL">PHL 菲律宾</option>
+        </select>
+        <div class="row2">
+          <div><label for="price">单价 USD/kg</label><input id="price" type="number" step="0.01" min="0.01" value="0.41" /></div>
+          <div><label for="qty">数量 t</label><input id="qty" type="number" step="1" min="1" value="20" /></div>
+        </div>
+        <label for="qdate">报价有效期起（判价日）</label>
+        <input id="qdate" type="date" />
+        <label for="grade">规格</label>
+        <select id="grade"><option value="RTL-A">RTL-A · 零售调查规格</option></select>
+        <button type="submit" id="submit">取这行的依据</button>
+        <div class="err" id="formErr"></div>
+      </form>
+
+      <div class="panel verdict empty" id="verdict">左侧选一行，返回这一行的价格带、时效与签名回执。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>复算回执</h2><div class="rule"></div>
+      <div class="hint">粘贴一份回执 JSON：本地重算 id + Ed25519 验签，不向服务器求证</div></div>
+    <div class="panel">
+      <textarea id="receiptIn" rows="6" placeholder="把 rc_qd_….json 的内容粘到这里"
+        style="width:100%;padding:10px;border:1px solid var(--line);font:12px/1.6 var(--mono);background:#fff"></textarea>
+      <div class="actions">
+        <button class="ghost" id="loadLast" type="button">载入刚才那份</button>
+        <button id="verifyBtn" type="button">在浏览器里验</button>
+      </div>
+      <div class="checks" id="checks"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>价格带总表（依据附录）</h2><div class="rule"></div>
+      <div class="hint" id="matrixHint">as of —</div></div>
+    <div class="matrixwrap">
+    <table class="matrix">
+      <thead>
+        <tr><th>品类</th><th>SYR 叙利亚</th><th>MWI 马拉维</th><th>LBY 利比亚</th><th>PHL 菲律宾（衔接格）</th><th>ETH 埃塞俄比亚</th><th>IRQ 伊拉克</th><th>TJK 塔吉克斯坦</th></tr>
+      </thead>
+      <tbody id="matrixBody">
+        <tr><td colspan="8" style="padding:18px;color:#6b6f76">载入矩阵…</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="legend">
+      <span><b>fresh</b> ≤15d · 可作合同依据</span>
+      <span><b>aging</b> 16–45d · 可用，带宽已膨胀</span>
+      <span><b>stale</b> 46–90d · 仅供探索，不作依据</span>
+      <span><b>expired</b> &gt;90d · 撤带，拒绝判价</span>
+      <span><i>×1.117 / ×2.133</i> 为番茄 C1 在 7 / 68 天的带宽膨胀倍数（κ·年龄/半衰期，对数空间；各品类按拟合参数不同）</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>数据：WFP Global Food Prices（HDX，CC BY 4.0）</span>
+    <span>窗口 365 天 · 19 格（18 主格 + 1 衔接格）· 15,941 条入带观测（41,211 行扫描）</span>
+    <span id="footParams">参数指纹 —</span>
+    <span>不结算、不支付：这张单只管货怎么走，不代替合同</span>
+  </footer>
+</div>
+
+<script>
+const API = location.origin;
+const state = { matrix: null, last: null, sheet: null, stage: "order" };
+const NAMES = { C1: ["番茄", "Tomatoes"], C2: ["大米", "Rice"], C3: ["食糖", "Sugar"] };
+const LINES = [
+  { commodity: "C1", country: "SYR", qty_tonnes: 20, quote_usd_kg: 0.41 },
+  { commodity: "C3", country: "MWI", qty_tonnes: 6, quote_usd_kg: 2.55 },
+];
+
+function fmtNum(n, digits = 2) {
+  if (n === null || n === undefined) return "—";
+  return Number(n).toFixed(digits);
+}
+
+function today() {
+  // Anchor every date-derived view to the committed data/evidence baseline
+  // (NUMBERS.md §4, receipts, bands.json). The visitor's wall-clock date would
+  // make staleness tiers and floors drift from the submitted evidence as days
+  // pass. The single-quote date field (#qdate) stays editable for replay.
+  return "2026-11-22";
+}
+
+function stamp() {
+  document.getElementById("qdate").value = today();
+  document.getElementById("stamp").innerHTML = `as of ${today()}<br>one load · one sheet`;
+}
+
+/* --- 这张单 ------------------------------------------------------------------ */
+function renderSheet(lines) {
+  const body = document.getElementById("sheetBody");
+  body.innerHTML = "";
+  const editable = state.stage === "order";
+  lines.forEach((line, i) => {
+    const tr = document.createElement("tr");
+    tr.dataset.i = String(i);
+    tr.innerHTML = `
+      <td>${line.commodity} · ${NAMES[line.commodity][0]}<small>${line.country}</small></td>
+      <td><input class="qty" type="number" min="1" step="1" value="${line.qty_tonnes}" ${editable ? "" : "disabled"}></td>
+      <td><input class="price" type="number" min="0.01" step="0.01" value="${line.quote_usd_kg}" ${editable ? "" : "disabled"}></td>
+      <td class="num" data-f="sell">—<small>—</small></td>
+      <td class="num" data-f="floor">—</td>
+      <td data-f="tier">—</td>`;
+    body.appendChild(tr);
+  });
+  const totals = lines.reduce((s, l) => s + Number(l.qty_tonnes), 0);
+  document.getElementById("totals").textContent = `合计 ${totals} t · ${lines.length} 行`;
+}
+
+function fillSheetRows(doc) {
+  const body = document.getElementById("sheetBody");
+  doc.rows.forEach((row, i) => {
+    const tr = body.querySelector(`tr[data-i="${i}"]`);
+    if (!tr) return;
+    if (row.status !== "ok") {
+      tr.classList.add("blocked");
+      tr.querySelector('[data-f="sell"]').innerHTML = `不可用<small>${row.why || ""}</small>`;
+      return;
+    }
+    tr.querySelector('[data-f="sell"]').innerHTML = `${row.sell_by.slice(5)}<small>${row.sell_days} 天</small>`;
+    tr.querySelector('[data-f="floor"]').textContent = fmtNum(row.floor_usd_kg, 4);
+    tr.querySelector('[data-f="tier"]').innerHTML = `<span class="chip ${row.tier}">${row.tier}</span>`;
+  });
+  renderCustomer(doc.customer);
+  const ok = doc.rows.filter((r) => r.status === "ok");
+  if (ok.length) {
+    const lo = Math.min(...ok.map((r) => r.band[0]));
+    const hi = Math.max(...ok.map((r) => r.band[1]));
+    document.getElementById("basis").innerHTML =
+      `<div>带 ${fmtNum(lo)} – ${fmtNum(hi)}</div><div>${ok[0].tier} · ${ok[0].cell}</div>`;
+  }
+}
+
+function renderCustomer(customer) {
+  const body = document.getElementById("customerBody");
+  if (!customer) {
+    body.innerHTML = `<tr><td colspan="6" class="cellfoot">客户那行：还没给价，先空着</td></tr>`;
+    return;
+  }
+  const cls = customer.decision === "sign" ? "sign" : "cut";
+  body.innerHTML = `
+    <tr>
+      <td>客户行<small>客户出价</small></td>
+      <td colspan="2"><input id="askPrice" type="number" min="0.01" step="0.01" value="${customer.ask ?? ""}"></td>
+      <td colspan="2" class="num">${customer.decision === "sign" ? "签" : "砍"}<small>margin ${fmtNum(customer.margin_usd, 2)} USD</small></td>
+      <td class="${cls}">${customer.over_band ? "超带" : "带内"}</td>
+    </tr>`;
+}
+
+/* 单上的预演：用附录总表里已经算好的带与档位先把行填出来；
+   真正落单时以服务端 /v1/sheet 的返回为准（写盘那份才是准的）。 */
+const WINDOW = { fresh: [5, 1.0], aging: [3, 0.92], stale: [2, 0.85] };
+const ASK_UNIT_PRICE = 0.62;
+const ASK_BAND_HI = 0.65;
+const ASK_TONNES = 12;
+function previewDoc() {
+  const asOf = today();
+  const rows = LINES.map((line) => {
+    const cell = state.matrix?.cells?.[`${line.commodity}/${line.country}`];
+    const base = { cell: `${line.commodity}/${line.country}`, qty_tonnes: line.qty_tonnes, quote_usd_kg: line.quote_usd_kg };
+    if (!cell || cell.status !== "ok") return { ...base, status: "no_band", why: cell ? "带不可用" : "缺格" };
+    const s = cell.staleness;
+    const w = WINDOW[s.tier];
+    if (!w) return { ...base, status: "no_window", why: s.tier };
+    const d = new Date(asOf);
+    d.setDate(d.getDate() + w[0]);
+    return { ...base, status: "ok", tier: s.tier, band: [s.band_effective.lo, s.band_effective.hi],
+             median: cell.median, sell_days: w[0], sell_by: d.toISOString().slice(0, 10),
+             floor_usd_kg: Math.round(s.band_effective.lo * w[1] * 10000) / 10000 };
+  });
+  return { as_of: asOf, stage: "order", rows, customer: null, blocked: rows.filter((r) => r.status !== "ok").map((r) => r.cell) };
+}
+
+async function loadSheet() {
+  renderSheet(LINES);
+  await loadMatrix();
+  fillSheetRows(previewDoc());
+}
+
+async function placeSheet() {
+  const err = document.getElementById("sheetErr");
+  err.textContent = "";
+  const lines = [...document.querySelectorAll("#sheetBody tr[data-i]")].map((tr) => {
+    const i = Number(tr.dataset.i);
+    const qty = tr.querySelector(".qty");
+    const price = tr.querySelector(".price");
+    return { commodity: LINES[i].commodity, country: LINES[i].country,
+             qty_tonnes: Number(qty ? qty.value : LINES[i].qty_tonnes),
+             quote_usd_kg: Number(price ? price.value : LINES[i].quote_usd_kg) };
+  });
+  const btn = document.getElementById("placeBtn");
+  btn.disabled = true;
+  // 客户那行：按这车货的加权成本加 12% 报出去，上限取各行带顶的最大值。
+  const prevRows = previewDoc().rows.filter((r) => r.status === "ok");
+  const tonnes = prevRows.reduce((s, r) => s + r.qty_tonnes, 0) || 1;
+  const cost = prevRows.reduce((s, r) => s + r.median * r.qty_tonnes, 0) / tonnes;
+  const ask = prevRows.length ? Math.round(cost * 1.12 * 100) / 100 : ASK_UNIT_PRICE;
+  const bandHi = prevRows.length ? Math.max(...prevRows.map((r) => r.band[1])) : ASK_BAND_HI;
+  try {
+    const resp = await fetch(`${API}/v1/sheet`, { method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ as_of: today(), lines, customer: { unit_price: ask, band_hi: bandHi, qty_tonnes: ASK_TONNES } }) });
+    const doc = await resp.json();
+    if (!resp.ok) throw new Error(doc.detail || doc.error || `HTTP ${resp.status}`);
+    state.sheet = doc;
+    if (doc.sheet.customer) doc.sheet.customer.ask = ask;
+    const back = await fetch(`${API}/v1/sheet/${doc.sheet_id}`);
+    const mirror = back.ok ? await back.json() : null;
+    const same = mirror && JSON.stringify(mirror.rows) === JSON.stringify(doc.sheet.rows);
+    fillSheetRows(doc.sheet);
+    document.getElementById("sheetOut").innerHTML = `
+      <div class="row"><span>单号</span><span>${doc.sheet_id}</span></div>
+      <div class="row"><span>落盘</span><span>artifacts/sheets/${doc.sheet_id}.json</span></div>
+      <div class="row"><span>读回</span><span>${same ? "一致" : "不一致"} · ${doc.sheet.rows.length} 行 · ${doc.sheet.total_tonnes} t</span></div>`;
+    document.getElementById("stageHint").textContent =
+      doc.sheet.blocked.length ? `有 ${doc.sheet.blocked.length} 行带不可用，已拦在「订」这一段` : "这批货现在在「订」这一段";
+  } catch (e) {
+    err.textContent = `落单失败：${e.message}`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* --- 依据附录：总表 ------------------------------------------------------------- */
+async function loadMatrix() {
+  const resp = await fetch(`${API}/v1/matrix?as_of=${today()}`);
+  const data = await resp.json();
+  state.matrix = data;
+  document.getElementById("matrixHint").textContent = `as of ${data.as_of} · ${Object.keys(data.cells).length} 格`;
+  document.getElementById("footParams").textContent = `参数指纹 ${data.params_hash}`;
+  const body = document.getElementById("matrixBody");
+  body.innerHTML = "";
+  for (const code of ["C1", "C2", "C3"]) {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.innerHTML = `${code} · ${NAMES[code][0]}<small>${NAMES[code][1]}</small>`;
+    tr.appendChild(th);
+    for (const country of ["SYR", "MWI", "LBY", "PHL", "ETH", "IRQ", "TJK"]) {
+      const td = document.createElement("td");
+      const cell = data.cells[`${code}/${country}`];
+      if (!cell || cell.status !== "ok") {
+        td.className = "cell empty";
+        td.textContent = country === "PHL" && code !== "C1" ? "—" : (cell ? "带不可用" : "—");
+      } else {
+        const s = cell.staleness;
+        td.className = "cell";
+        td.innerHTML = `
+          <div class="band">${fmtNum(cell.band.lo)}<span class="dash">–</span>${fmtNum(cell.band.hi)}</div>
+          <div class="sub">med ${fmtNum(cell.median)} · n=${cell.stats.n_markets} mkts</div>
+          <div class="chip ${s.tier}">${s.tier} · ${s.age_days}d</div>
+          <div class="cellfoot">×${s.width_inflation.toFixed(2)} → ${fmtNum(s.band_effective.lo)}–${fmtNum(s.band_effective.hi)}<br>
+          ${s.contractual_use ? "可作依据" : (s.tier === "expired" ? "撤带" : "仅探索")} · ${cell.stats.n_obs} obs</div>`;
+      }
+      tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  }
+}
+
+/* --- 单行依据 ------------------------------------------------------------------ */
+async function submitQuote(event) {
+  event.preventDefault();
+  const err = document.getElementById("formErr");
+  err.textContent = "";
+  const quote = {
+    quote_id: `web_${Date.now()}`,
+    commodity: document.getElementById("commodity").value,
+    grade: document.getElementById("grade").value,
+    quote_date: document.getElementById("qdate").value,
+    price: { value: Number(document.getElementById("price").value), unit: "USD/kg", incoterm: "RETAIL_DOMESTIC" },
+    qty: { value: Number(document.getElementById("qty").value), unit: "t" },
+    destination: { country: document.getElementById("country").value, port: "unspecified" },
+    supplier: { id_hash: "sha256:browser-probe", origin: location.origin },
+  };
+  const btn = document.getElementById("submit");
+  btn.disabled = true;
+  try {
+    const resp = await fetch(`${API}/v1/quote`, {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(quote),
+    });
+    const doc = await resp.json();
+    if (!resp.ok) throw new Error(doc.detail || doc.error || `HTTP ${resp.status}`);
+    state.last = doc;
+    renderVerdict(doc, quote);
+  } catch (e) {
+    err.textContent = `没有依据：${e.message}`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderVerdict(doc, quote) {
+  const el = document.getElementById("verdict");
+  el.classList.remove("empty");
+  const band = doc.band;
+  const reasons = (doc.verdict_reason || []).map((r) => `<li>${r}</li>`).join("");
+  el.innerHTML = `
+    <div class="vhead">
+      <div>
+        <div class="state ${doc.verdict}">${doc.verdict}</div>
+        <div class="hint">${quote.commodity} · ${quote.destination.country} · $${quote.price.value}/kg · ${doc.staleness.tier}</div>
+      </div>
+      <div class="vband">${band ? `${fmtNum(band.lo)} – ${fmtNum(band.hi)}<br>med ${fmtNum(band.median)}` : "带已撤回"}</div>
+    </div>
+    <ul class="reasons">${reasons}</ul>
+    <div class="meta">
+      <div><span>n_markets</span><span>${doc.stats?.n_markets ?? "—"}</span></div>
+      <div><span>age</span><span>${doc.staleness.age_days ?? "—"}d</span></div>
+      <div><span>inflation</span><span>${doc.staleness.width_inflation ? "×" + doc.staleness.width_inflation.toFixed(2) : "—"}</span></div>
+      <div><span>κ / half-life</span><span>${doc.staleness.kappa ?? "—"} / ${doc.staleness.half_life_days ?? "—"}d</span></div>
+      <div><span>contractual</span><span>${(doc.contractual_use ?? doc.staleness?.contractual_use) ? "yes" : "no"}</span></div>
+      <div><span>snapshot</span><span>${(doc.snapshot_hash || "").slice(7, 19)}…</span></div>
+    </div>
+    <div class="rid">${doc.receipt_id}<br>${doc.sig?.key_id ?? ""}</div>
+    <div class="actions">
+      <button class="ghost" type="button" id="showJson">看回执原文</button>
+      <button type="button" id="verifyNow">本地验这份</button>
+    </div>
+    <pre id="jsonOut" hidden></pre>`;
+
+  const json = document.getElementById("jsonOut");
+  document.getElementById("showJson").onclick = () => {
+    json.hidden = !json.hidden;
+    json.textContent = JSON.stringify(doc, null, 2);
+  };
+  document.getElementById("verifyNow").onclick = () => {
+    document.getElementById("receiptIn").value = JSON.stringify(doc, null, 2);
+    verify();
+  };
+}
+
+/* --- JCS + Ed25519, in the browser ------------------------------------------------------- */
+function jcs(value) {
+  if (value === null) return "null";
+  if (typeof value === "string") return JSON.stringify(value);
+  if (typeof value === "boolean") return value ? "true" : "false";
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) throw new Error("non-finite number");
+    if (Number.isInteger(value)) return String(value);
+    let s = value.toFixed(6).replace(/0+$/, "").replace(/\.$/, "");
+    return s === "-0" ? "0" : s;
+  }
+  if (Array.isArray(value)) return "[" + value.map(jcs).join(",") + "]";
+  const keys = Object.keys(value).sort();
+  return "{" + keys.map((k) => JSON.stringify(k) + ":" + jcs(value[k])).join(",") + "}";
+}
+
+async function sha256hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function b64urlBytes(s) {
+  const pad = s.length % 4 === 0 ? "" : "=".repeat(4 - (s.length % 4));
+  const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/") + pad);
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+
+async function ed25519Verify(publicRaw, message, signature) {
+  const key = await crypto.subtle.importKey("raw", b64urlBytes(publicRaw), { name: "Ed25519" }, false, ["verify"]);
+  return crypto.subtle.verify({ name: "Ed25519" }, key, b64urlBytes(signature), new TextEncoder().encode(message));
+}
+
+async function verify() {
+  const out = document.getElementById("checks");
+  out.innerHTML = "";
+  let doc;
+  try {
+    doc = JSON.parse(document.getElementById("receiptIn").value);
+  } catch (e) {
+    out.innerHTML = `<div><span>解析</span><span class="no">不是 JSON</span></div>`;
+    return;
+  }
+  const rows = [];
+  const add = (name, ok, detail = "") =>
+    rows.push(`<div><span>${name}</span><span class="${ok ? "yes" : "no"}">${ok ? "pass" : "fail"} ${detail}</span></div>`);
+
+  try {
+    const payload = Object.fromEntries(Object.entries(doc).filter(([k]) => k !== "sig"));
+    add("canonical JCS", true, `${jcs(payload).length} bytes`);
+    add("signature Ed25519", await ed25519Verify(doc.sig.public_raw, jcs(payload), doc.sig.sig), doc.sig.key_id);
+    const derived = "rc_qd_" + (await sha256hex(jcs({ quote: doc.quote_hash, snapshot: doc.snapshot_hash, params: doc.params_hash }))).slice(0, 14);
+    add("receipt_id derived", derived === doc.receipt_id, derived);
+  } catch (e) {
+    add("browser check", false, e.message);
+  }
+  out.innerHTML = rows.join("");
+}
+
+document.getElementById("qform").addEventListener("submit", submitQuote);
+document.getElementById("verifyBtn").addEventListener("click", verify);
+document.getElementById("loadLast").addEventListener("click", () => {
+  if (!state.last) return;
+  document.getElementById("receiptIn").value = JSON.stringify(state.last, null, 2);
+});
+document.getElementById("placeBtn").addEventListener("click", placeSheet);
+stamp();
+const params = new URLSearchParams(location.search);
+if (params.has("demo")) {
+  setTimeout(() => document.getElementById("placeBtn").click(), 700);
+}
+if (params.has("verify")) {
+  setTimeout(() => document.getElementById("verifyNow")?.click(), 2600);
+}
+
+loadSheet().catch((e) => {
+  document.getElementById("sheetBody").innerHTML =
+    `<tr><td colspan="6" style="padding:18px" class="err">这张单载入失败：${e.message}</td></tr>`;
+  document.getElementById("matrixBody").innerHTML =
+    `<tr><td colspan="5" style="padding:18px" class="err">矩阵载入失败：${e.message}</td></tr>`;
+});
+</script>
+</body>
+</html>

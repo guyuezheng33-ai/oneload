@@ -1,0 +1,151 @@
+{
+  "cell": "C1/PHL",
+  "commodity_note": "DA publishes one 'Tomato' line with no variety or grade; so does WFP",
+  "desk_band": {
+    "as_of": "2026-11-22",
+    "hi": 2.09,
+    "lo": 1.27,
+    "median": 1.71
+  },
+  "desk_vs_external": {
+    "desk_median_rel_to_external_mid": 0.3286,
+    "external_high_inside_band": "2/4",
+    "external_low_inside_band": "0/4",
+    "external_mid_inside_band": "2/4",
+    "external_mid_median_usd": 1.2871,
+    "n_days": 4,
+    "windows": [
+      "2026-12-06",
+      "2026-12-11"
+    ]
+  },
+  "observations": [
+    {
+      "date": "2026-12-06",
+      "fx_php_per_usd": 64.08,
+      "php_per_kg": {
+        "high": 160.0,
+        "low": 40.0,
+        "mid": 100.0
+      },
+      "source": "DA Bantay Presyo, NCR retail range, daily",
+      "source_url": "https://www.da.gov.ph/wp-content/uploads/2026/12/Noche-Buena-Price-Guide-November-30-December-6-2026.pdf",
+      "usd_per_kg": {
+        "high": 2.4969,
+        "low": 0.6242,
+        "mid": 1.5605
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "fx_php_per_usd": 64.161,
+      "php_per_kg": {
+        "high": 120.0,
+        "low": 40.0,
+        "mid": 80.0
+      },
+      "source": "DA Bantay Presyo, NCR retail range, daily",
+      "source_url": "https://www.da.gov.ph/wp-content/uploads/2026/12/Noche-Buena-Price-Guide-December-9-2026.pdf",
+      "usd_per_kg": {
+        "high": 1.8703,
+        "low": 0.6234,
+        "mid": 1.2469
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "fx_php_per_usd": 64.055,
+      "php_per_kg": {
+        "high": 120.0,
+        "low": 30.0,
+        "mid": 75.0
+      },
+      "source": "DA Bantay Presyo, NCR retail range, daily",
+      "source_url": "https://www.da.gov.ph/wp-content/uploads/2026/12/Noche-Buena-Price-Guide-December-10-2026.pdf",
+      "usd_per_kg": {
+        "high": 1.8734,
+        "low": 0.4683,
+        "mid": 1.1709
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "fx_php_per_usd": 64.041,
+      "php_per_kg": {
+        "high": 140.0,
+        "low": 30.0,
+        "mid": 85.0
+      },
+      "source": "DA Bantay Presyo, NCR retail range, daily",
+      "source_url": "https://www.da.gov.ph/wp-content/uploads/2026/12/Noche-Buena-Price-Guide-December-11-2026.pdf",
+      "usd_per_kg": {
+        "high": 2.1861,
+        "low": 0.4684,
+        "mid": 1.3273
+      }
+    }
+  ],
+  "status": "ok",
+  "v2_like_for_like": {
+    "why": "the v1 headline (+32.9% in USD) compared a recency-weighted national USD band with the midpoint of a single-week NCR min-max range",
+    "native_php": {
+      "ours_p10_p50_p90": [
+        50.4,
+        93.3,
+        140.7
+      ],
+      "ours_n": 1810,
+      "ours_window": "2024-11-15..2026-10-15",
+      "ours_regions": 17,
+      "da_mid_php_per_kg": [
+        100.0,
+        80.0,
+        75.0,
+        85.0
+      ],
+      "da_mid_median": 82.5
+    },
+    "gap_native_pct": -11.6,
+    "gap_usd_pct": 32.86,
+    "attribution": {
+      "fx": {
+        "wfp_php_per_usd_newest_month": 63.06,
+        "spot": 64.04,
+        "effect_pct": -1.5,
+        "verdict": "not the cause"
+      },
+      "estimator": {
+        "band_median_usd": 1.71,
+        "plain_median_usd_of_rows": 1.57,
+        "driver": "30-day recency half-life + market-level medians"
+      },
+      "coverage": {
+        "da": "NCR, one week of Dec 2026",
+        "ours": "17 regions, 2024-11..2026-10"
+      }
+    },
+    "verdict": "at native PHP the independent source is 12% below our median and DA's daily midpoints sit in the lower half of the band; the +33% USD figure is a methodology artifact, now disclosed on proof.html"
+  },
+  "v3_weekly_decomposition": {
+    "source": "DA Bantay Presyo, Weekly Average Prices, NCR retail, Tomato Ripe 15-18 pcs/kg, 30 weeks to 2026-12-06",
+    "artifact": "artifacts/da_ph_weekly.json",
+    "monthly_parity_da_over_wfp": {
+      "2026-05": 0.826,
+      "2026-06": 0.946,
+      "2026-07": 1.165,
+      "2026-08": 1.001,
+      "2026-09": 1.145,
+      "2026-10": 1.015,
+      "median": 1.008
+    },
+    "level_bias": "none at monthly level; the two series cross above and below parity",
+    "seasonal_turn": {
+      "2026-11-09_week_php": 128.56,
+      "2026-12-06_week_php": 92.23,
+      "change_pct": -28.3,
+      "band_month_index": 1.19
+    },
+    "conclusion": "the 12% native gap measured in December is the seasonal phase of the band, not a mis-level. Disclosed on proof.html and in bands.js seasonalPhase; the band is not re-dated because the engine cannot re-estimate the December phase from a survey that reports monthly.",
+    "v1_status": "withdrawn: four daily min-max midpoints measure a range midpoint, not a market price"
+  }
+}

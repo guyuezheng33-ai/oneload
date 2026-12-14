@@ -1,0 +1,139 @@
+{
+  "input": {
+    "type": "object",
+    "required": [
+      "quote"
+    ],
+    "properties": {
+      "quote": {
+        "type": "object",
+        "required": [
+          "commodity",
+          "grade",
+          "quote_date",
+          "price",
+          "destination"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "commodity": {
+            "enum": [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          },
+          "grade": {
+            "type": "string"
+          },
+          "quote_date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "price": {
+            "type": "object",
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "unit": {
+                "type": "string"
+              },
+              "incoterm": {
+                "enum": [
+                  "RETAIL_DOMESTIC",
+                  "CIF",
+                  "FOB"
+                ]
+              }
+            }
+          },
+          "qty": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              }
+            }
+          },
+          "destination": {
+            "type": "object",
+            "required": [
+              "country"
+            ],
+            "properties": {
+              "country": {
+                "enum": [
+                  "SYR",
+                  "MWI",
+                  "LBY",
+                  "PHL"
+                ]
+              },
+              "port": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "verdict_state",
+      "band",
+      "staleness",
+      "receipt_id",
+      "receipt"
+    ],
+    "properties": {
+      "verdict_state": {
+        "enum": [
+          "within",
+          "above",
+          "below",
+          "insufficient_data"
+        ]
+      },
+      "verdict_reason": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "band": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "staleness": {
+        "type": "object"
+      },
+      "comparability": {
+        "type": "object"
+      },
+      "receipt_id": {
+        "type": "string",
+        "pattern": "^rc_qd_[0-9a-f]{14}$"
+      },
+      "receipt": {
+        "type": "object"
+      }
+    }
+  }
+}

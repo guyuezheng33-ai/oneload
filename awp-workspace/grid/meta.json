@@ -1,0 +1,29 @@
+{
+  "vendor": "Quote Desk, judge.js (the site's own implementation)",
+  "version": "0.2",
+  "exportedAt": "2026-11-22T00:00:00Z",
+  "nature": "real",
+  "sha256": "69823ab0e3641ca446b639eef9fcf718094ee5feaee54e80b230bbbaa190647a",
+  "sha256Of": "cases.json",
+  "source": "oracle/cases.mjs",
+  "caveat": "Parity grid only: deterministic output of the product's own two implementations over the same 180 cases. It declares output provenance, not market observations; it is not a price dataset.",
+  "files": [
+    {
+      "file": "js.csv",
+      "nature": "real",
+      "sha256": "511c74c2328171bcefb3c529941198123561a46350eca81d5b2e1714a276594b",
+      "rows": 180,
+      "source": "quote_desk npm run grid -> judge.js over oracle/cases.mjs",
+      "caveat": "verdict output, recomputable byte-for-byte via npm run grid"
+    },
+    {
+      "file": "py.csv",
+      "nature": "real",
+      "sha256": "f44d533998db0fc032183a07deba8fd6e35caa61d61adb628693f26fe43642aa",
+      "rows": 180,
+      "source": "quote_desk npm run grid -> oracle/judge.py (independent rewrite) over oracle/cases.mjs",
+      "caveat": "verdict output, must match js.csv field by field under npm run parity"
+    }
+  ],
+  "note": "Cross-implementation baseline, not a commercial product export: the product's output is a verdict, so the reference is the second implementation in oracle/judge.py."
+}

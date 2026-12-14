@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy this file to origins.json and replace the four placeholders with four STABLE public origins, one per static-host project (Cloudflare Pages / Netlify / Vercel). Each supplier is a separate origin; do not host all four under one path. Then run: node tools/prepare_deploy.mjs  (it writes upload-ready bundles to deploy/dist and self-checks the rewritten origins).",
+  "desk": "https://YOUR-DESK.pages.dev",
+  "greenbank": "https://YOUR-GREENBANK.pages.dev",
+  "southbay": "https://YOUR-SOUTHBAY.pages.dev",
+  "eastport": "https://YOUR-EASTPORT.pages.dev"
+}

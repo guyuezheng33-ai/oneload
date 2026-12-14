@@ -1,0 +1,14 @@
+commodities:
+  C1:
+    half_life_days: 30
+    kappa: 0.5
+  C2:
+    half_life_days: 30
+    kappa: 0.35
+  C3:
+    half_life_days: 120
+    kappa: 0.35
+source: 'qd backtest --walk-forward: half-life = least inflation needed to reach 75%
+  coverage (MAE then longer half-life tie-break); kappa = that least inflation, floored
+  at 0.35'
+version: 1

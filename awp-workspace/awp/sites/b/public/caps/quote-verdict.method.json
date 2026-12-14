@@ -1,0 +1,42 @@
+{
+  "name": "quote.verdict",
+  "version": "1.0",
+  "comparison": "unit price vs the desk's weighted-quantile band, after staleness inflation",
+  "deterministic": true,
+  "delegation": {
+    "estimator": "quote_desk_v2 (Python)",
+    "contract": [
+      "POST /v1/quote",
+      "GET /v1/receipt/{id}"
+    ],
+    "disclosure": "This site forwards the quote to one desk and returns the desk's signature unchanged. Four origins agreeing on the same quote proves transport and signature determinism; it does not prove four independent estimations, and no such claim is made."
+  },
+  "verdict_states": [
+    "within",
+    "above",
+    "below",
+    "insufficient_data"
+  ],
+  "refusal_rules": [
+    "n_markets < 3 -> insufficient_data",
+    "staleness tier expired (>90d) -> band withdrawn, insufficient_data",
+    "quote_date before the freshest observation -> insufficient_data",
+    "normalize fail rate > 30% -> insufficient_data",
+    "CIF vs retail band -> never converted, comparability flagged"
+  ],
+  "desk_sources": {
+    "params_yaml_sha256": "sha256:V4CMKxBdW0KbzcaPg6JrD-SjBFtt9jhiTnB-n-ldvrw",
+    "bands_json_sha256": "sha256:jBNUWQ-dcnLr9nIeTSwPgN2eo2Xah7wuTquDJx4-yJM",
+    "params_yaml_present": true
+  },
+  "params": {
+    "rounding": "6 decimals in the canonical receipt, plain decimal only",
+    "staleness_tiers": {
+      "fresh_max": 15,
+      "aging_max": 45,
+      "stale_max": 90
+    },
+    "estimator": "market-month median, half-life weighted, weighted Q10/Q90, cluster BCa by market"
+  },
+  "params_hash": "sha256:AIhHkuy6VMLfJPt9Wo7Wg7sQeC6vOgsn4-6gX-tud6k"
+}

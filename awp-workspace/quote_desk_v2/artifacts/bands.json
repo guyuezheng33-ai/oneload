@@ -1,0 +1,1009 @@
+{
+  "C1/ETH": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 0.93,
+      "lo": 0.49,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C1/ETH",
+    "channel": "retail",
+    "ci95": [
+      0.61,
+      0.74
+    ],
+    "commodity": "C1",
+    "country": "ETH",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 0.68,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.766514,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:5E0WHog_clFI-bQ1QjI1UyXWbbjS88GcN-z4qi4qXvM",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": -0.052868,
+        "z0": -0.01316
+      },
+      "dispersion_cv": 0.223571,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 159,
+      "n_markets": 28,
+      "n_obs": 159
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.5,
+      "n_obs_weighted": 2.762874,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C1/IRQ": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 0.77,
+      "lo": 0.49,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C1/IRQ",
+    "channel": "retail",
+    "ci95": [
+      0.66,
+      0.76
+    ],
+    "commodity": "C1",
+    "country": "IRQ",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 0.66,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.766514,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:Cswe9Z4D7x8-2DtrK1XvdGmzlM8oTezPqzdG430khyQ",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-11-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": 0,
+        "z0": -0.173193
+      },
+      "dispersion_cv": 0.201879,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 181,
+      "n_markets": 18,
+      "n_obs": 181
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.5,
+      "n_obs_weighted": 5.178861,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C1/LBY": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 1.26,
+      "lo": 0.5,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C1/LBY",
+    "channel": "retail",
+    "ci95": [
+      0.95,
+      1.1
+    ],
+    "commodity": "C1",
+    "country": "LBY",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 1.05,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.766514,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:s1jektjycyrscUhcudPFw7GJu5eqQBgDMP9kHBTMfgU",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": 0.03637,
+        "z0": 0.265661
+      },
+      "dispersion_cv": 0.304211,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 210,
+      "n_markets": 21,
+      "n_obs": 210
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.5,
+      "n_obs_weighted": 3.385153,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C1/MWI": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 1.38,
+      "lo": 0.35,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C1/MWI",
+    "channel": "retail",
+    "ci95": [
+      0.69,
+      0.69
+    ],
+    "commodity": "C1",
+    "country": "MWI",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 0.69,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.766514,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:lq9fET8jWitluGYi3NwDaUSujNemzbMeILO3wrQzHL4",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": -0.016922,
+        "z0": 0
+      },
+      "dispersion_cv": 0.55863,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 799,
+      "n_markets": 97,
+      "n_obs": 799
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.5,
+      "n_obs_weighted": 7.173891,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C1/PHL": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 2.09,
+      "lo": 1.27,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C1/PHL",
+    "channel": "retail",
+    "ci95": [
+      1.59,
+      1.76
+    ],
+    "commodity": "C1",
+    "country": "PHL",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 1.71,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.766514,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:xrdYPdEa5XjXNhAgGjXQj_4bAALjiSxG8LwN0-vxQ3M",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-10-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": -0.003028,
+        "z0": -0.069615
+      },
+      "dispersion_cv": 0.199253,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 836,
+      "n_markets": 76,
+      "n_obs": 836
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.5,
+      "n_obs_weighted": 33.665497,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C1/SYR": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 0.46,
+      "lo": 0.27,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C1/SYR",
+    "channel": "retail",
+    "ci95": [
+      0.32,
+      0.35
+    ],
+    "commodity": "C1",
+    "country": "SYR",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 0.34,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.766514,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": -0.018993,
+        "z0": -0.02695
+      },
+      "dispersion_cv": 0.372813,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 683,
+      "n_markets": 77,
+      "n_obs": 683
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.5,
+      "n_obs_weighted": 5.042783,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C1/TJK": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 1.5,
+      "lo": 0.49,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C1/TJK",
+    "channel": "retail",
+    "ci95": [
+      0.63,
+      0.88
+    ],
+    "commodity": "C1",
+    "country": "TJK",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 0.81,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.766514,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:Yg36o1_QK7WUBu6u-WameDwEvUJVfQPG8IIGjT0Gjsg",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": -0.017568,
+        "z0": -0.224331
+      },
+      "dispersion_cv": 0.456723,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 150,
+      "n_markets": 15,
+      "n_obs": 150
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.5,
+      "n_obs_weighted": 1.208983,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C2/ETH": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 1.12,
+      "lo": 0.79,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C2/ETH",
+    "channel": "retail",
+    "ci95": [
+      0.86,
+      0.99
+    ],
+    "commodity": "C2",
+    "country": "ETH",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 0.92,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.835413,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:_KVCHzi-AGNoL21zABkEZxIXNjeLl6KWKhx5Y3K34j0",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": 0.001182,
+        "z0": 0.138937
+      },
+      "dispersion_cv": 0.153261,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 307,
+      "n_markets": 43,
+      "n_obs": 307
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.35,
+      "n_obs_weighted": 5.532775,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C2/IRQ": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 2.1,
+      "lo": 1.32,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C2/IRQ",
+    "channel": "retail",
+    "ci95": [
+      1.53,
+      1.81
+    ],
+    "commodity": "C2",
+    "country": "IRQ",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 1.72,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.835413,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:VsbpGuwO6ypY8qmdWV0Hh3QtZavttKDgRSux2-2lyuQ",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-11-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": 0.021668,
+        "z0": 0.078412
+      },
+      "dispersion_cv": 0.180685,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 180,
+      "n_markets": 18,
+      "n_obs": 180
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.35,
+      "n_obs_weighted": 5.178229,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C2/LBY": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 1.46,
+      "lo": 0.95,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C2/LBY",
+    "channel": "retail",
+    "ci95": [
+      1.1,
+      1.26
+    ],
+    "commodity": "C2",
+    "country": "LBY",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 1.17,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.835413,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:YigeqMUszqWfsfGA1NEIAi7U5nLLvz7HdCeMal45SJ0",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": -0.003468,
+        "z0": -0.030711
+      },
+      "dispersion_cv": 0.170552,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 210,
+      "n_markets": 21,
+      "n_obs": 210
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.35,
+      "n_obs_weighted": 3.385153,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C2/MWI": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 2.31,
+      "lo": 1.73,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C2/MWI",
+    "channel": "retail",
+    "ci95": [
+      1.85,
+      2.02
+    ],
+    "commodity": "C2",
+    "country": "MWI",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 1.96,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.835413,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:cWOvAM1Gdw5wzPWCRyTYPAHYTz9nHFPy_6E3YC29Nx4",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": 0.016922,
+        "z0": 0.208934
+      },
+      "dispersion_cv": 0.29998,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 794,
+      "n_markets": 97,
+      "n_obs": 794
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.35,
+      "n_obs_weighted": 7.147608,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C2/SYR": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 1.22,
+      "lo": 0.96,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C2/SYR",
+    "channel": "retail",
+    "ci95": [
+      1.06,
+      1.09
+    ],
+    "commodity": "C2",
+    "country": "SYR",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 1.08,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.835413,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:QAHIhPMLF8X2iVAR16f8Kb9K6ph4XDje_LOPvJPeW1o",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": -0.01189,
+        "z0": -0.502949
+      },
+      "dispersion_cv": 0.100258,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 683,
+      "n_markets": 77,
+      "n_obs": 683
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.35,
+      "n_obs_weighted": 5.042783,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C2/TJK": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 2.32,
+      "lo": 1.3,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C2/TJK",
+    "channel": "retail",
+    "ci95": [
+      1.45,
+      1.95
+    ],
+    "commodity": "C2",
+    "country": "TJK",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 1.73,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.835413,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:Eiqf6ecvLcCcY8RiYr_VPPuk_qiiLneytXqbWT7CjvQ",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": -0.004031,
+        "z0": -0.041371
+      },
+      "dispersion_cv": 0.227951,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 150,
+      "n_markets": 15,
+      "n_obs": 150
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 30,
+      "kappa": 0.35,
+      "n_obs_weighted": 1.208983,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C3/ETH": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 1.56,
+      "lo": 0.81,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C3/ETH",
+    "channel": "retail",
+    "ci95": [
+      0.92,
+      1.38
+    ],
+    "commodity": "C3",
+    "country": "ETH",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 1.24,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.772073,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:kIW49RYL6zk1CCb7LITQPG9WsDYWqSDtDkxYBluVpSI",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": -5.1e-05,
+        "z0": 0.006893
+      },
+      "dispersion_cv": 0.257687,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 139,
+      "n_markets": 16,
+      "n_obs": 139
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 120,
+      "kappa": 0.35,
+      "n_obs_weighted": 34.594184,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C3/IRQ": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 1.15,
+      "lo": 0.76,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C3/IRQ",
+    "channel": "retail",
+    "ci95": [
+      0.95,
+      1.15
+    ],
+    "commodity": "C3",
+    "country": "IRQ",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 0.99,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.772073,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:LEmNOZudLkhLTCEy2TLfeO3WRqi7321b6TCvGoNJ93k",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-11-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": -0.039284,
+        "z0": 0.252053
+      },
+      "dispersion_cv": 0.15277,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 181,
+      "n_markets": 18,
+      "n_obs": 181
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 120,
+      "kappa": 0.35,
+      "n_obs_weighted": 29.459599,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C3/LBY": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 1.19,
+      "lo": 0.6,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C3/LBY",
+    "channel": "retail",
+    "ci95": [
+      0.79,
+      0.88
+    ],
+    "commodity": "C3",
+    "country": "LBY",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 0.84,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.772073,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:C4abn7Q6me6RAwVj3Ooj3ySGEtSZMNblflCPCjziGvs",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": -0.022948,
+        "z0": -0.51436
+      },
+      "dispersion_cv": 0.237608,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 210,
+      "n_markets": 21,
+      "n_obs": 210
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 120,
+      "kappa": 0.35,
+      "n_obs_weighted": 48.762378,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C3/MWI": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 3.17,
+      "lo": 2.61,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C3/MWI",
+    "channel": "retail",
+    "ci95": [
+      2.85,
+      2.86
+    ],
+    "commodity": "C3",
+    "country": "MWI",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 2.86,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.772073,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:ILRum1G1Tp_2i5yhV8tFYeJYuC3TPr9DGn-IGRVQq70",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-11-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": 0.016922,
+        "z0": 0.07967
+      },
+      "dispersion_cv": 0.080776,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 1072,
+      "n_markets": 97,
+      "n_obs": 1072
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 120,
+      "kappa": 0.35,
+      "n_obs_weighted": 183.039562,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C3/SYR": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 0.89,
+      "lo": 0.7,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C3/SYR",
+    "channel": "retail",
+    "ci95": [
+      0.77,
+      0.79
+    ],
+    "commodity": "C3",
+    "country": "SYR",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 0.78,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.772073,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:WTJkHj6sbwYLOk0P4Jbh0JMF12AN831E0_WdUW32ON4",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": 0.018993,
+        "z0": -0.164929
+      },
+      "dispersion_cv": 0.142136,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 683,
+      "n_markets": 77,
+      "n_obs": 683
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 120,
+      "kappa": 0.35,
+      "n_obs_weighted": 77.007408,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "C3/TJK": {
+    "as_of": "2026-11-22",
+    "band": {
+      "hi": 1.41,
+      "lo": 1.08,
+      "method": "weighted_quantile_10_90",
+      "unit": "USD/kg"
+    },
+    "cell": "C3/TJK",
+    "channel": "retail",
+    "ci95": [
+      1.16,
+      1.33
+    ],
+    "commodity": "C3",
+    "country": "TJK",
+    "incoterm": "RETAIL_DOMESTIC",
+    "median": 1.18,
+    "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+    "oos_covered": 0.772073,
+    "oos_method": "walk-forward, monthly, band from t-1 only",
+    "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+    "snapshot_hash": "sha256:wSs6aW3vqep0o4tN8P6RbLeYHisdtmNf3Obud8Eff9Y",
+    "staleness_inputs": {
+      "as_of_freshest": "2026-09-15"
+    },
+    "stats": {
+      "bootstrap": {
+        "B": 2000,
+        "acceleration": 0.030429,
+        "z0": 0.214702
+      },
+      "dispersion_cv": 0.100503,
+      "merged_market_to_country": false,
+      "n_countries": 1,
+      "n_market_months": 150,
+      "n_markets": 15,
+      "n_obs": 150
+    },
+    "status": "ok",
+    "weights": {
+      "half_life_days": 120,
+      "kappa": 0.35,
+      "n_obs_weighted": 17.415135,
+      "qty_weight": "identity (source publishes no quantity)",
+      "source_quality": "public_retail_survey=1.0"
+    },
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  }
+}

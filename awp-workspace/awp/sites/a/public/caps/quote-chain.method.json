@@ -1,0 +1,27 @@
+{
+  "name": "quote.chain",
+  "version": "1.0",
+  "comparison": "inherits quote.band's rule: unit price only, landed is arithmetic",
+  "supplier_origin": "http://127.0.0.1:9202",
+  "arbiter_origin": "http://127.0.0.1:9203",
+  "supplier_agent_id": "did:awp:greenbank-supply",
+  "arbiter_agent_id": "did:awp:southbay-fresh",
+  "deterministic": false,
+  "note": "Hop receipts carry their own ids and timestamps, so this capability is not byte-reproducible; its children are. A third party verifies the child receipts offline instead of re-running this site.",
+  "checks": [
+    "hop1.response_sig",
+    "hop1.receipt",
+    "hop2.response_sig",
+    "hop2.receipt",
+    "hop2.attestation.valid"
+  ],
+  "params": {
+    "require_public_raw": true,
+    "path": "A->B->C"
+  },
+  "params_hash": "sha256:s4_x6D64EhofYt3gUjBP0DYtNx4JtdEpcTqwd9-oHXU",
+  "band_id": "band-phl-11",
+  "band_sha256": "sha256:oBJopzEwYhvbN0rnotQijgFX-yWkt_BZcxuMRhEhfdo",
+  "judge_source": "quote_desk/judge.js",
+  "judge_sha256": "sha256:fsIU23kRkSu3hih_Jx-gwthyg0Ohb5XPkloz2a9x3sQ"
+}

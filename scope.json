@@ -1,0 +1,20 @@
+{
+  "schema": "scope/1",
+  "problem": "Food prices in fragile markets go stale at different speeds; the same quote should not be held to the same band at 7 days and at 68 days.",
+  "sample": [
+    "awp-workspace/raw/*.csv",
+    "awp-workspace/quote_desk_v2/data/normalized.jsonl",
+    "awp-workspace/quote_desk_v2/artifacts/bands.json",
+    "awp-workspace/quote_desk_v2/artifacts/receipts/*.json"
+  ],
+  "conclusion": [
+    "verdict",
+    "receipt_id",
+    "band",
+    "staleness",
+    "params_hash",
+    "snapshot_hash"
+  ],
+  "frozen_at": "2026-12-05",
+  "note": "Problem, sample and conclusion form are frozen. Changing any of them means re-running the pipeline; params_hash and snapshot_hash move with it."
+}

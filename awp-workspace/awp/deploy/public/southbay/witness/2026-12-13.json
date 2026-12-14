@@ -1,0 +1,21 @@
+{
+  "kind": "oneload.almanac.witness",
+  "version": 1,
+  "witness": "https://guyue001aaa-oneload-southbay.static.hf.space",
+  "network": "southbay_fresh",
+  "observed_on": "2026-12-13",
+  "desk": "https://guyue001aaa-oneload-desk.static.hf.space",
+  "day": {
+    "date": "2026-12-13",
+    "seq": 2,
+    "hash": "sha256:rZuLGbod4g-5H61Qnerm6pLsXX28NLvThyD0HL7v-7k",
+    "count": 2
+  },
+  "hash": "sha256:6wlZIp3CeQs-8WdbxQzbNyC3QEKeIv8D8AWlJ0zTwAI",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "k-2026-b44890f7a2d0",
+    "public_key": "poAirKNezMZHPdiCFTOLTkTdjNiAcmyBFpda8qUYvgM",
+    "sig": "ly7GKEfH4AiB9rs-QdO11JrsWZAH3GCeJDPjslB0CHLoHq_mU53SuKNJWAlBXYrJVDfbIqsPomVndgKnRqQJCg"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "band": {
+    "hi": 3.189087,
+    "lo": 2.596111,
+    "median": 2.86,
+    "unit": "USD/kg"
+  },
+  "band_method": {
+    "bootstrap": "cluster_BCa_by_market",
+    "channel": "retail",
+    "estimator": "weighted_median+weighted_quantile_10_90",
+    "incoterm": "RETAIL_DOMESTIC"
+  },
+  "band_source": {
+    "dataset": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "license": "CC BY 4.0",
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "commodity": "C3",
+  "comparability": {
+    "adjusted": false,
+    "band_incoterm": "RETAIL_DOMESTIC",
+    "note": null,
+    "quote_incoterm": "RETAIL_DOMESTIC"
+  },
+  "country": "MWI",
+  "detail": {
+    "counter_anchor_median": 2.86,
+    "gap_to_median_pct": 24.895105,
+    "premium_pct": 12.006979
+  },
+  "grade": "RTL-C",
+  "normalize_fail_rate": 0,
+  "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+  "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+  "quote_date": "2026-12-05",
+  "quote_hash": "sha256:3AKPSRPpLuAzGPPSlBRJMSY5-VUKOXqUr4oKGGqZrAk",
+  "quote_id": "q_c3_mwi_above",
+  "receipt_id": "rc_qd_0f4ed7da313681",
+  "receipt_version": "1.0",
+  "sig": {
+    "alg": "ed25519",
+    "key_id": "k-2026-e3f14b8e567d",
+    "public_raw": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+    "sig": "WNvnFR6LRdKQlaQi1y8Jq2FGJycIjcwnBnEcTPpDfMmkzkLRP2Q4WtceDNvwpSX7RSb_JJiHdkU13NqT0EkYCA"
+  },
+  "snapshot_hash": "sha256:ILRum1G1Tp_2i5yhV8tFYeJYuC3TPr9DGn-IGRVQq70",
+  "staleness": {
+    "age_days": 20,
+    "as_of_freshest": "2026-11-15",
+    "band_effective": {
+      "hi": 3.189087,
+      "lo": 2.596111
+    },
+    "band_raw": {
+      "hi": 3.17,
+      "lo": 2.61
+    },
+    "contractual_use": true,
+    "exploratory": false,
+    "half_life_days": 120,
+    "kappa": 0.35,
+    "tier": "aging",
+    "width_inflation": 1.058333
+  },
+  "stats": {
+    "bootstrap": {
+      "B": 2000,
+      "acceleration": 0.016922,
+      "z0": 0.07967
+    },
+    "dispersion_cv": 0.080776,
+    "merged_market_to_country": false,
+    "n_countries": 1,
+    "n_market_months": 1072,
+    "n_markets": 97,
+    "n_obs": 1072,
+    "oos_covered": 0.772073
+  },
+  "supplier": {
+    "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
+    "origin": "https://eastport.trycloudflare.com"
+  },
+  "verdict": "above",
+  "verdict_reason": [
+    "n_markets=97 >= 3",
+    "3.572 > 3.189087 (band hi)",
+    "age=20d -> aging"
+  ]
+}

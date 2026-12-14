@@ -1,0 +1,16 @@
+{
+  "awp_version": "0.1",
+  "slug": "b",
+  "agent_id": "did:awp:greenbank-supply",
+  "display_name": "GreenBank Supply",
+  "origin": "http://127.0.0.1:9202",
+  "port": 9202,
+  "capabilities": [
+    "quote.band",
+    "quote.verdict"
+  ],
+  "active_key_id": "k-2026-d7c0a1e19da0",
+  "local_estimate": true,
+  "history_key_id": null,
+  "note": "supplier that publishes its own terms and can be questioned"
+}

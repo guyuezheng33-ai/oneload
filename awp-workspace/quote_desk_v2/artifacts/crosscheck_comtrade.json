@@ -1,0 +1,323 @@
+{
+  "cells": {
+    "C1/ETH": {
+      "latest": null,
+      "reading": "retail survey median divided by the border CIF unit value: duty, inland freight, wholesale and retail margin combined. Imported share of consumption is unknown, so this bounds the channel gap rather than measuring a domestic wholesale price.",
+      "reporter_code": 231,
+      "retail_median_usd": 0.68,
+      "retail_over_cif": null,
+      "years": [
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2021
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 5.11,
+          "net_weight_kg": 380.0,
+          "records": 1,
+          "status": "rejected: net weight below 1 t: a declaration, not a market",
+          "year": 2022
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 8246.57,
+          "net_weight_kg": 200.0,
+          "records": 1,
+          "status": "rejected: net weight below 1 t: a declaration, not a market",
+          "year": 2023
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2024
+        }
+      ]
+    },
+    "C1/IRQ": {
+      "latest": {
+        "cif_usd_per_kg": 0.2583,
+        "import_value_usd": 44142098.0,
+        "net_weight_kg": 170904529.0,
+        "records": 1,
+        "status": "ok",
+        "year": 2024
+      },
+      "reading": "retail survey median divided by the border CIF unit value: duty, inland freight, wholesale and retail margin combined. Imported share of consumption is unknown, so this bounds the channel gap rather than measuring a domestic wholesale price.",
+      "reporter_code": 368,
+      "retail_median_usd": 0.66,
+      "retail_over_cif": 2.555,
+      "years": [
+        {
+          "cif_usd_per_kg": 0.2499,
+          "import_value_usd": 30122042.0,
+          "net_weight_kg": 120531897.0,
+          "records": 1,
+          "status": "ok",
+          "year": 2021
+        },
+        {
+          "cif_usd_per_kg": 0.3013,
+          "import_value_usd": 25764887.0,
+          "net_weight_kg": 85508867.0,
+          "records": 1,
+          "status": "ok",
+          "year": 2022
+        },
+        {
+          "cif_usd_per_kg": 0.2555,
+          "import_value_usd": 27761503.0,
+          "net_weight_kg": 108639701.0,
+          "records": 1,
+          "status": "ok",
+          "year": 2023
+        },
+        {
+          "cif_usd_per_kg": 0.2583,
+          "import_value_usd": 44142098.0,
+          "net_weight_kg": 170904529.0,
+          "records": 1,
+          "status": "ok",
+          "year": 2024
+        }
+      ]
+    },
+    "C1/LBY": {
+      "latest": null,
+      "reading": "retail survey median divided by the border CIF unit value: duty, inland freight, wholesale and retail margin combined. Imported share of consumption is unknown, so this bounds the channel gap rather than measuring a domestic wholesale price.",
+      "reporter_code": 434,
+      "retail_median_usd": 1.05,
+      "retail_over_cif": null,
+      "years": [
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2021
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2022
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2023
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2024
+        }
+      ]
+    },
+    "C1/MWI": {
+      "latest": {
+        "cif_usd_per_kg": 0.1614,
+        "import_value_usd": 58081.65,
+        "net_weight_kg": 359934.1,
+        "records": 1,
+        "status": "ok",
+        "year": 2024
+      },
+      "reading": "retail survey median divided by the border CIF unit value: duty, inland freight, wholesale and retail margin combined. Imported share of consumption is unknown, so this bounds the channel gap rather than measuring a domestic wholesale price.",
+      "reporter_code": 454,
+      "retail_median_usd": 0.69,
+      "retail_over_cif": 4.275,
+      "years": [
+        {
+          "cif_usd_per_kg": 2.4221,
+          "import_value_usd": 51713.85,
+          "net_weight_kg": 21350.4,
+          "records": 1,
+          "status": "ok",
+          "year": 2021
+        },
+        {
+          "cif_usd_per_kg": 3.7776,
+          "import_value_usd": 14350.69,
+          "net_weight_kg": 3798.87,
+          "records": 1,
+          "status": "ok",
+          "year": 2022
+        },
+        {
+          "cif_usd_per_kg": 0.6402,
+          "import_value_usd": 45807.43,
+          "net_weight_kg": 71550.72,
+          "records": 1,
+          "status": "ok",
+          "year": 2023
+        },
+        {
+          "cif_usd_per_kg": 0.1614,
+          "import_value_usd": 58081.65,
+          "net_weight_kg": 359934.1,
+          "records": 1,
+          "status": "ok",
+          "year": 2024
+        }
+      ]
+    },
+    "C1/PHL": {
+      "latest": null,
+      "reading": "retail survey median divided by the border CIF unit value: duty, inland freight, wholesale and retail margin combined. Imported share of consumption is unknown, so this bounds the channel gap rather than measuring a domestic wholesale price.",
+      "reporter_code": 608,
+      "retail_median_usd": 1.71,
+      "retail_over_cif": null,
+      "years": [
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2021
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2022
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2023
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2024
+        }
+      ]
+    },
+    "C1/SYR": {
+      "latest": null,
+      "reading": "retail survey median divided by the border CIF unit value: duty, inland freight, wholesale and retail margin combined. Imported share of consumption is unknown, so this bounds the channel gap rather than measuring a domestic wholesale price.",
+      "reporter_code": 760,
+      "retail_median_usd": 0.34,
+      "retail_over_cif": null,
+      "years": [
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2021
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2022
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2023
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2024
+        }
+      ]
+    },
+    "C1/TJK": {
+      "latest": {
+        "cif_usd_per_kg": 1.1648,
+        "import_value_usd": 1871918.0,
+        "net_weight_kg": 1607081.0,
+        "records": 1,
+        "status": "ok",
+        "year": 2023
+      },
+      "reading": "retail survey median divided by the border CIF unit value: duty, inland freight, wholesale and retail margin combined. Imported share of consumption is unknown, so this bounds the channel gap rather than measuring a domestic wholesale price.",
+      "reporter_code": 762,
+      "retail_median_usd": 0.81,
+      "retail_over_cif": 0.695,
+      "years": [
+        {
+          "cif_usd_per_kg": 1.6631,
+          "import_value_usd": 1090597.0,
+          "net_weight_kg": 655755.63,
+          "records": 1,
+          "status": "ok",
+          "year": 2021
+        },
+        {
+          "cif_usd_per_kg": 1.1991,
+          "import_value_usd": 691130.0,
+          "net_weight_kg": 576353.0,
+          "records": 1,
+          "status": "ok",
+          "year": 2022
+        },
+        {
+          "cif_usd_per_kg": 1.1648,
+          "import_value_usd": 1871918.0,
+          "net_weight_kg": 1607081.0,
+          "records": 1,
+          "status": "ok",
+          "year": 2023
+        },
+        {
+          "cif_usd_per_kg": null,
+          "import_value_usd": 0,
+          "net_weight_kg": 0,
+          "records": 0,
+          "status": "rejected: no weight reported",
+          "year": 2024
+        }
+      ]
+    }
+  },
+  "commodity_note": "HS 0702 aggregates all tomato varieties; no grade distinction, same as the retail source",
+  "generated": "2026-12-13",
+  "source": "UN Comtrade, HS 0702 (tomatoes, fresh or chilled), import flow, CIF value / net weight",
+  "status": "ok",
+  "summary": {
+    "cells_total": 7,
+    "cells_with_imports": 3,
+    "retail_over_cif_max": 4.275,
+    "retail_over_cif_median": 2.555,
+    "retail_over_cif_min": 0.695
+  }
+}

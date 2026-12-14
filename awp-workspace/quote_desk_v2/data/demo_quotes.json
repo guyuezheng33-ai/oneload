@@ -1,0 +1,669 @@
+[
+  {
+    "commodity": "C1",
+    "destination": {
+      "country": "SYR",
+      "port": "LATTAKIA"
+    },
+    "grade": "RTL-A",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.34
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c1_syr_within",
+    "supplier": {
+      "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+      "origin": "https://southbay.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C1",
+    "destination": {
+      "country": "SYR",
+      "port": "LATTAKIA"
+    },
+    "grade": "RTL-A",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.57
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c1_syr_above",
+    "supplier": {
+      "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+      "origin": "https://southbay.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C1",
+    "destination": {
+      "country": "SYR",
+      "port": "LATTAKIA"
+    },
+    "grade": "RTL-A",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.22
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c1_syr_below",
+    "supplier": {
+      "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+      "origin": "https://southbay.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C1",
+    "destination": {
+      "country": "MWI",
+      "port": "LILONGWE"
+    },
+    "grade": "RTL-A",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.69
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c1_mwi_within",
+    "supplier": {
+      "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+      "origin": "https://southbay.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C1",
+    "destination": {
+      "country": "MWI",
+      "port": "LILONGWE"
+    },
+    "grade": "RTL-A",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 1.947
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c1_mwi_above",
+    "supplier": {
+      "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+      "origin": "https://southbay.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C1",
+    "destination": {
+      "country": "MWI",
+      "port": "LILONGWE"
+    },
+    "grade": "RTL-A",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.246
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c1_mwi_below",
+    "supplier": {
+      "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+      "origin": "https://southbay.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C1",
+    "destination": {
+      "country": "LBY",
+      "port": "TRIPOLI"
+    },
+    "grade": "RTL-A",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 1.05
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c1_lby_within",
+    "supplier": {
+      "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+      "origin": "https://southbay.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C1",
+    "destination": {
+      "country": "LBY",
+      "port": "TRIPOLI"
+    },
+    "grade": "RTL-A",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 1.5
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c1_lby_above",
+    "supplier": {
+      "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+      "origin": "https://southbay.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C1",
+    "destination": {
+      "country": "LBY",
+      "port": "TRIPOLI"
+    },
+    "grade": "RTL-A",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.344
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c1_lby_below",
+    "supplier": {
+      "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+      "origin": "https://southbay.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C2",
+    "destination": {
+      "country": "SYR",
+      "port": "LATTAKIA"
+    },
+    "grade": "RTL-B",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 1.08
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c2_syr_within",
+    "supplier": {
+      "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
+      "origin": "https://greenbank.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C2",
+    "destination": {
+      "country": "SYR",
+      "port": "LATTAKIA"
+    },
+    "grade": "RTL-B",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 1.406
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c2_syr_above",
+    "supplier": {
+      "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
+      "origin": "https://greenbank.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C2",
+    "destination": {
+      "country": "SYR",
+      "port": "LATTAKIA"
+    },
+    "grade": "RTL-B",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.822
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c2_syr_below",
+    "supplier": {
+      "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
+      "origin": "https://greenbank.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C2",
+    "destination": {
+      "country": "MWI",
+      "port": "LILONGWE"
+    },
+    "grade": "RTL-B",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 1.96
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c2_mwi_within",
+    "supplier": {
+      "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
+      "origin": "https://greenbank.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C2",
+    "destination": {
+      "country": "MWI",
+      "port": "LILONGWE"
+    },
+    "grade": "RTL-B",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 2.688
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c2_mwi_above",
+    "supplier": {
+      "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
+      "origin": "https://greenbank.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C2",
+    "destination": {
+      "country": "MWI",
+      "port": "LILONGWE"
+    },
+    "grade": "RTL-B",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 1.479
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c2_mwi_below",
+    "supplier": {
+      "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
+      "origin": "https://greenbank.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C2",
+    "destination": {
+      "country": "LBY",
+      "port": "TRIPOLI"
+    },
+    "grade": "RTL-B",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 1.17
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c2_lby_within",
+    "supplier": {
+      "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
+      "origin": "https://greenbank.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C2",
+    "destination": {
+      "country": "LBY",
+      "port": "TRIPOLI"
+    },
+    "grade": "RTL-B",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 1.722
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c2_lby_above",
+    "supplier": {
+      "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
+      "origin": "https://greenbank.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C2",
+    "destination": {
+      "country": "LBY",
+      "port": "TRIPOLI"
+    },
+    "grade": "RTL-B",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.796
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c2_lby_below",
+    "supplier": {
+      "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
+      "origin": "https://greenbank.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C3",
+    "destination": {
+      "country": "SYR",
+      "port": "LATTAKIA"
+    },
+    "grade": "RTL-C",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.78
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c3_syr_within",
+    "supplier": {
+      "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
+      "origin": "https://eastport.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C3",
+    "destination": {
+      "country": "SYR",
+      "port": "LATTAKIA"
+    },
+    "grade": "RTL-C",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 1.005
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c3_syr_above",
+    "supplier": {
+      "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
+      "origin": "https://eastport.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C3",
+    "destination": {
+      "country": "SYR",
+      "port": "LATTAKIA"
+    },
+    "grade": "RTL-C",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.612
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c3_syr_below",
+    "supplier": {
+      "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
+      "origin": "https://eastport.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C3",
+    "destination": {
+      "country": "MWI",
+      "port": "LILONGWE"
+    },
+    "grade": "RTL-C",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 2.86
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-12-05",
+    "quote_id": "q_c3_mwi_within",
+    "supplier": {
+      "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
+      "origin": "https://eastport.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C3",
+    "destination": {
+      "country": "MWI",
+      "port": "LILONGWE"
+    },
+    "grade": "RTL-C",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 3.572
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-12-05",
+    "quote_id": "q_c3_mwi_above",
+    "supplier": {
+      "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
+      "origin": "https://eastport.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C3",
+    "destination": {
+      "country": "MWI",
+      "port": "LILONGWE"
+    },
+    "grade": "RTL-C",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 2.285
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-12-05",
+    "quote_id": "q_c3_mwi_below",
+    "supplier": {
+      "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
+      "origin": "https://eastport.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C3",
+    "destination": {
+      "country": "LBY",
+      "port": "TRIPOLI"
+    },
+    "grade": "RTL-C",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.84
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c3_lby_within",
+    "supplier": {
+      "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
+      "origin": "https://eastport.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C3",
+    "destination": {
+      "country": "LBY",
+      "port": "TRIPOLI"
+    },
+    "grade": "RTL-C",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 1.36
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c3_lby_above",
+    "supplier": {
+      "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
+      "origin": "https://eastport.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C3",
+    "destination": {
+      "country": "LBY",
+      "port": "TRIPOLI"
+    },
+    "grade": "RTL-C",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.518
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-10-05",
+    "quote_id": "q_c3_lby_below",
+    "supplier": {
+      "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
+      "origin": "https://eastport.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C1",
+    "destination": {
+      "country": "SYR",
+      "port": "LATTAKIA"
+    },
+    "grade": "RTL-A",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.34
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2026-11-22",
+    "quote_id": "q_c1_syr_today_stale",
+    "supplier": {
+      "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+      "origin": "https://southbay.trycloudflare.com"
+    }
+  },
+  {
+    "commodity": "C1",
+    "destination": {
+      "country": "SYR",
+      "port": "LATTAKIA"
+    },
+    "grade": "RTL-A",
+    "price": {
+      "incoterm": "RETAIL_DOMESTIC",
+      "unit": "USD/kg",
+      "value": 0.34
+    },
+    "qty": {
+      "unit": "t",
+      "value": 20
+    },
+    "quote_date": "2027-01-13",
+    "quote_id": "q_c1_syr_expired",
+    "supplier": {
+      "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+      "origin": "https://southbay.trycloudflare.com"
+    }
+  }
+]

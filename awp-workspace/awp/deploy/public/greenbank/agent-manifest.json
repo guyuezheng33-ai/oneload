@@ -1,0 +1,64 @@
+{
+  "brand": "GreenBank Supply Assistant",
+  "networks": [
+    {
+      "name": "greenbank_supply",
+      "front_man": "greenbank_supply",
+      "hocon": "./greenbank_supply.network.json",
+      "description": "GreenBank Supply: Cordillera highland tomatoes, cold chain included, certificate attached.",
+      "tags": ["agentified-website", "supplier-quote"],
+      "sample_queries": [
+        "What is your landed cost per kg for tomatoes this month?",
+        "Is the cold-chain surcharge included in your unit price, or is it a separate line?",
+        "Do you attach an origin certificate, and how many days until you can load?",
+        "A buyer's desk says your price is outside the published band. What do you say to that?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This supplier site calls no other site. A buyer's desk may call it after its visitor agrees on a consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "greenbank_supply",
+    "front_man": "greenbank_supply",
+    "available": false,
+    "reason": "Static bundle; a public MCP facade needs an application host."
+  },
+  "theme": { "primary": "#8a5a12" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "greenbank_supply",
+        "front_man": "greenbank_supply",
+        "aliases": ["greenbank_supply"],
+        "url": "greenbank_supply"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_supplier_quote"]
+  }
+}

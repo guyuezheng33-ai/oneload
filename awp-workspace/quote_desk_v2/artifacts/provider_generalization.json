@@ -1,0 +1,66 @@
+{
+  "day_ahead_coverage": 0.7905,
+  "days_evaluated": 336,
+  "frequency": "daily",
+  "fx_myr_per_usd": 4.1729,
+  "indonesia": {
+    "detail": "connection timeout from this host; not used, not estimated",
+    "source": "PIHPS / panelharga.badanpangan.go.id",
+    "status": "unreachable"
+  },
+  "item": "TOMATO, unit 1kg, item_code 114",
+  "latest_band_usd_per_kg": {
+    "hi": 2.3964,
+    "lo": 1.1982,
+    "median": 1.6775
+  },
+  "latest_day": "2026-11-30",
+  "mape_vs_band_median": 0.2741,
+  "months": [
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "n_test_premise_days": 360132,
+  "params_transferred": {
+    "half_life_days": 30.0,
+    "kappa": 0.5,
+    "note": "the C1 production parameters, used unchanged on a new provider",
+    "quantiles": [
+      0.1,
+      0.9
+    ]
+  },
+  "premises": 1786,
+  "provider": "Malaysia PriceCatcher (data.gov.my), daily premise-level prices",
+  "reading": "same estimator, different institution, different frequency, country not shipped by the desk: day-ahead coverage on premise medians. It is a transfer test, not a twentieth cell.",
+  "rows": 361619,
+  "states": [
+    "Johor",
+    "Kedah",
+    "Kelantan",
+    "Melaka",
+    "Negeri Sembilan",
+    "Pahang",
+    "Perak",
+    "Perlis",
+    "Pulau Pinang",
+    "Sabah",
+    "Sarawak",
+    "Selangor",
+    "Terengganu",
+    "W.P. Kuala Lumpur",
+    "W.P. Labuan",
+    "W.P. Putrajaya"
+  ],
+  "status": "ok"
+}

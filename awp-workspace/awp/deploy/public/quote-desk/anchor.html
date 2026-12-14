@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Load — Outside anchor</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<meta name="description" content="The desk's daily seal, checked against a timestamp the desk cannot issue itself. If the chain were rewritten, this is the page that would disagree.">
+<link rel="canonical" href="https://guyue001aaa-oneload-desk.static.hf.space/anchor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Load">
+<meta property="og:title" content="One Load — the outside anchor">
+<meta property="og:description" content="The desk's daily seal, checked against a timestamp the desk cannot issue itself. If the chain were rewritten, this is the page that would disagree.">
+<meta property="og:url" content="https://guyue001aaa-oneload-desk.static.hf.space/anchor.html">
+<meta property="og:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One Load — the outside anchor">
+<meta name="twitter:description" content="The desk's daily seal, checked against a timestamp the desk cannot issue itself. If the chain were rewritten, this is the page that would disagree.">
+<meta name="twitter:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
+</head>
+<body>
+<header class="masthead">
+  <p class="eyebrow">One Load · outside anchor · RFC 3161</p>
+  <h1>A date this desk cannot issue</h1>
+  <p class="lede">
+    Every signature on this site is made with a key this desk holds, so a reader still has to
+    decide whether to trust the desk. One file per day is different: the sealed day is handed to a
+    public time-stamping authority — DigiCert, in this case — and comes back with a token that says
+    <em>these exact bytes existed by this time</em>. The authority has no stake in the price of
+    tomatoes, and we cannot edit what it signed.
+  </p>
+  <nav class="jump" aria-label="Start here">
+    <a href="index.html"><span>1</span>Back to the desk</a>
+    <a href="almanac.html"><span>2</span>The almanac</a>
+    <a href="tour.html"><span>3</span>60-second tour</a>
+  </nav>
+</header>
+<main>
+  <section class="panel">
+    <h2>The token, as published</h2>
+    <p class="note">Read from <code>almanac/&lt;date&gt;.tsa.json</code> next to the day file. Nothing here is computed by the page: the numbers are the ones inside the token and its metadata.</p>
+    <div id="anchor-days"><p class="ledger-status">Reading the token metadata…</p></div>
+  </section>
+
+  <section class="panel">
+    <h2>Check it yourself, offline</h2>
+    <p class="note">Two commands. The first re-hashes the day file and compares it to the hash the token covers. The second asks OpenSSL, using DigiCert's own root certificate (shipped in the bundle), whether the token is genuinely theirs.</p>
+    <pre class="cmd">cd awp-workspace/awp/deploy/public/quote-desk/almanac
+sha256sum 2026-12-12.json
+openssl ts -verify -in 2026-12-12.json.tsr -data 2026-12-12.json \
+  -CAfile tsa/digicert-trusted-root-g4.pem</pre>
+    <p class="note">The same check, wrapped, is <code>node tools/verify_anchors.mjs</code> in <code>awp-workspace/awp</code>. It prints one line per stamped day and exits non-zero if a day file changed after it was stamped.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Also kept outside this repository</h2>
+    <ul class="claims">
+      <li><strong>A snapshot by a third party:</strong> <a href="https://web.archive.org/web/20261212135830/https://guyue001aaa-oneload-desk.static.hf.space/anchor.html">the Internet Archive's copy of this page</a>, captured 2026-12-12 13:58 UTC. It is a weaker claim than the token above — anyone can ask an archive to fetch a public page, and an archive records what it fetched, not a signature over it.</li>
+      <li><strong>Why the token is the one that matters:</strong> it binds the day file's exact sha256 to a time and a signature, and it can be checked with nothing but <code>openssl</code> and a root certificate that already ships here. The archive is a convenience for a reader who wants to see that the page existed in public on that date.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>What this adds, and what it does not</h2>
+    <ul class="claims">
+      <li><strong>Adds:</strong> for a stamped day, the bytes were fixed before a time set by a third party. Rewriting that day later is not a matter of opinion — it stops matching the token.</li>
+      <li><strong>Adds:</strong> a reader who trusts neither this desk nor its three supplier sites still has one document signed by neither of them.</li>
+      <li><strong>Does not prove:</strong> that the numbers in the day are right. A timestamp says when, never whether. Correctness is the receipt's job, checked against public WFP observations.</li>
+      <li><strong>Does not prove:</strong> that no later day was written and deleted. That is what the three supplier witnesses are for, and the almanac page shows the three statements side by side.</li>
+      <li><strong>Assumes:</strong> the authority reports time honestly. A TSA that backdated tokens, or a desk that held a TSA signing key, would break the guarantee. DigiCert's root is in every browser and OS trust store; the exact policy OID is printed above so it can be looked up.</li>
+      <li><strong>Day one is day one.</strong> One token starts the clock; it says nothing about earlier days, because there were none. The record gets harder to fake as it gets longer, and it only gets longer forward.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Why not a blockchain</h2>
+    <p class="note">A chain of blocks would add a token, a wallet and a bridge to the same claim — <em>this existed by then</em> — and would make a wholesale buyer install something to check it. RFC 3161 is the boring version of that idea: one POST, one signature, one OpenSSL command, and a root certificate that is already on the reader's machine. The interesting part of this product is the price band and the receipt, not the anchoring mechanism, so the anchoring mechanism is the cheapest one that a sceptical judge can verify in a terminal.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>One Load · Quote Desk SG — the anchor is one static token file per sealed day. No chain, no wallet, no node to run.</p>
+</footer>
+<script type="module">
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const box = document.getElementById("anchor-days");
+try {
+  const index = await fetch("almanac/index.json", { cache: "no-store" }).then((r) => r.json());
+  const rows = [];
+  for (const day of index.days) {
+    let meta = null;
+    try {
+      meta = await fetch(`almanac/${day.date}.tsa.json`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null));
+    } catch { /* a day without a token is reported, not hidden */ }
+    rows.push(`
+      <article class="day">
+        <h3>${esc(day.date)} <span class="tag">seq ${esc(day.seq)}</span></h3>
+        ${meta ? `
+        <table class="plain">
+          <tr><th>Covers</th><td><code>${esc(meta.sha256)}</code></td></tr>
+          <tr><th>Issued at</th><td>${esc(meta.tsa.gen_time)}</td></tr>
+          <tr><th>Authority</th><td>${esc(meta.tsa.operator)} · <code>${esc(meta.tsa.url)}</code> · policy <code>${esc(meta.tsa.policy)}</code></td></tr>
+          <tr><th>Serial</th><td><code>${esc(meta.tsa.serial)}</code></td></tr>
+          <tr><th>Token</th><td><code>${esc(meta.token)}</code> · ${esc(meta.token_bytes)} B · root <code>${esc(meta.root)}</code></td></tr>
+          <tr><th>Proves</th><td>${esc(meta.proves)}</td></tr>
+          <tr><th>Does not prove</th><td>${esc(meta.does_not_prove)}</td></tr>
+        </table>` : `<p class="ledger-status">No token published for this day. It is sealed and witnessed, but no third party has attested its time.</p>`}
+      </article>`);
+  }
+  box.innerHTML = rows.join("");
+} catch (err) {
+  box.innerHTML = `<p class="ledger-status">Could not read the token metadata (${esc(err.message)}). The files are in <code>almanac/</code>.</p>`;
+}
+</script>
+</body>
+</html>

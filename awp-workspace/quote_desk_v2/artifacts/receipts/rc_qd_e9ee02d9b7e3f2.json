@@ -1,0 +1,90 @@
+{
+  "band": {
+    "hi": 1.537418,
+    "lo": 0.904932,
+    "median": 1.17,
+    "unit": "USD/kg"
+  },
+  "band_method": {
+    "bootstrap": "cluster_BCa_by_market",
+    "channel": "retail",
+    "estimator": "weighted_median+weighted_quantile_10_90",
+    "incoterm": "RETAIL_DOMESTIC"
+  },
+  "band_source": {
+    "dataset": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "license": "CC BY 4.0",
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "commodity": "C2",
+  "comparability": {
+    "adjusted": false,
+    "band_incoterm": "RETAIL_DOMESTIC",
+    "note": null,
+    "quote_incoterm": "RETAIL_DOMESTIC"
+  },
+  "country": "LBY",
+  "detail": {},
+  "grade": "RTL-B",
+  "normalize_fail_rate": 0,
+  "normalize_trace_ref": "trace:sha256:WIcSQeyxycb1CSM5HoWHKC4YxABum9WCxVA-QcSuaLk",
+  "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+  "quote_date": "2026-10-05",
+  "quote_hash": "sha256:MPWN1QTY9e8609OSTG0464VbCUFszPtwvDxJL2i-c5g",
+  "quote_id": "q_c2_lby_within",
+  "receipt_id": "rc_qd_e9ee02d9b7e3f2",
+  "receipt_version": "1.0",
+  "sig": {
+    "alg": "ed25519",
+    "key_id": "k-2026-e3f14b8e567d",
+    "public_raw": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+    "sig": "-5Kx8RCSUiVqCN16aLss1zr5Tit_0mrVgqIi1nyYPzYDjFQ6vPyiSikeSrkVepCuK4MVZ59pioWaJqCFzHR-DQ"
+  },
+  "snapshot_hash": "sha256:YigeqMUszqWfsfGA1NEIAi7U5nLLvz7HdCeMal45SJ0",
+  "staleness": {
+    "age_days": 20,
+    "as_of_freshest": "2026-09-15",
+    "band_effective": {
+      "hi": 1.537418,
+      "lo": 0.904932
+    },
+    "band_raw": {
+      "hi": 1.46,
+      "lo": 0.95
+    },
+    "contractual_use": true,
+    "exploratory": false,
+    "half_life_days": 30,
+    "kappa": 0.35,
+    "tier": "aging",
+    "width_inflation": 1.233333
+  },
+  "stats": {
+    "bootstrap": {
+      "B": 2000,
+      "acceleration": -0.003468,
+      "z0": -0.030711
+    },
+    "dispersion_cv": 0.170552,
+    "merged_market_to_country": false,
+    "n_countries": 1,
+    "n_market_months": 210,
+    "n_markets": 21,
+    "n_obs": 210,
+    "oos_covered": 0.835413
+  },
+  "supplier": {
+    "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
+    "origin": "https://greenbank.trycloudflare.com"
+  },
+  "verdict": "within",
+  "verdict_reason": [
+    "n_markets=21 >= 3",
+    "1.17 inside [0.904932, 1.537418]",
+    "age=20d -> aging"
+  ]
+}

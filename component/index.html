@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Load — the verifiable-quote component</title>
+<meta name="description" content="A receipt format, a witness format and a 48-line verifier any other site can copy and use to check a One Load receipt without asking One Load.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink: #1b1b18; --muted: #5c5c56; --line: #dcdcd4; --accent: #1f6f5c; --paper: #fbfaf6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 ui-serif, Georgia, "Times New Roman", serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .kicker { font: 600 0.72rem/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.75rem; }
+  h2 { font-size: 1.15rem; margin: 2.2rem 0 0.6rem; }
+  p { margin: 0 0 1rem; }
+  .lede { font-size: 1.05rem; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 1.2rem; font: 0.92rem/1.45 ui-sans-serif, system-ui, sans-serif; }
+  th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+  ul { padding-left: 1.15rem; }
+  li { margin-bottom: 0.35rem; }
+  a { color: var(--accent); }
+  .files { font: 0.92rem/1.7 ui-sans-serif, system-ui, sans-serif; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">One Load · the component another team can take</p>
+  <h1>Three files, no service, no account, no key of your own</h1>
+
+  <p class="lede">A receipt format, a witness format, and a 48-line verifier. Copy the folder into your own
+  site and you can check a One Load receipt without calling One Load — the public key travels inside the
+  document, so nothing is fetched while the check runs.</p>
+
+  <table>
+    <tr><th>piece</th><th>what it is</th><th>where</th></tr>
+    <tr><td><strong>Receipt format</strong></td><td>one JSON object: what was decided, over which inputs, by which method, signed</td><td><a href="verify_receipt.mjs">verify_receipt.mjs</a>, <a href="README.md">README</a></td></tr>
+    <tr><td><strong>Witness format</strong></td><td>one small signed statement: “on this day, that other origin’s chain head was X”</td><td><a href="samples/witness.json">samples/witness.json</a></td></tr>
+    <tr><td><strong>Verifier</strong></td><td>48 lines, zero dependencies, no network, no private key</td><td><a href="verify_receipt.mjs">verify_receipt.mjs</a></td></tr>
+  </table>
+
+  <h2>What it prints</h2>
+  <pre>node component/verify_receipt.mjs component/samples/receipt.json
+node component/verify_receipt.mjs component/samples/witness.json</pre>
+  <p>Both exit <code>0</code> and print <code>"signature": true, "hash": true</code>. Two checks that fail
+  differently: the signature proves <em>this key said this</em>; the hash proves <em>the answer you are
+  reading is the answer that was signed</em>.</p>
+
+  <h2>The rule as twenty-four answers</h2>
+  <p>The pricing rule is not a paragraph, it is a list of cases with the verdict the desk gives for each:
+  both edges of the band, one cent either side, four shapes of refusal, and a quote whose freight costs more
+  than the unit price and still passes. Run your own implementation against them.</p>
+  <pre>node component/check_vectors.mjs ./your-judge.js
+12/12 — this implementation is One Load-compatible on the published vectors.</pre>
+  <p><a href="vectors.json">vectors.json</a> is the list itself: twenty-four inputs across two corridors, the band each is judged
+  against, and the expected verdict, landed cost and delta.</p>
+
+  <h2>Files</h2>
+  <ul class="files">
+    <li><a href="README.md">README.md</a> — the receipt format field by field, and what it deliberately does not claim</li>
+    <li><a href="verify_receipt.mjs">verify_receipt.mjs</a> — the verifier (read it in one sitting)</li>
+    <li><a href="vectors.json">vectors.json</a> — the twenty-four compatibility cases</li>
+    <li><a href="check_vectors.mjs">check_vectors.mjs</a> — runs those cases against any judge</li>
+    <li><a href="samples/receipt.json">samples/receipt.json</a> — a real receipt, <code>rc_8admx9zatzb001</code></li>
+    <li><a href="samples/witness.json">samples/witness.json</a> — a real witness, GreenBank, 2026-12-12</li>
+  </ul>
+
+  <h2>What this does not claim</h2>
+  <ul>
+    <li>It is not a standard. It is one format, published, with vectors, so a second implementation can disagree in public.</li>
+    <li>A signature says who spoke, not that the price is true. The band and its 76.7% out-of-sample coverage are a separate, weaker claim.</li>
+    <li>It does not prove the desk was honest yesterday. That is what the daily <a href="../almanac.html">almanac</a> and the three supplier <a href="../proof.html">witnesses</a> are for.</li>
+  </ul>
+
+  <footer>One Load · Quote Desk SG — <a href="../index.html">back to the desk</a> · <a href="../architecture.html">how the pieces fit</a></footer>
+</main>
+</body>
+</html>

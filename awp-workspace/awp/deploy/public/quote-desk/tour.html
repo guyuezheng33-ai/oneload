@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Load — the 60-second tour</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Five clicks through the desk: settle a quote, read the receipt, break the ledger, check the daily seal. Every step is the real product, with no install and no key.">
+<link rel="canonical" href="https://guyue001aaa-oneload-desk.static.hf.space/tour.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Load">
+<meta property="og:title" content="One Load — the 60-second tour">
+<meta property="og:description" content="Five clicks through the desk: settle a quote, read the receipt, break the ledger, check the daily seal. Every step is the real product, with no install and no key.">
+<meta property="og:url" content="https://guyue001aaa-oneload-desk.static.hf.space/tour.html">
+<meta property="og:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One Load — the 60-second tour">
+<meta name="twitter:description" content="Five clicks through the desk: settle a quote, read the receipt, break the ledger, check the daily seal. Every step is the real product, with no install and no key.">
+<meta name="twitter:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
+</head>
+<body>
+<header class="masthead">
+  <p class="eyebrow">One Load · start here · six clicks, nothing to install</p>
+  <h1>The line you have to defend tomorrow</h1>
+  <p class="lede">
+    A wholesaler signs one landed price for a truck of tomatoes. Forty-eight hours later the range it
+    was checked against has expired, the month has moved the price by more than half that range, and
+    the only record of why the number was right is a spreadsheet nobody can verify. This tour is the
+    six things to click, in order, and what each one proves. Every string below is real text on
+    these pages; nothing here is a mock-up.
+  </p>
+  <p class="note">
+    Why the window matters, measured on this repository's own data: across the 19 published cells the
+    median 30-day price move is <strong>5.4%</strong>, the 90th percentile <strong>29.1%</strong>, and
+    in <strong>13.2%</strong> of months the move exceeds half the band the desk publishes
+    (<code>awp-workspace/tools/impact_30d.py</code>, 385 moves). Institutional food buyers already
+    write 30–90 day price-validity clauses into their requests for quotation — for example
+    <a href="https://philgeps.gov.ph/Indexes/viewLiveTenderDetails/59056">PhilGEPS RFQ 981</a> asks
+    for 30 calendar days, and
+    <a href="https://philgeps.gov.ph/Indexes/viewLiveTenderDetails/109566">RFQ 109566</a> for 90 —
+    so a fixed price on fresh produce is typically a <strong>3-month, ~16%</strong> exposure taken in
+    one afternoon.
+  </p>
+</header>
+<main>
+  <section class="panel">
+    <h2>1 · Settle two quotes the rule treats differently</h2>
+    <p class="note"><strong>Do:</strong> on <a href="index.html">the desk</a>, click <code>Settle Q-114</code>, then <code>Settle Q-116</code>, then <code>Settle Q-115</code>.</p>
+    <p class="note"><strong>See:</strong> <code>Q-114</code> comes back <strong>PASS</strong> at landed 1.95 (unit 1.45, inside the 1.15–1.89 band, 23.3% from the edge) with a <code>Lock Q-114 — irreversible</code> button. <code>Q-116</code> comes back <strong>FAIL</strong> at unit 1.95, <code>3.2% above</code> the top edge, with no lock button. <code>Q-115</code> comes back <strong>INCOMPLETE</strong> — it is the cheapest quote on the board and the one that cannot be judged, because it leaves out the cold-chain surcharge and the origin certificate. Three of the five quotes pass; the two that do not fail for different reasons.</p>
+    <p class="note"><strong>Proves:</strong> the verdict is computed from the numbers on the page, in the tab, with no server and no key. A price with holes is refused instead of being compared, and a quote above the edge is refused instead of being rounded in.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2 · Look at what a receipt actually carries</h2>
+    <p class="note"><strong>See:</strong> a <code>PASS</code> receipt names the desk version it was decided on, the band and its sample, the sources, and <code>Current · 47 h left</code> — the 48-hour window, stated as policy rather than measured. Three days later the same receipt reads <code>PASS</code> and <code>LAPSED</code>, still verifiable, no longer lockable.</p>
+    <img src="tour/receipt-window.png" alt="A PASS receipt for Q-114: unit 1.45 inside the 1.15-1.89 band, 47 hours left, and the copy-message action" style="max-width:100%;border:1px solid rgba(0,0,0,.12);border-radius:10px">
+    <img src="tour/receipt-fail.png" alt="A FAIL receipt for Q-116: unit 1.95, 3.2% above the observed range, with no lock button" style="max-width:100%;margin-top:10px;border:1px solid rgba(0,0,0,.12);border-radius:10px">
+    <p class="note"><strong>Proves:</strong> the answer expires without becoming false. Re-settling issues a new receipt; the old one is never rewritten, and a refusal carries the same fields as a pass.</p>
+    <p class="note"><strong>Proves:</strong> the answer expires without becoming false. Re-settling issues a new receipt; the old one is never rewritten.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3 · Edit your own record and watch the page find it</h2>
+    <p class="note"><strong>Do:</strong> settle a quote, export the ledger, open <a href="ledger.html">the ledger check page</a>, drop the file in, then change one price in the JSON and drop it in again.</p>
+    <p class="note"><strong>See:</strong> <code>Chain intact</code> with one row per decision; after the edit, <code>Chain broken at entry 1</code>, naming the entry rather than denying the file.</p>
+    <img src="tour/ledger-broken.png" alt="The ledger page after one price was edited: chain broken at entry 1" style="max-width:100%;border:1px solid rgba(0,0,0,.12);border-radius:10px">
+    <p class="note"><strong>Proves:</strong> a signature says who wrote a file; the chain says nobody quietly rewrote it. Six weeks later, that is the claim a buyer actually has to make.</p>
+  </section>
+
+  <section class="panel">
+    <h2>4 · The dated record, recomputed in your browser</h2>
+    <p class="note"><strong>See:</strong> <a href="almanac.html">the almanac</a> reports <code>Chain intact · 1 day</code>, lists all 19 cells with their sample sizes, and verifies each Ed25519 signature in the tab. Each day's file is signed over its own bytes, chained to the day before, and refuses to be written twice.</p>
+    <p class="note"><strong>And it keeps going without a person:</strong> the same page states <code>Sealed N of M UTC day(s)</code> and names any gap. The seal runs on a schedule with four daily times plus boot and logon catch-up (<code>deploy/OneLoad-Almanac.task.xml</code>, <code>scripts/seal_watch.ps1</code>), so a day missed while the machine was off appears as a gap rather than as silence.</p>
+    <p class="note"><strong>Proves:</strong> every number here can be recomputed by anyone, so a number cannot be a promise — a date can. Day one is honestly day one.</p>
+  </section>
+
+  <section class="panel">
+    <h2>5 · The part that cannot be a library: three other origins</h2>
+    <p class="note"><strong>See:</strong> below the chain, <code>Witnessed by the three suppliers</code> — three rows, <code>valid</code>, <code>same head, same entries</code>. Those statements are served from GreenBank, SouthBay and EastPort on their own domains, signed with their own keys, fetched cross-origin and verified here.</p>
+    <img src="tour/almanac-witness.png" alt="Three supplier witness rows: valid, same head, same entries" style="max-width:100%;border:1px solid rgba(0,0,0,.12);border-radius:10px">
+    <p class="note"><strong>And when it fails:</strong> delete one sealed day from a copy of the desk and reload. The chain says <code>file missing</code>, and all three rows switch to <code>this chain no longer has that day</code> — <code>3 witness problem(s)</code>. That is the deleted-tail case a self-signed chain cannot see.</p>
+    <img src="tour/almanac-witness-tail-deleted.png" alt="The same page after one sealed day was deleted: three rows say this chain no longer has that day" style="max-width:100%;border:1px solid rgba(0,0,0,.12);border-radius:10px">
+    <p class="note"><strong>Proves:</strong> a record that cannot be quietly taken back. Signing is code and anyone can copy it; three origins that each keep their own key on their own domain are a deployment fact.</p>
+  </section>
+
+  <section class="panel">
+    <h2>6 · One file a day signed by someone who is not us</h2>
+    <p class="note"><strong>See:</strong> <a href="anchor.html">the outside anchor page</a>. Every signature above is made with a key this desk holds — a judge has to trust the desk to believe any of it. So the sealed day is handed to a public time-stamping authority (DigiCert), and the token that comes back is published next to the day file: <code>Covers sha256:BzS-x9wUpEpcX9bY…</code>, <code>Issued at Dec 12 13:24:14 2026 GMT</code>, serial <code>0xDA15D6E2…</code>, 6,008 bytes, with the authority's root certificate in the same folder.</p>
+    <img src="tour/anchor.png" alt="The outside anchor page: one token, its sha256, its issue time and serial, and the offline verify command" style="max-width:100%;border:1px solid rgba(0,0,0,.12);border-radius:10px">
+    <p class="note"><strong>Check it, offline:</strong> <code>openssl ts -verify -in 2026-12-12.json.tsr -data 2026-12-12.json -CAfile tsa/digicert-trusted-root-g4.pem</code> prints <code>Verification: OK</code> — as <code>node awp-workspace/awp/tools/verify_anchors.mjs</code> does in one line for every stamped day.</p>
+    <p class="note"><strong>Proves:</strong> the bytes of that day were fixed before a time set by an operator with no stake in the price of tomatoes. <strong>Does not prove:</strong> that the numbers are right, or that no later day was deleted — that is what the three witnesses above are for. <strong>Assumes:</strong> the authority reports time honestly; its root is in every browser's trust store, and the policy OID is printed so it can be looked up.</p>
+  </section>
+
+  <section class="panel">
+    <h2>The same thing offline, in one command</h2>
+    <pre class="cmd">node awp-workspace/awp/tools/judge_path.mjs      # seven checks, ~10 s, ends in READY
+node scripts/demo.mjs --deep                    # four origins up, signed round trip, B8 PASS</pre>
+    <p class="note">The first one verifies an issued receipt offline, checks 30 receipts and 8 responses against the published JSON Schema, runs the 46 browser-side tests, runs the 122 static checks over the four shipped bundles, and re-verifies the daily chain, the three witness statements, and the outside timestamp. It needs no network and starts nothing.</p>
+  </section>
+
+  <section class="panel">
+    <h2>What this tour does not claim</h2>
+    <ul class="claims">
+      <li>Not four independently written estimators: one shared desk receipt travels across four origins, and two origins recompute the band and the verdict in an independent JavaScript implementation (19/19 bands, 494/494 verdicts).</li>
+      <li>Not a live trading venue: nothing moves money, and the lock is a purchase intent, not a payment.</li>
+      <li>Not yet validated by a real buyer: the pain is measured from public data and one worked negotiation. The typed-quote form exists so the next step costs five minutes rather than an install.</li>
+      <li>Not a promise about the numbers: the signature says who wrote an entry, not that the band was right. The band is checked separately against public WFP observations.</li>
+    </ul>
+    <nav class="jump" aria-label="Where next">
+      <a href="index.html"><span>1</span>Back to the desk</a>
+      <a href="proof.html"><span>2</span>Protocol proof</a>
+      <a href="almanac.html"><span>3</span>Daily almanac</a>
+      <a href="ledger.html"><span>4</span>Check a ledger</a>
+      <a href="anchor.html"><span>5</span>Outside anchor</a>
+      <a href="architecture.html"><span>6</span>How it fits together</a>
+      <a href="corridor-2.html"><span>7</span>A second corridor</a>
+      <a href="red-team.html"><span>8</span>What we attacked</a>
+    </nav>
+  </section>
+</main>
+<footer class="foot">
+  <p>One Load · Quote Desk SG — four static origins, no application server, nothing to install.</p>
+</footer>
+</body>
+</html>

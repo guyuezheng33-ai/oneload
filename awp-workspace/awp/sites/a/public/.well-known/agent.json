@@ -1,0 +1,84 @@
+{
+  "awp_version": "0.1",
+  "agent_id": "did:awp:quote-desk-sg",
+  "display_name": "Quote Desk SG",
+  "origin": "http://127.0.0.1:9201",
+  "operator": {
+    "org": "independent",
+    "contact_hash": "sha256:KHSvrGYjlWOoqBIvvE5Cqyg4EBFNd-NHjvcLRbmS4To"
+  },
+  "capabilities": [
+    {
+      "name": "quote.band",
+      "version": "2.0",
+      "input_schema_hash": "sha256:PNpyf-Hbh9cXpj4k64qvBIERkXTo_nD0WPC7iZCMxn8",
+      "output_schema_hash": "sha256:9CyuMsbV6s2EJax3PCzJ51I8djs--8ivVrHa5LdLEPQ",
+      "method_hash": "sha256:d_tjnYTAopm7GaTcANrHjP_BguGOkq2jLdyL9Ra7kZ0",
+      "method_url": "/caps/quote-band.method.json",
+      "limits": {
+        "max_input_kb": 64,
+        "rate_per_min": 20,
+        "deterministic": true
+      }
+    },
+    {
+      "name": "quote.chain",
+      "version": "1.0",
+      "input_schema_hash": "sha256:1jBhGmzONNryclteKIyorSUXpi-2hQoKAMdSZEJh4dQ",
+      "output_schema_hash": "sha256:gNWhhI52uS_YQOrLVzu6aDMl7m4bFNR9NBTSEHiEOpI",
+      "method_hash": "sha256:1RO0droKdaafifXaRPURPjAULPMeDG5n2lj8YwM2C4U",
+      "method_url": "/caps/quote-chain.method.json",
+      "limits": {
+        "max_input_kb": 64,
+        "rate_per_min": 20,
+        "deterministic": true
+      }
+    },
+    {
+      "name": "quote.verdict",
+      "version": "1.0",
+      "input_schema_hash": "sha256:boWlwNNH-3HNfqrDLJVVtgmPQ9dF7FGt7mIVtRC7mWU",
+      "output_schema_hash": "sha256:0aMxdpLUf9ZQF4Y-LjuVqAurVkV_gOIZFtMKZxUoO8c",
+      "method_hash": "sha256:eEWnhYq55FnKSJaoFnlJ8DgC9ceM8EhkFk8TDMvnI7Q",
+      "method_url": "/caps/quote-verdict.method.json",
+      "limits": {
+        "max_input_kb": 64,
+        "rate_per_min": 20,
+        "deterministic": true
+      }
+    },
+    {
+      "name": "trust.attest",
+      "version": "0.1",
+      "input_schema_hash": "sha256:rMDYhWYYhRp7AVASBUMIFgGwS7ixT7LPODYCAO5HayI",
+      "output_schema_hash": "sha256:kUbwM_5X6pRo65vJIWxnTPREFtSXBklOdztIJgSJClA",
+      "method_hash": "sha256:UfxD6RupY00B8l1ixcpjycdgz3Z9ggjoGyqX54dDW8Q",
+      "method_url": "/caps/trust-attest.method.json",
+      "limits": {
+        "max_input_kb": 64,
+        "rate_per_min": 20,
+        "deterministic": true
+      }
+    }
+  ],
+  "keys": [
+    {
+      "key_id": "k-2026-e3f14b8e567d",
+      "alg": "ed25519",
+      "pub": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+      "valid_from": "2026-01-01",
+      "valid_to": "2028-01-01",
+      "revocation": "http://127.0.0.1:9201/revoke.json"
+    }
+  ],
+  "settlement_hint": {
+    "implemented": false,
+    "note": "AWP v0.1 keeps the field and implements no funds movement."
+  },
+  "manifest_sig": {
+    "key_id": "k-2026-e3f14b8e567d",
+    "alg": "ed25519",
+    "sig": "lovQGP75i4gLvZ_JgHdSObjvSsmjkmNHEv86PTDAGhC-MNIPwmEfLaTHTUXIhJjUPusPGlwveKfyPhdhAC5QCw",
+    "canonical": "jcs-rfc8785"
+  }
+}

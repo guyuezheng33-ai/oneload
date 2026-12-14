@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol proof — Quote Desk SG</title>
+<style>
+  :root { --ink:#16181c; --muted:#62666d; --line:#d9d7d0; --paper:#faf8f3; --green:#1f6f5c; --amber:#9a6b1f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:920px; margin:0 auto; padding:56px 24px 96px; }
+  h1 { font:600 40px/1.15 ui-serif,Georgia,serif; margin:0 0 12px; letter-spacing:-0.02em; }
+  h2 { font:600 22px/1.25 ui-serif,Georgia,serif; margin:40px 0 12px; }
+  p.lede { color:var(--muted); max-width:62ch; margin:0 0 28px; }
+  .rule { border-top:1px solid var(--line); margin:36px 0; }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; }
+  input[type=number] { width:100%; padding:9px 11px; border:1px solid var(--line); background:#fff; font:inherit; border-radius:3px; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; align-items:end; }
+  button { font:inherit; padding:11px 18px; border-radius:3px; border:1px solid var(--green); background:var(--green); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  .hint { font-size:13px; color:var(--muted); }
+  .card { border:1px solid var(--line); background:#fff; border-radius:4px; padding:22px 24px; margin-top:22px; }
+  .badge { display:inline-block; font:600 13px/1 ui-sans-serif; letter-spacing:.06em; padding:6px 9px; border-radius:3px; }
+  .pass { background:#e6f1ec; color:var(--green); }
+  .fail { background:#f7e9e3; color:#8a3a22; }
+  .inc { background:#f6efdf; color:var(--amber); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; }
+  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; word-break:break-all; }
+  .hops { counter-reset:hop; }
+  .hop { border-left:3px solid var(--green); padding:10px 0 10px 14px; margin:14px 0; }
+  .hop h3 { font:600 15px/1.3 ui-sans-serif; margin:0 0 4px; }
+  .hop p { margin:2px 0; font-size:13px; color:var(--muted); }
+  .foot { margin-top:48px; font-size:13px; color:var(--muted); }
+  a { color:var(--green); }
+  .err { color:#8a3a22; }
+</style>
+</head>
+<body>
+<main>
+  <h1>A receipt three sites can prove.</h1>
+  <p class="lede">The desk on the front page answers from one site. This page asks the same question over the
+  protocol instead: site A calls supplier B for the verdict, then hands B's receipt to supplier C to be
+  attested, and returns every receipt it collected. Nothing here is a mock — the buttons below run the
+  same signed pipeline a stranger would.</p>
+
+  <div class="grid">
+    <div><label for="unit">Unit price (USD/kg)</label><input id="unit" type="number" step="0.01" value="1.90"></div>
+    <div><label for="freight">Freight</label><input id="freight" type="number" step="0.01" value="0.35"></div>
+    <div><label for="cold">Cold chain</label><input id="cold" type="number" step="0.01" value="0.15"></div>
+    <div><label for="cert">Certificate</label>
+      <div><input id="cert" type="checkbox" checked> <span class="hint">origin certificate present</span></div>
+    </div>
+  </div>
+  <p><button id="run">Settle over the protocol</button> <span id="state" class="hint">three calls: A → B → C</span></p>
+
+  <div id="result"></div>
+
+  <div class="foot">
+    <p>Spec: <a href="/spec/AWP-0.1.md">AWP 0.1</a> · Manifest: <a href="/.well-known/agent.json">/.well-known/agent.json</a> ·
+    Peers: <a href="/.well-known/peers.json">/.well-known/peers.json</a> · <a href="/">back to the desk</a></p>
+    <p>Offline check: save the receipt JSON, then run <code>python awp/verify/awp_verify.py receipt receipt.json &lt;public_raw&gt;</code>
+    with the issuer's key from its manifest. It does not call this site.</p>
+  </div>
+</main>
+<script>
+const state = document.querySelector("#state");
+const result = document.querySelector("#result");
+const run = document.querySelector("#run");
+
+function esc(value) { return String(value).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]); }
+function money(value) { return value === null || value === undefined ? "—" : Number(value).toFixed(2); }
+
+function bandLabel(output) {
+  if (output.verdict === "PASS") return "pass";
+  if (output.verdict === "FAIL") return "fail";
+  return "inc";
+}
+
+run.addEventListener("click", async () => {
+  run.disabled = true;
+  state.textContent = "calling A → B → C…";
+  result.innerHTML = "";
+  const body = {
+    quote: {
+      id: "PROOF-" + Date.now().toString(36),
+      supplier: "proof-page",
+      origin: "PHL",
+      unit_price: Number(document.querySelector("#unit").value),
+      freight: document.querySelector("#freight").value === "" ? null : Number(document.querySelector("#freight").value),
+      cold_chain: document.querySelector("#cold").value === "" ? null : Number(document.querySelector("#cold").value),
+      certificate: document.querySelector("#cert").checked,
+    },
+    band_id: "band-phl-11",
+    month: 11,
+  };
+  try {
+    const response = await fetch("/demo/settle", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || data.code || response.status);
+    render(data, body);
+    state.textContent = "verified: " + data.hops.length + " hops, signed by each issuer";
+  } catch (error) {
+    state.textContent = "failed";
+    result.innerHTML = `<div class="card err">Protocol call failed: ${esc(error.message)}</div>`;
+  } finally {
+    run.disabled = false;
+  }
+});
+
+function render(data, body) {
+  const output = data.output;
+  const receipt = data.receipt;
+  const band = output.band;
+  result.innerHTML = `
+    <div class="card">
+      <span class="badge ${bandLabel(output)}">${esc(output.verdict)}</span>
+      <span class="hint" style="margin-left:10px">${esc(output.capability)} · receipt <code>${esc(receipt.receipt_id)}</code></span>
+      <h2 style="margin-top:18px">The number, from the supplier's side</h2>
+      <table>
+        <tr><th>Unit price</th><td>${money(output.unit_price)} USD/kg</td><th>Landed</th><td>${money(output.landed)} USD/kg</td></tr>
+        <tr><th>Band</th><td colspan="3">${money(band.low)}–${money(band.high)} USD/kg · median ${money(band.median)} ·
+          ${esc(band.samples)} observations · ${esc(band.window)}</td></tr>
+        <tr><th>Output hash</th><td colspan="3" class="mono">${esc(receipt.output_hash)}</td></tr>
+        <tr><th>Issued</th><td colspan="3">${esc(receipt.issued_at)} by <code>${esc(receipt.issuer.agent_id)}</code> (${esc(receipt.issuer.key_id)})</td></tr>
+      </table>
+    </div>
+    <h2>Every hop, and who signed it</h2>
+    <div class="hops">
+      ${data.hops.map((hop) => `
+        <div class="hop">
+          <h3>${hop.hop}. ${esc(hop.capability)} at ${esc(hop.agent_id)}</h3>
+          <p class="mono">${esc(hop.origin)}</p>
+          <p>receipt <code>${esc(hop.receipt_id)}</code> · key ${esc(hop.key_id)}</p>
+          <p class="mono">${esc(hop.output_hash)}</p>
+        </div>`).join("")}
+    </div>
+    <div class="card">
+      <p class="hint">Recompute this answer yourself: the receipt carries the request body, the method hash and the output hash.
+      Download it and verify offline — no call back to this site.</p>
+      <p><button id="save" style="background:#fff;color:var(--green)">Download receipt JSON</button></p>
+    </div>`;
+  document.querySelector("#save").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ receipt, hops: data.hops, request: body }, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = receipt.receipt_id + ".json";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+version: 1
+# Incoterm adjustment table. Deliberately empty of coefficients.
+# WFP observations are domestic retail prices; there is no freight or insurance basis in the
+# dataset to move a CIF quote onto a retail basis (or the reverse). Rather than invent a
+# coefficient, the table declares what is known and the desk refuses to apply the adjustment.
+adjustments:
+  RETAIL_DOMESTIC:
+    to: RETAIL_DOMESTIC
+    delta_pct: 0.0
+    basis: "identity"
+    available: true
+  CIF:
+    to: RETAIL_DOMESTIC
+    delta_pct: null
+    basis: "none"
+    available: false
+    reason: "No freight, insurance, duty or wholesale-margin series is ingested, so a CIF->retail
+      delta would be a fabricated coefficient. Quotes carrying CIF are compared as unit prices
+      with an explicit comparability caveat, never adjusted."
+  FOB:
+    to: RETAIL_DOMESTIC
+    delta_pct: null
+    basis: "none"
+    available: false
+    reason: "Same as CIF: no origin-side freight basis exists in the ingested sources."

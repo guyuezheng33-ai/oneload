@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-corridor="mys">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Load — second corridor: Malaysia red onion</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<meta name="description" content="The same judge.js, a second market: five Malaysian red-onion quotes judged against a band built from 217,353 published premise prices by the same estimator as the Philippine tomato band.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the board</a>
+<header class="masthead">
+  <div class="hero-text">
+  <p class="eyebrow">Quote Desk SG · corridor 2 · same rule, second market</p>
+  <h1>The same desk, a second market</h1>
+  <p class="lede"><strong>Why this page exists:</strong> to answer the one question a reader should ask of any working demo — is the rule a property of the example, or of the code. Five Malaysian red-onion quotes, one band built from 217,353 published premise prices by the same estimator, the identical <code>judge.js</code>: three pass, one is incomplete, one asks 6.3% over the top of the range.</p>
+  <div class="ol-quick" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0 6px">
+    <a href="#settle-panel" style="background:#1f6f5c;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">Settle a quote — ten seconds</a>
+    <a href="#compare" style="border:1px solid #1f6f5c;color:#1f6f5c;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">the two corridors, side by side</a>
+    <a href="index.html" style="color:#1f6f5c;text-decoration:underline">the main desk (PHL tomato)</a>
+  </div>
+  <nav class="jump" aria-label="Start here">
+    <a href="index.html"><span>0</span>Main desk</a>
+    <a href="#compare"><span>1</span>Two corridors</a>
+    <a href="#settle-panel"><span>2</span>Settle a quote</a>
+    <a href="red-team.html"><span>3</span>Red team</a>
+    <a href="architecture.html"><span>4</span>How it fits together</a>
+  </nav>
+  <p class="note" style="margin:10px 0 0">What this page does <strong>not</strong> prove: that two corridors generalise to every crop, or that Malaysia's retail premises publish export prices — they do not. It proves that the estimator and the judge are not written around one dataset, and it names the unit each band counts.</p>
+  </div>
+</header>
+<main id="main">
+  <section class="panel" id="compare">
+    <h2>Two corridors, one rule</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Corridor 1 — the main desk</th><th>Corridor 2 — this page</th></tr></thead>
+      <tbody>
+        <tr><td>Market</td><td>Philippines (PHL), landed in Singapore</td><td>Malaysia (MYS), landed in Singapore</td></tr>
+        <tr><td>Crop</td><td>Tomato, fresh retail</td><td>Red onion, imported (India), retail</td></tr>
+        <tr><td>Provider</td><td>WFP Food Prices (VAM) via HDX</td><td>PriceCatcher, KPDN, via data.gov.my</td></tr>
+        <tr><td>Frequency</td><td>monthly, market level</td><td>daily, premise level</td></tr>
+        <tr><td>Window</td><td>2025-11-22 → 2026-11-22</td><td>2025-11-30 → 2026-11-30</td></tr>
+        <tr><td>Sample</td><td>836 market-months over 76 markets</td><td>13,119 premise-months over 1,610 premises</td></tr>
+        <tr><td>Band (USD/kg)</td><td>1.15 — 1.55 — 1.89</td><td>0.836 — 1.078 — 1.675</td></tr>
+        <tr><td>Held-out prices inside the band</td><td>76.7% (641 of 836)</td><td>82.8% (9,989 of 12,069)</td></tr>
+        <tr><td>Seasonal index</td><td>December 1.16, from 69 weekly readings of a second agency</td><td>none — one series only, so no factor is invented</td></tr>
+        <tr><td>Estimator</td><td><code>qd/band.py</code>: weighted 10th–90th quantile, 30-day recency half-life, cluster bootstrap</td><td>the same function, the same parameters; only the observations and the crop differ</td></tr>
+        <tr><td>Judge</td><td><code>judge.js</code></td><td>byte-identical <code>judge.js</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">The two sample counts do not mean the same thing — 836 <em>market-months</em> against 13,119 <em>premise-months</em> — because the providers publish at different frequencies. That difference is printed on both receipts instead of being flattened into one number: a band that hides its unit invites a comparison that means nothing.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Desk board · Red onion · 12 months to 2026-11 · USD per kg</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Quote</th><th>Supplier</th><th>Origin</th><th>Unit</th><th>Freight</th><th>Cold chain</th><th>Certificate</th><th>Load</th></tr></thead>
+      <tbody>
+        <tr><td>Q-201</td><td>Kulai Farm Supply</td><td>MYS-JHR</td><td>1.02</td><td>0.12</td><td>0.05</td><td>attached</td><td>3 days</td></tr>
+        <tr><td>Q-202</td><td>Segamat Coolchain</td><td>MYS-JHR</td><td>0.92</td><td>0.10</td><td>not stated</td><td>not attached</td><td>4 days</td></tr>
+        <tr><td>Q-203</td><td>Port Klang Import Co</td><td>MYS-SGR</td><td>1.78</td><td>0.11</td><td>0.06</td><td>attached</td><td>6 days</td></tr>
+        <tr><td>Q-204</td><td>Pasir Gudang Fresh</td><td>MYS-JHR</td><td>1.21</td><td>0.14</td><td>0.05</td><td>attached</td><td>2 days</td></tr>
+        <tr><td>Q-205</td><td>Air Hitam Wholesale</td><td>MYS-JHR</td><td>0.88</td><td>0.16</td><td>0.06</td><td>attached</td><td>3 days</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">The supplier quotes are illustrative. The band is not: PriceCatcher publishes one price per premise per day, and this band is the weighted 10th–90th percentile of 13,119 premise-month medians over 1,610 premises — 0.836 to 1.675 USD/kg, median 1.078, which is RM 3.49 to 6.99 at the pinned rate of 4.174 MYR/USD. No seasonal factor is applied: the Philippine corridor has a second agency's weekly series to estimate one, and this corridor does not, so the receipt says "no monthly index" instead of borrowing a number. The band is retail inside Malaysia, not an export quote and not a landed cost.</p>
+  </section>
+
+  <section class="panel" id="settle-panel">
+    <h2>Settle a quote on this page</h2>
+    <p class="note">These buttons run the same settlement rule as the main desk — the same file, not a copy — with no model and no API key. A receipt states when it was issued and the 48 hours it stays current; after that it still verifies but no longer locks. A current PASS can be locked after a confirmation dialog.</p>
+    <div class="settle-bar" id="settle-bar"></div>
+    <div id="receipt-list" aria-live="polite"></div>
+    <div id="order-box"></div>
+  </section>
+
+  <section class="panel" id="private-context">
+    <h2>Private context · your ceiling</h2>
+    <p class="note">Set a maximum landed price for this page only. The ceiling is enforced when a price is locked; it is not a site action, it is never returned by a tool, and it is not persisted in this browser.</p>
+    <div class="ceiling-form" id="ceiling-form">
+      <label for="ceiling-input">Maximum landed price (USD per kg)</label>
+      <input id="ceiling-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 1.30">
+      <button type="button" class="ghost" id="ceiling-set">Set ceiling</button>
+      <button type="button" class="ghost" id="ceiling-clear">Clear</button>
+    </div>
+    <p class="ceiling-status" id="ceiling-status">No ceiling set.</p>
+  </section>
+
+  <section class="panel" id="own-quote-panel">
+    <h2>Put your own number in</h2>
+    <p class="note">This form judges any onion lot against the same band — 0.836–1.675 USD/kg, 13,119 premise-months, no seasonal phase, 82.8% of held-out premise prices inside the same range. Nothing is uploaded: the rule runs in this tab and the receipt goes into your ledger, not ours. Leave a cost line empty and the verdict comes back <strong>INCOMPLETE</strong>.</p>
+    <div class="own-quote-form">
+      <label class="own-field">Unit price (USD/kg)
+        <input id="own-unit" type="number" min="0" step="0.01" inputmode="decimal" placeholder="1.02">
+      </label>
+      <label class="own-field">Freight per kg
+        <input id="own-freight" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.12">
+      </label>
+      <label class="own-field">Cold chain per kg
+        <input id="own-cold" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.05">
+      </label>
+      <label class="own-field own-check">
+        <input id="own-cert" type="checkbox"> Origin certificate included
+      </label>
+      <button type="button" class="ghost" id="own-settle">Settle my quote</button>
+    </div>
+    <p class="own-status" id="own-status">Nothing entered yet.</p>
+  </section>
+
+  <section class="panel" id="ledger-panel">
+    <h2>Your decision ledger</h2>
+    <p class="note">Every settlement is appended here, in this browser, and each entry hashes the one before it. The desk never sees this file, and it is a separate chain from the tomato desk's — the storage key names the crop, so two corridors cannot be confused for one record.</p>
+    <div class="ledger-actions">
+      <button type="button" class="ghost" id="ledger-export">Export the ledger (JSON)</button>
+      <a class="ledger-link" href="ledger.html">Check an exported ledger →</a>
+    </div>
+    <p class="ledger-status" id="ledger-status">Nothing to verify yet.</p>
+    <div id="ledger-box"></div>
+  </section>
+
+  <section class="panel">
+    <h2>What is the same, and what is not</h2>
+    <ul class="claims">
+      <li><strong>Same:</strong> <code>judge.js</code> byte for byte, the estimator in <code>qd/band.py</code>, the receipt fields, the 48-hour window, the lock rule, the ledger format, the page code.</li>
+      <li><strong>Different:</strong> the provider, the frequency, the crop, the market, the sample unit, the band, and the absence of a seasonal index.</li>
+      <li><strong>Not claimed:</strong> that these receipts are Ed25519-signed. The signature on the protocol path is described on <a href="proof.html">the proof page</a>; this page issues the same receipt shape in the browser, like the main board.</li>
+      <li><strong>Not claimed:</strong> that this corridor is witnessed by the four-origin network. Corridor 2 is not a fifth origin; it is the same rules on a second dataset, and it says so.</li>
+    </ul>
+  </section>
+</main>
+<footer class="foot">
+  <p>One Load · Quote Desk SG — corridor 2. Supplier quotes are illustrative; the band is built from Malaysia's PriceCatcher open data (KPDN, data.gov.my), item 1442, accessed 2026-12-15, converted at one pinned rate. A band is a reference range for observed retail prices, not a guarantee of any future quote.</p>
+</footer>
+<script type="module" src="desk-ui.js"></script>
+</body>
+</html>

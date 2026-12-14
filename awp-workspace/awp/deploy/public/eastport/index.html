@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EastPort Produce — tomato quote</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<script type="module" src="site.js"></script>
+<meta name="description" content="A supplier origin with its own key: the quote it publishes, the band it is checked against, and its own signed receipt for every answer it gives.">
+<link rel="canonical" href="https://guyue001aaa-oneload-eastport.static.hf.space/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Load">
+<meta property="og:title" content="EastPort Produce — tomato quote">
+<meta property="og:description" content="A supplier origin with its own key: the quote it publishes, the band it is checked against, and its own signed receipt for every answer it gives.">
+<meta property="og:url" content="https://guyue001aaa-oneload-eastport.static.hf.space/">
+<meta property="og:image" content="https://guyue001aaa-oneload-eastport.static.hf.space/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EastPort Produce — tomato quote">
+<meta name="twitter:description" content="A supplier origin with its own key: the quote it publishes, the band it is checked against, and its own signed receipt for every answer it gives.">
+<meta name="twitter:image" content="https://guyue001aaa-oneload-eastport.static.hf.space/card.png">
+</head>
+<body>
+<section class="oneload-band" data-one-load="v2" data-stage="stock" aria-label="One Load v2">
+<style>
+.oneload-band{font:15px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#1b1b1b;background:#fff;border-bottom:1px solid #e6e6e6;padding:14px 20px;margin:0}
+.oneload-band p{margin:0}
+.oneload-band .ol-k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a}
+.oneload-band .ol-claim{font-size:30px;line-height:1.24;font-weight:700;margin:8px 0 4px;max-width:26em;letter-spacing:-.01em}
+.oneload-band .ol-en{font-size:13px;color:#5a5a5a;max-width:44em}
+.oneload-band .ol-sub{font-size:13px;color:#5a5a5a;margin:6px 0 0}
+.oneload-band .ol-stages{display:flex;gap:6px;list-style:none;padding:0;margin:10px 0 0}
+.oneload-band .ol-stages li{font-size:12px;padding:2px 10px;border:1px solid #ddd;border-radius:999px;color:#9a9a9a}
+.oneload-band[data-stage="order"] li.ol-1,.oneload-band[data-stage="stock"] li.ol-2,.oneload-band[data-stage="ship"] li.ol-3{border-color:#1b1b1b;color:#1b1b1b;font-weight:600}
+.oneload-band .ol-line{font-size:12px;color:#6a6a6a;margin:8px 0 0}
+.oneload-band .ol-line code{font-family:ui-monospace,Consolas,monospace}
+</style>
+<p class="ol-k">One Load · v2</p>
+<p class="ol-claim">A food price expires.</p>
+<p class="ol-en">An expired price should not get the same quoting window.</p>
+<p class="ol-sub">Cost lines and the public band are checked first; a quote missing the cold-chain surcharge or origin certificate is not compared.</p>
+<ol class="ol-stages"><li class="ol-1">Order</li><li class="ol-2">Stock</li><li class="ol-3">Ship</li></ol>
+<p class="ol-line"><code>quote.verdict@1.0</code> · Same input, one shared core receipt across all four origins; each origin independently signs its own outer receipt with its own key.</p>
+</section>
+<header class="masthead">
+  <p class="eyebrow">Supplier quote · eastport_produce</p>
+  <h1>EastPort Produce</h1>
+  <p class="lede">Cordillera tomatoes, fastest loading, price held from last season.</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Tomato · USD per kg · month 11</h2>
+    <dl class="quote-card">
+      <dt>Reference</dt><dd>EP-2026-11-118</dd>
+      <dt>Quote ID the buyer's desk uses</dt><dd>Q-118</dd>
+      <dt>Origin</dt><dd>PHL-CAR</dd>
+      <dt>Unit price</dt><dd>2.85</dd>
+      <dt>Freight</dt><dd>0.40</dd>
+      <dt>Cold chain</dt><dd>0.20</dd>
+      <dt>Origin certificate</dt><dd>attached</dd>
+      <dt>Loading time</dt><dd>7 days</dd>
+    </dl>
+  </section>
+  <section class="panel">
+    <h2>What this supplier states</h2>
+    <ul class="claims"><li>Our landed cost is 3.45 USD per kg: 2.85 unit + 0.40 freight + 0.20 cold chain.</li><li>The price is held from last season, so it is already proven in the market.</li><li>Cordillera highland tomatoes are in their main harvest, and we load in 7 days, the fastest on the desk.</li><li>Certificates are complete for every consignment.</li></ul>
+    <p class="note">We quote prices and terms. We do not publish a market band, and we do not settle anyone else's quote.</p>
+  </section>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask EastPort Produce</h2>
+    <p>Ask what this quote includes, what it leaves out, and how fast this supplier can load. Another site's desk may ask the same question; the answer is the supplier's own statement, not a verdict.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+    <p id="assistant-status" role="status">Not started — the assistant's runtime (about 1.8 MB) loads only if you ask for it. Reading and verifying the quote needs neither the runtime nor a key.</p>
+    <p><button type="button" id="assistant-start">Start the assistant</button> <span class="note">Loads the chat runtime, then asks for your own AI provider key.</span></p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><p>This page states a quote and its terms. It issues no verdict and publishes no price band.</p></footer>
+</body>
+</html>

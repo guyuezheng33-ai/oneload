@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "eastport_produce",
+  "front_man": "eastport_produce",
+  "available": false,
+  "reason": "Static bundle; a public MCP facade needs an application host."
+}
