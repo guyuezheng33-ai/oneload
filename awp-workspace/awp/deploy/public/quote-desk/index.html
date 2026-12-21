@@ -7,17 +7,17 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
 <script type="module" src="site.js"></script>
-<meta name="description" content="Settle a food supplier's quote against a public retail band: what the quote leaves out, how old the evidence is, and how much slack a PASS leaves. Signed receipt, 48-hour window, and a record three other origins countersign.">
+<meta name="description" content="One Load is one buyer's quote desk and three supplier sites, each with its own agent and address: the desk's agent asks a supplier's agent across domains and issues its own receipt. It settles quotes against a public retail band, refuses incomplete ones, and states how old the price data is.">
 <link rel="canonical" href="https://guyue001aaa-oneload-desk.static.hf.space/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="One Load">
-<meta property="og:title" content="One Load — the quote desk that says how old its price is">
-<meta property="og:description" content="Settle a food supplier's quote against a public retail band: what the quote leaves out, how old the evidence is, and how much slack a PASS leaves. Signed receipt, 48-hour window, and a record three other origins countersign.">
+<meta property="og:title" content="One Load — one buyer's desk, three supplier agents, one deal">
+<meta property="og:description" content="One Load is one buyer's quote desk and three supplier sites, each with its own agent and address: the desk's agent asks a supplier's agent across domains and issues its own receipt. It settles quotes against a public retail band, refuses incomplete ones, and states how old the price data is.">
 <meta property="og:url" content="https://guyue001aaa-oneload-desk.static.hf.space/">
 <meta property="og:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="One Load — the quote desk that says how old its price is">
-<meta name="twitter:description" content="Settle a food supplier's quote against a public retail band: what the quote leaves out, how old the evidence is, and how much slack a PASS leaves. Signed receipt, 48-hour window, and a record three other origins countersign.">
+<meta name="twitter:title" content="One Load — one buyer's desk, three supplier agents, one deal">
+<meta name="twitter:description" content="One Load is one buyer's quote desk and three supplier sites, each with its own agent and address: the desk's agent asks a supplier's agent across domains and issues its own receipt. It settles quotes against a public retail band, refuses incomplete ones, and states how old the price data is.">
 <meta name="twitter:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
 <meta name="theme-color" content="#faf8f4">
 <style>
@@ -35,6 +35,14 @@
 </style>
 </head>
 <body>
+<nav class="sides" aria-label="The same deal at four addresses">
+    <span class="sides-k">Same deal, four sites</span>
+    <span class="sides-here" aria-current="page">Buyer desk (you are here)</span>
+    <a href="https://guyue001aaa-oneload-greenbank.static.hf.space/">GreenBank Supply</a>
+    <a href="https://guyue001aaa-oneload-southbay.static.hf.space/">SouthBay Fresh</a>
+    <a href="https://guyue001aaa-oneload-eastport.static.hf.space/">EastPort Produce</a>
+    <span class="sides-note">Switch sides: the same quote, answered by that site's own agent.</span>
+  </nav>
 <a class="skip" href="#main">Skip to the board</a>
 <section class="oneload-band" data-one-load="v2" data-stage="order" aria-label="One Load v2">
 <style>
@@ -52,44 +60,74 @@
 </style>
 <p class="ol-k">One Load · v2</p>
 <p class="ol-claim">A food price expires.</p>
-<p class="ol-en">An expired price should not get the same quoting window.</p>
-<p class="ol-sub">Cost lines and the public band are checked first; a quote missing the cold-chain surcharge or origin certificate is not compared.</p>
+<p class="ol-en">One Load is one buyer's desk and three supplier sites, each with its own agent and address: the desk's agent asks a supplier's agent across domains, and the supplier answers from the shared read on its own origin; the desk issues its own receipt.</p>
+<p class="ol-sub">That is why the deal needs a refusal rule: a stale price cannot lock, and a quote missing a cost line or certificate is never compared.</p>
 <ol class="ol-stages"><li class="ol-1">Order</li><li class="ol-2">Stock</li><li class="ol-3">Ship</li></ol>
-<p class="ol-line"><code>quote.verdict@1.0</code> · Same input, one shared core receipt across all four origins; each origin independently signs its own outer receipt with its own key.</p>
+<p class="ol-line">Each supplier's agent runs the shared quote read on its own origin; published terms are a fallback only.</p>
 </section>
 <header class="masthead">
   <div class="hero-text">
-  <p class="eyebrow">Quote Desk SG · buyer's desk · did:awp:quote-desk-sg</p>
+  <p class="eyebrow">Quote Desk SG · buyer's desk</p>
   <h1>One Load Quote Desk</h1>
-  <p class="lede" style="margin-bottom:2px"><strong>What this is:</strong> a buyer's quote desk for fresh produce. It settles each supplier quote against one public retail price band, refuses the ones that leave out a cost line, and issues a signed receipt that expires in 48 hours — so a price has an owner, a date and a version.</p>
-  <div class="ol-quick" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0 6px">
-    <a href="#settle-panel" style="background:#1f6f5c;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">Settle a quote — ten seconds</a>
-    <a href="tour.html" style="border:1px solid #1f6f5c;color:#1f6f5c;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">60-second tour</a>
-    <a href="proof.html#worth" style="color:#1f6f5c;text-decoration:underline">what a PASS is worth</a>
+  <p class="lede" style="margin-bottom:2px"><strong>What this is:</strong> one buyer's desk and three supplier sites — GreenBank, SouthBay, EastPort — each with its own agent and address. The desk's agent asks a supplier's agent across domains behind a consent card; the supplier answers from its own shared read, and the desk issues its own receipt. Price age is why the desk refuses: an old band only explores and cannot lock, and an incomplete quote is never compared. Receipts last 48 hours and enter a browser-local hash-chained ledger.</p>
+  <div class="ol-quick" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0 6px">
+    <a href="#assistant" id="ask-desk" style="background:#1f6f5c;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600">Ask the desk</a>
+    <a href="#settle-panel" style="border:1px solid #1f6f5c;color:#1f6f5c;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600">Settle without a key</a>
+    <a href="tour.html#step-agent" id="see-deal" class="see-deal" style="background:#1c2124;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">See two agents do a deal (3 min, no key)</a>
   </div>
+  <p class="note" style="margin:4px 0 0"><strong>No key and no sign-in?</strong> The dark button opens the tour's first step: a recorded real run of the desk asking SouthBay's agent, consent card and Q-115 figures on screen. One command instead: <code>node awp-workspace/awp/tools/judge_path.mjs</code> — seven checks, ends <code>READY</code>, no key or server.</p>
+  <p class="note" style="margin:4px 0 0">To try the live agent: ⚙ AI model settings → <strong>Connect with OpenRouter</strong> (free model, daily limit; nothing to copy).</p>
   <p class="lede">
     Why now: a quote arrives on the phone and you have minutes to answer it; six weeks later someone
     asks why you agreed to that price. Five supplier quotes for Philippine tomatoes, one observed band,
     one rule you can re-run.
   </p>
   <nav class="jump" aria-label="Start here">
-    <a href="tour.html"><span>0</span>60-second tour</a>
-    <a href="#settle-panel"><span>1</span>Settle a quote — no key</a>
-    <a href="#assistant"><span>2</span>Ask the assistant</a>
-    <a href="proof.html"><span>3</span>Protocol proof</a>
-    <a href="almanac.html"><span>4</span>Daily almanac</a>
-    <a href="anchor.html"><span>5</span>Outside anchor</a>
-    <a href="architecture.html"><span>6</span>How it fits together</a>
-    <a href="corridor-2.html"><span>7</span>A second corridor</a>
-    <a href="red-team.html"><span>8</span>Red team</a>
+    <a href="tour.html"><span>1</span>Tour</a>
+    <a href="#settle-panel"><span>2</span>Settle</a>
+    <a href="#assistant"><span>3</span>Ask</a>
+    <a href="proof.html"><span>4</span>Proof</a>
+    <a href="#more"><span>5</span>More</a>
   </nav>
-  <p class="note" style="margin:10px 0 0">If you are judging: <a href="tour.html"><strong>five clicks, in order, and what each one proves</strong></a> — no install, no key. Reading this on a phone? <a href="mobile.html">the same desk on a 390&nbsp;px screen</a>. Wondering whether the rule only fits Philippine tomatoes? <a href="corridor-2.html"><strong>a second corridor</strong></a>: Malaysian red onion, a different provider, the same <code>judge.js</code>. Wondering what breaks? <a href="red-team.html">four attacks we ran on ourselves</a>, and the three that do not fully fail.</p>
+  <p class="note" style="margin:10px 0 0">If you are judging: the <a href="tour.html#step-agent"><strong>three-minute no-key path starts at tour step 1</strong></a> (a recorded cross-site run), and the full five-step tour says what each step proves. Reading this on a phone? <a href="mobile.html">the same desk on a 390&nbsp;px screen</a>.</p>
   </div>
   <figure class="hero-fig">
-    <img src="hero-receipt.png" width="572" height="410" alt="Receipt R-001 for Q-114 from GreenBank Supply: PASS, landed 1.95 USD per kg from unit 1.45, freight 0.35 and cold chain 0.15, unit price inside the observed range 1.15 to 1.89 for PHL.">
-    <figcaption>A real receipt from this page, not a mock: Q-114 at <strong>1.45</strong>, inside <strong>1.15–1.89</strong>, <strong>47 hours left</strong>. Press <em>Settle Q-114</em> and yours is issued in about a second.</figcaption>
+    <img src="hero-receipt.png" width="572" height="410" alt="Receipt R-001 for Q-114 from GreenBank Supply: PASS, landed 1.95 USD per kg from unit 1.45, freight 0.35 and cold chain 0.15, and its price evidence: newest observation 15 Oct 2026, 38 days old on 22 Nov 2026, aging, contract-grade until 29 Nov 2026.">
+    <figcaption>A real receipt from this page, not a mock: Q-114 at <strong>1.45</strong>, inside <strong>1.15–1.89</strong>, and how old the band's newest price was on the quote's date: <strong>38 days</strong>. Press <em>Settle Q-114</em> and yours is issued in about a second.</figcaption>
   </figure>
 </header>
+<nav class="quick-path" aria-label="60-second path, no key or sign-in">
+  <p class="qp-k">60 seconds · no key, no sign-in</p>
+  <ol>
+    <li>
+      <a href="#settle-panel">
+        <span class="qp-n">1</span>
+        <span class="qp-body">
+          <strong>Settle Q-114 on this page</strong>
+          <span>The same rule the agent calls, no model. The receipt states how old the price data is.</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href="#evidence-panel">
+        <span class="qp-n">2</span>
+        <span class="qp-body">
+          <strong>Replay the band at 68 days</strong>
+          <span>The band widens; a PASS on it can no longer be locked.</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href="tour.html#step-agent">
+        <span class="qp-n">3</span>
+        <span class="qp-body">
+          <strong>See the recorded cross-site run</strong>
+          <span>Consent card first, then SouthBay's own answer on its public host.</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav>
 <main id="main">
   <section class="panel">
     <h2>Desk board · Tomato · 12 months to 2026-11 · USD per kg</h2>
@@ -108,9 +146,16 @@
     <p class="note">The supplier quotes are illustrative and are stated identically on the three supplier sites. The band is real: WFP VAM retail tomato prices via HDX — 836 market-month observations, 10th–90th percentile 1.15–1.89, median 1.55; 76.7% of held-out markets fall inside the same range (23 of 30). Source: World Food Programme / HDX, CC BY 4.0. A PASS inside it is not a fair price: the top of the range sits +22% over its own median (1.89 against 1.55), and that slack is stated rather than hidden — see <a href="proof.html#worth">what a PASS is worth</a>.</p>
   </section>
 
+  <section class="panel" id="evidence-panel">
+    <h2>How old is this band?</h2>
+    <p class="note">A food price expires, and the desk's own band does too. Its newest observation is <strong id="evidence-freshest">15 Oct 2026</strong>. The five quotes above are dated <span id="evidence-board-date">22 Nov 2026, when it was 38 days old</span>, the day the band was published; a quote you type below is dated the day you type it. The verdict always compares the unit price with the published range, so an old band never makes a high price look acceptable. The age decides how far a PASS reaches: <span id="evidence-rule">Up to 45 days after the band's newest price a PASS is contract-grade; up to 90 days the answer is exploratory and is never locked; after that the desk declines to price.</span></p>
+    <div class="evidence-replay" id="evidence-replay" role="group" aria-label="Replay the band at a given age"></div>
+    <p class="evidence-result" id="evidence-result" aria-live="polite">The engine's staleness model, applied to this band at the age you pick.</p>
+  </section>
+
   <section class="panel" id="peer-sites-panel">
     <h2>The three supplier sites this desk can question</h2>
-    <p class="note">Each quote on the board is published on its supplier's own site, with its own address, its own agent and its own signing key. Open one: its assistant answers about that supplier's quote in the supplier's own terms, and the desk may question it — one site at a time, behind a consent card.</p>
+    <p class="note">Each quote on the board is published on its supplier's own site, with its own address, its own agent and its own signing key. Open one: its agent reads the same shared quote the site publishes and answers from it, and the desk may question it across domains — one site at a time, behind a consent card.</p>
     <div class="peer-grid" id="peer-sites"></div>
   </section>
 
@@ -136,7 +181,8 @@
 
   <section class="panel" id="own-quote-panel">
     <h2>Put your own number in</h2>
-    <p class="note">The five quotes above are a worked example. This form judges any tomato lot against the same band — 1.15–1.89 USD/kg, 836 observations, December phase (base month 11), 76.7% of held-out market prices inside the same range. Nothing is uploaded: the rule runs in this tab and the receipt goes into your ledger, not ours. Leave a cost line empty and the verdict comes back <strong>INCOMPLETE</strong> — that is the product, not a bug.</p>
+    <p class="note"><strong>Date matters here: with today's date the desk either gives an exploratory answer that cannot be locked or, once the band is past its pricing window, declines to price at all — the live line below says which.</strong> To walk the complete lock-price flow, set the quote date to <strong>22 Nov 2026</strong> — the band's own date — with the button below: the band was published that day, 38 days after its newest observation, so a PASS is contract-grade and lockable. The five quotes above are a worked example. This form judges any tomato lot against the same band — 1.15–1.89 USD/kg, 836 observations, December phase (base month 11), 76.7% of held-out market prices inside the same range. Nothing is uploaded: the rule runs in this tab and the receipt goes into your ledger, not ours. Leave a cost line empty and the verdict comes back <strong>INCOMPLETE</strong> — that is the product, not a bug. The receipt always states how old the band's newest price is on the quote's date and whether a PASS on it can be locked; after 13 Jan 2027 the desk declines to price this band at all.</p>
+    <p class="own-date-status" id="own-date-status" role="status" aria-live="polite"></p>
     <div class="own-quote-form">
       <label class="own-field">Unit price (USD/kg)
         <input id="own-unit" type="number" min="0" step="0.01" inputmode="decimal" placeholder="1.45">
@@ -147,6 +193,11 @@
       <label class="own-field">Cold chain per kg
         <input id="own-cold" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.15">
       </label>
+      <label class="own-field">Quote date
+        <input id="own-date" type="date">
+      </label>
+      <button type="button" class="ghost own-date-pick" id="own-date-band">Use 22 Nov 2026 — the band's own date</button>
+      <button type="button" class="ghost own-date-pick" id="own-date-today">Use today's date</button>
       <label class="own-field own-check">
         <input id="own-cert" type="checkbox"> Origin certificate included
       </label>
@@ -173,15 +224,34 @@
       <li>With every cost line present, landed cost = unit + freight + cold chain. The comparison itself runs on the <em>unit</em> price against the retail band, because the band speaks about the produce, not about delivery.</li>
       <li>A unit price below 1.15 or above 1.89 is <strong>FAIL</strong>; inside the range it is <strong>PASS</strong>, with the distance to the nearest edge shown as a flip percentage.</li>
       <li>Only a PASS receipt can be locked. Locking is irreversible and carries the desk version it was decided on, so a desk that changed since the read is refused instead of locked silently.</li>
+      <li>Every receipt also says how old the band's newest price was on the quote's date. Fresh or aging evidence is contract-grade; stale evidence gives an exploratory answer that is shown but never locked; past that the desk declines to price. The age never moves the verdict.</li>
     </ul>
     <p class="note">The settlement rules run in this page's JavaScript. The optional assistant orchestration uses the AI provider key you add in settings (BYOK); the deterministic settlement and receipt arithmetic need no model.</p>
   </section>
 
   <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
     <h2 id="assistant-heading">Ask the Quote Desk</h2>
-    <p>Try “Settle Q-115 — it is the cheapest unit price, why might that be wrong?”, or “Settle Q-114 and Q-116, compare the two receipts, and lock the cheaper one that passes.” The desk may also question the three supplier sites, each behind its own consent card.</p>
+    <p>Try “Settle Q-115. It is the cheapest quote, so ask SouthBay why the cold-chain line is missing.”, then “Settle Q-114 and lock it.” The desk may question the three supplier sites, each behind its own consent card, and a lock always opens this page's own confirmation.</p>
     <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The buyer's private ceiling is enforced on this page only: it is never returned by a tool, sent to a model, or sent to a partner site.</p>
-    <p class="assistant-note"><strong>No provider key yet?</strong> Step 1 above settles a quote with the same rule and no model, and the <a href="proof.html">protocol proof page</a> shows a recorded four-origin run with the receipts it issued.</p>
+    <p class="assistant-note"><strong>No provider key yet?</strong> Paste your own key below, or open ⚙ AI model settings and choose <strong>Connect with OpenRouter</strong>: you sign in at OpenRouter and approve a key for this site, with nothing to copy; it runs a low-cost model that answers reliably, and the model list also offers free ones. Without any key, the settle buttons above use the same rule and no model.</p>
+    <form id="assistant-byok" class="assistant-byok" autocomplete="off">
+      <label for="byok-key"><strong>Your own AI provider key</strong> — kept in this browser and sent only to the router you pick, never to this site's host.</label>
+      <div class="byok-row">
+        <input id="byok-key" name="api-key" type="password" data-agent-check="key" autocomplete="off" spellcheck="false" placeholder="Paste your key: sk-…, otk_…, AIza…, gsk_…">
+        <select id="byok-router" aria-label="Router">
+          <option value="https://openrouter.ai/api/v1|google/gemma-4-31b-it:free" selected>OpenRouter · Gemma free</option>
+          <option value="https://openrouter.ai/api/v1|google/gemma-4-31b-it">OpenRouter · Gemma (low cost)</option>
+          <option value="https://openrouter.ai/api/v1|nvidia/nemotron-3.5-lightning:free">OpenRouter · Nemotron free</option>
+          <option value="https://api.otari.ai/v1|otari-1">Otari</option>
+          <option value="https://api.openai.com/v1|gpt-4o-mini">OpenAI</option>
+          <option value="https://api.anthropic.com/v1|claude-3-5-haiku-latest">Anthropic</option>
+          <option value="|">Your router in ⚙ settings</option>
+        </select>
+        <button id="byok-save" type="submit" data-agent-check="key-save">Save key and start</button>
+      </div>
+      <p class="note" id="byok-status" role="status">Nothing is sent anywhere until you save a key and ask a question. A key that the router rejects leaves the page and the settlement buttons working.</p>
+    </form>
+    <p class="assistant-note"><strong>Other sites can ask too.</strong> This desk's action bridge shares one read, <code>check_quote</code>, with every site: another site's assistant can price-check a tomato quote against this band and its age, with no receipt issued and no access to your ceiling.</p>
     <p id="assistant-status" role="status">Not started — the assistant's runtime (about 1.8 MB) is loaded only if you ask for it. The settlement buttons above need neither the runtime nor a key.</p>
     <p><button type="button" id="assistant-start">Start the assistant</button> <span class="note">Loads the chat runtime, then asks for your own AI provider key. Nothing on this page is sent anywhere until you do.</span></p>
     <div id="agent-app">
@@ -199,9 +269,21 @@
     <ul class="claims">
       <li>The same <code>quote.verdict@1.0</code> computation runs on four separate origins. In the captured four-origin round trip (<code>node scripts/demo.mjs --deep</code>, 2026-12-08), all four origins return the same desk receipt <code>rc_qd_99d28d94c4cb62</code> with the same verdict, band and <code>params_hash</code>; each origin then issues its own AWP outer receipt signed by its own key (different receipt ids and signatures). Two origins also recompute independently in JavaScript at request time — GreenBank runs <code>band_parity.mjs</code> on the raw band and SouthBay runs <code>verdict_js.mjs</code> on verdict/tier/band, both reporting <code>matches_desk: true</code>; the same JS implementations match the Python desk on 19/19 bands and 494/494 verdicts. The captured run is published on the <a href="proof.html">protocol proof page</a>.</li>
       <li>A clean clone passes the root and engine test suites, the JSON-Schema checks for receipts and captured responses, and offline receipt recomputation — the exact commands are in the repository README.</li>
-      <li>The staleness-widened pricing kernel (19 commodity × market cells, Python and JavaScript independently implemented) is documented with its own parity and receipt artifacts in the repository; this static bundle is the browser-facing agentic website.</li>
+      <li>The price-evidence line on every receipt is the engine's own staleness model (<code>qd/staleness.py</code>: tier cut-offs and per-commodity decay fitted walk-forward). The page reads the same config through a generated file, and a test compares the browser's numbers with the engine's on the same band. The full 19-cell engine and its signed receipts are in the repository.</li>
     </ul>
     <p class="note">This static bundle has no application server: the agent network, site actions and settlement run in your browser. The Python engine and the four-origin signed protocol are the separately reproducible part of the same product.</p>
+  </section>
+
+  <section class="panel" id="more">
+    <h2>More</h2>
+    <ul class="claims">
+      <li><a href="almanac.html">The daily record</a>: once a day the desk seals its prices, three supplier sites countersign the same record on their own domains, and the page recomputes every hash in your browser.</li>
+      <li><a href="anchor.html">The outside timestamp</a>: one file a day stamped by DigiCert (RFC 3161), with the command that checks it offline.</li>
+      <li><a href="architecture.html">How it fits together</a>: who signs what, on one screen, and the verifier a stranger can take.</li>
+      <li><a href="corridor-2.html">A second market</a>: Malaysian red onion, a different data provider, the same <code>judge.js</code>.</li>
+      <li><a href="red-team.html">What we attacked</a>: four attacks we ran on ourselves, and the three that do not fully fail.</li>
+      <li><a href="proof.html#worth">What a PASS is worth</a> · <a href="ledger.html">Check an exported ledger</a> · <a href="mobile.html">The desk on a phone</a> · <a href="prior-art.html">Prior art</a></li>
+    </ul>
   </section>
 </main>
 <footer class="foot">
@@ -222,7 +304,7 @@
       a.setAttribute("rel", "noopener");
       const quote = document.createElement("span");
       quote.className = "peer-quote";
-      quote.textContent = p.quoteId;
+      quote.textContent = (p.quoteIds || [p.quoteId]).join(" · ");
       const name = document.createElement("strong");
       name.textContent = p.label;
       const role = document.createElement("span");

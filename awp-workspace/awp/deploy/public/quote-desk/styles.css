@@ -28,7 +28,9 @@ body {
   padding: 0 24px;
 }
 
-.masthead { padding-top: 56px; padding-bottom: 8px; }
+.masthead { padding-top: 28px; padding-bottom: 8px; }
+/* The judge's no-key entry gets its own full-width row so the three CTAs stay above the fold. */
+.ol-quick .see-deal { flex: 1 1 100%; text-align: center; }
 
 .eyebrow {
   margin: 0 0 12px;
@@ -208,6 +210,18 @@ button { font-family: system-ui, sans-serif; cursor: pointer; }
   font-size: 11px;
   font-weight: 700;
 }
+
+/* Judge's 60-second path: three ordered steps, each a no-key entry point. */
+.quick-path { max-width: 1040px; margin: 20px auto 4px; padding: 0 24px; font-family: system-ui, sans-serif; }
+.qp-k { margin: 0 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.quick-path ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.quick-path a { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-decoration: none; color: var(--ink); }
+.quick-path a:hover { border-color: var(--accent); }
+.qp-n { flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; line-height: 26px; text-align: center; }
+.qp-body { display: block; }
+.qp-body strong { display: block; font-size: 15px; margin-bottom: 2px; }
+.qp-body span { display: block; font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+@media (min-width: 760px) { .quick-path ol { grid-template-columns: repeat(3, 1fr); } }
 
 .peer-grid {
   display: grid;
@@ -410,12 +424,33 @@ dialog.assistant-review .notice-ok { background: var(--accent); color: #fff; bor
 .own-quote-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 12px 0 6px; font-family: system-ui, sans-serif; font-size: 13px; }
 .own-field { display: flex; flex-direction: column; gap: 4px; color: var(--ink-soft); }
 .own-field input[type="number"] { width: 8.5rem; padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; font: inherit; background: #fff; color: var(--ink); }
+.own-field input[type="date"] { padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; font: inherit; background: #fff; color: var(--ink); }
+
+/* How old the band's newest price is. One accent while a PASS still reaches a contract, the warm
+   line once it only explores. */
+.evidence { font-family: system-ui, sans-serif; font-size: 13px; margin: 8px 0 0; padding: 6px 10px;
+  border-left: 3px solid var(--accent); background: rgba(31, 111, 92, .06); color: var(--ink); }
+.evidence-stale { border-left-color: var(--warn); background: rgba(178, 106, 0, .07); }
+.evidence-replay { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.evidence-replay .ghost { padding: 7px 14px; }
+.evidence-replay .ghost[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.evidence-result { font-family: system-ui, sans-serif; font-size: 14px; margin: 6px 0 0; }
 .own-check { flex-direction: row; align-items: center; gap: 7px; color: var(--ink); }
 .own-quote-form .ghost { padding: 7px 14px; }
+.own-date-pick { white-space: nowrap; }
 .own-status { font-family: system-ui, sans-serif; font-size: 13px; color: var(--ink-soft); margin: 6px 0 0; }
+/* Live line under the typed-quote intro: says what the chosen date's age means for locking. */
+.own-date-status {
+  font-family: system-ui, sans-serif; font-size: 13.5px; line-height: 1.5;
+  margin: 8px 0 4px; padding: 9px 12px; border-left: 3px solid var(--accent);
+  background: rgba(31, 111, 92, .06); color: var(--ink); border-radius: 0 8px 8px 0;
+}
+.own-date-status:empty { display: none; }
+.own-date-status.is-warn { border-left-color: var(--warn); background: rgba(178, 106, 0, .08); color: #5b3a12; }
 @media (max-width: 720px) {
   .own-field, .own-field input[type="number"] { width: 100%; }
   .own-check { flex-direction: row; }
+  .own-date-pick { width: 100%; white-space: normal; }
 }
 
 /* The almanac: a daily table and a cell table, both allowed to scroll rather than push the page. */
@@ -486,3 +521,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 #assistant-start:hover { filter: brightness(1.08); }
 #assistant-start:disabled { background: #cfd4d2; cursor: not-allowed; }
+
+/* The page's own key form: a visitor can paste a key without opening the settings panel. */
+.assistant-byok { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 14px 0; background: #fff; }
+.assistant-byok > label { display: block; margin-bottom: 8px; color: var(--ink-soft); }
+.byok-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.byok-row input { flex: 1 1 260px; min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.byok-row select { padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
+.byok-row button { padding: 9px 14px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.byok-row button:hover { background: #175748; }
+
+/* Same deal, four sites: a judge can look at the transaction from the other side. */
+.sides { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: baseline; padding: 9px 20px; background: #f4f1ea; border-bottom: 1px solid #e2ddd3; font: 13px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #3c3c3c; }
+.sides-k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #7c7c7c; }
+.sides a { color: #1f6f5c; text-decoration: none; border-bottom: 1px solid rgba(31, 111, 92, .35); }
+.sides a:hover { border-bottom-color: #1f6f5c; }
+.sides-here { font-weight: 600; }
+.sides-note { color: #6a6a6a; }
+@media (max-width: 620px) { .sides { padding: 8px 14px; } .sides-note { display: none; } }
