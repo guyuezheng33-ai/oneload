@@ -86,7 +86,7 @@ npm run site:d   # http://127.0.0.1:9204 eastport
 
 ## 数据在仓库里（原始 CSV 除外）
 
-三个原始 WFP CSV（156 MB）不提交；`awp-workspace/quote_desk_v2/data/` 派生表（约 60 MB，公开数据的清洗结果、无密钥）**随仓库提交**，干净克隆里 desk、四站深检、测试与 `qd numbers` 都能直接跑。产物 `awp-workspace/quote_desk_v2/artifacts/`（19 格带、闸门、对拍、吞吐）、30 份回执与 8 份回包是 README 数字的证据；schema 与回执校验器不需要任何数据。`artifacts/runtime/` 运行时回执缓存被 git 忽略（可重建；清理会让旧 `/v1/receipt/<id>` 404，需 owner 点头）；`awp/deploy/` 下 140 个 `runtime/` 文件是静态包自带框架代码，**该提交**。要从源头重建：从 HDX 下载三个 CSV 放进 `awp-workspace/raw/`，再
+三个原始 WFP CSV（156 MB）不提交；`awp-workspace/quote_desk_v2/data/` 派生表（约 60 MB，公开数据的清洗结果、无密钥）**随仓库提交**，干净克隆里 desk、四站深检、测试与 `qd numbers` 都能直接跑。产物 `awp-workspace/quote_desk_v2/artifacts/`（19 格带、闸门、对拍、吞吐）、30 份回执与 8 份回包是 README 数字的证据；schema 与回执校验器不需要任何数据。`artifacts/runtime/` 运行时回执缓存被 git 忽略（可重建；清理会让旧 `/v1/receipt/<id>` 404，需 owner 点头）；`awp/deploy/` 下 140 个 `runtime/` 文件是静态包自带框架代码，**该提交**。`data/ext/` 下的原始再生原料（PriceCatcher parquet、Comtrade JSON、菲律宾 DA-PH PDF）仅供 `tools/` 重算 19 格带与交叉对拍，没有任何界面、测试或对外数字读取它们，故**不进公开仓**；desk 与全部检查在无这些文件时照常运行。要从源头重建：从 HDX 下载三个 CSV 放进 `awp-workspace/raw/`，再
 
 ```bash
 cd awp-workspace/quote_desk_v2 && python -c "from qd.pipeline import run_all; run_all()"

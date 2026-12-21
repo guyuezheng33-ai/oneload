@@ -51,3 +51,19 @@ OneLoad-public/
 
 # The conformance client's loopback identity is generated on first use, never committed.
 awp-workspace/awp/conformance/client-key.json
+
+# Demo site loopback private keys: signing keypair is regenerated per local run;
+# public keys are in keys/public.json. Private material never ships in the public repo.
+**/keys/private*.pem
+
+# Internal editor steering notes (not part of the deliverable)
+.kiro/
+
+# Private local working traces (cleaned public copy lives in w2-evidence-public/)
+awp-workspace/awp/deploy/shots/w2-evidence/
+
+# Raw regeneration inputs (PriceCatcher parquet, Comtrade JSON, DA-PH PDFs) feed
+# tools/* that rebuild committed artifacts; no cell, test or published number reads
+# them, so they are omitted from the public repository. Derived tables under data/
+# are committed.
+awp-workspace/quote_desk_v2/data/ext/

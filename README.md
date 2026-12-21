@@ -236,7 +236,7 @@ The three raw WFP CSVs (156 MB) are not committed — the source is public and a
 
 The committed outputs under `awp-workspace/quote_desk_v2/artifacts/` (19 bands, gates, parity, throughput), 30 receipts and 8 captured responses are the evidence every README number is checked against; the schema and receipt verifiers need no data at all. The regenerable runtime receipt cache under `awp-workspace/quote_desk_v2/artifacts/runtime/` is git-ignored (the 140 tracked `runtime/` files under `awp-workspace/awp/deploy/` are the static bundle's own framework code, not a cache).
 
-The Malaysia PriceCatcher parquet extracts under `awp-workspace/quote_desk_v2/data/ext/` (36 MB) exist only to regenerate the 19 bands via `tools/generalize_provider.py`; no cell, test or published number reads them, so they are **not shipped in the public repository** — the desk and every check run without them.
+The raw regeneration inputs under `awp-workspace/quote_desk_v2/data/ext/` (PriceCatcher parquet, Comtrade JSON, DA-PH PDFs) exist only to regenerate the 19 bands and the cross-checks via `tools/generalize_provider.py` and the `crosscheck_*.py` tools; no cell, test or published number reads them, so they are **not shipped in the public repository** — the desk and every check run without them.
 
 To rebuild the derived tables from source, download `wfp_food_prices_global_2024.csv`, `wfp_food_prices_global_2025.csv` and `global-2026.csv` from <https://data.humdata.org/dataset/global-wfp-food-prices> into `awp-workspace/raw/`, then:
 
