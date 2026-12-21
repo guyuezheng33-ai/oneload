@@ -8,6 +8,7 @@ h1 { font-size: 40px; font-weight: 500; margin: 0 0 12px; }
 .lede { color: var(--soft); max-width: 640px; }
 section { margin-top: 36px; }
 h2 { font-size: 21px; font-weight: 500; margin: 0 0 10px; }
+h3 { font-size: 16px; font-weight: 500; margin: 20px 0 6px; }
 .panel { border-top: 1px solid var(--line); padding-top: 22px; }
 .quote-card { display: grid; grid-template-columns: 260px 1fr; gap: 6px 18px; font-family: system-ui, sans-serif; font-size: 14px; margin: 0; }
 .quote-card dt { color: var(--soft); }
@@ -38,3 +39,21 @@ h2 { font-size: 21px; font-weight: 500; margin: 0 0 10px; }
 }
 #assistant-start:hover { filter: brightness(1.08); }
 #assistant-start:disabled { background: #cfd4d2; cursor: not-allowed; }
+
+/* The page's own key form: a visitor can paste a key without opening the settings panel. */
+.assistant-byok { border: 1px solid #dfdcd4; border-radius: 10px; padding: 12px 14px; margin: 14px 0; background: #fff; }
+.assistant-byok > label { display: block; margin-bottom: 8px; color: #5a6368; }
+.byok-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.byok-row input { flex: 1 1 260px; min-width: 0; padding: 9px 10px; border: 1px solid #dfdcd4; border-radius: 8px; font: inherit; }
+.byok-row select { padding: 9px 10px; border: 1px solid #dfdcd4; border-radius: 8px; font: inherit; background: #fff; }
+.byok-row button { padding: 9px 14px; border: 0; border-radius: 8px; background: #1f6f5c; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.byok-row button:hover { background: #175748; }
+
+/* Same deal, four sites: a judge can look at the transaction from the other side. */
+.sides { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: baseline; padding: 9px 20px; background: #f4f1ea; border-bottom: 1px solid #e2ddd3; font: 13px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #3c3c3c; }
+.sides-k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #7c7c7c; }
+.sides a { color: #1f6f5c; text-decoration: none; border-bottom: 1px solid rgba(31, 111, 92, .35); }
+.sides a:hover { border-bottom-color: #1f6f5c; }
+.sides-here { font-weight: 600; }
+.sides-note { color: #6a6a6a; }
+@media (max-width: 620px) { .sides { padding: 8px 14px; } .sides-note { display: none; } }

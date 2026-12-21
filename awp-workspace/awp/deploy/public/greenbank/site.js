@@ -2,7 +2,7 @@
 import { App } from "./script.js";
 
 export class AssistantMount {
-  static GREETING = "I can tell you what this quote states: the cost lines, the certificate, the loading time, and what this supplier does not claim.";
+  static GREETING = "I can tell you what this supplier's quotes state: the cost lines, the certificate, the loading time, and what this supplier does not claim.";
 
   static DIALOGS = {};
 
@@ -64,5 +64,41 @@ if (typeof window !== "undefined") {
   const section = document.querySelector("#assistant");
   if (section) {
     section.addEventListener("focusin", () => start(), { once: true });
+  }
+
+  // The page's own key form. It saves the tab's setup the way the runtime's settings panel
+  // does, then starts the chat, so a visitor who pastes a key never has to find the panel.
+  // The key stays in this browser: runtime/byok.js keeps it in this tab's storage, and the
+  // page never sends it to this supplier's host.
+  const form = document.querySelector("#assistant-byok");
+  const status = document.querySelector("#byok-status");
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const field = document.querySelector("#byok-key");
+      const choice = document.querySelector("#byok-router");
+      const key = field ? field.value.trim() : "";
+      const [router, model] = String(choice ? choice.value : "").split("|");
+      if (!key) {
+        if (status) status.textContent = "Paste your key first, or open ⚙ AI model settings and connect with OpenRouter.";
+        if (field) field.focus();
+        return;
+      }
+      if (status) status.textContent = "Key saved in this browser. Loading the assistant…";
+      import("./runtime/byok.js")
+        .then((byok) => {
+          byok.upsertByokProfile({ key, router, model });
+          byok.saveTabByokSetup({ key, router, model });
+          return start();
+        })
+        .then(() => {
+          if (status) status.textContent = "Assistant ready. Ask it a question below; the key is used only for that request.";
+          const box = document.querySelector("#ns-input");
+          if (box) box.focus();
+        })
+        .catch(() => {
+          if (status) status.textContent = "The assistant's runtime did not load. Reload the page and try again; the quote above still stands.";
+        });
+    });
   }
 }

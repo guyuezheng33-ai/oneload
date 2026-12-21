@@ -3,24 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EastPort Produce — tomato quote</title>
+<title>EastPort Produce — tomato quotes</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
 <script type="module" src="site.js"></script>
-<meta name="description" content="A supplier origin with its own key: the quote it publishes, the band it is checked against, and its own signed receipt for every answer it gives.">
+<meta name="description" content="EastPort Produce's own site: the two quotes it publishes for the One Load desk, an assistant that answers about them in the supplier's own terms, and a daily signed statement of the desk record it saw.">
 <link rel="canonical" href="https://guyue001aaa-oneload-eastport.static.hf.space/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="One Load">
-<meta property="og:title" content="EastPort Produce — tomato quote">
-<meta property="og:description" content="A supplier origin with its own key: the quote it publishes, the band it is checked against, and its own signed receipt for every answer it gives.">
+<meta property="og:title" content="EastPort Produce — tomato quotes">
+<meta property="og:description" content="EastPort Produce's own site: the two quotes it publishes for the One Load desk, an assistant that answers about them in the supplier's own terms, and a daily signed statement of the desk record it saw.">
 <meta property="og:url" content="https://guyue001aaa-oneload-eastport.static.hf.space/">
 <meta property="og:image" content="https://guyue001aaa-oneload-eastport.static.hf.space/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EastPort Produce — tomato quote">
-<meta name="twitter:description" content="A supplier origin with its own key: the quote it publishes, the band it is checked against, and its own signed receipt for every answer it gives.">
+<meta name="twitter:title" content="EastPort Produce — tomato quotes">
+<meta name="twitter:description" content="EastPort Produce's own site: the two quotes it publishes for the One Load desk, an assistant that answers about them in the supplier's own terms, and a daily signed statement of the desk record it saw.">
 <meta name="twitter:image" content="https://guyue001aaa-oneload-eastport.static.hf.space/card.png">
 </head>
 <body>
+<nav class="sides" aria-label="The same deal at four addresses">
+    <span class="sides-k">Same deal, four sites</span>
+    <span class="sides-here" aria-current="page">EastPort Produce (you are here)</span>
+    <a href="https://guyue001aaa-oneload-desk.static.hf.space/">Buyer desk</a>
+    <a href="https://guyue001aaa-oneload-greenbank.static.hf.space/">GreenBank Supply</a>
+    <a href="https://guyue001aaa-oneload-southbay.static.hf.space/">SouthBay Fresh</a>
+    <span class="sides-note">Switch sides: the same quote, answered by that site's own agent.</span>
+  </nav>
+
 <section class="oneload-band" data-one-load="v2" data-stage="stock" aria-label="One Load v2">
 <style>
 .oneload-band{font:15px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#1b1b1b;background:#fff;border-bottom:1px solid #e6e6e6;padding:14px 20px;margin:0}
@@ -37,39 +46,69 @@
 </style>
 <p class="ol-k">One Load · v2</p>
 <p class="ol-claim">A food price expires.</p>
-<p class="ol-en">An expired price should not get the same quoting window.</p>
-<p class="ol-sub">Cost lines and the public band are checked first; a quote missing the cold-chain surcharge or origin certificate is not compared.</p>
+<p class="ol-en">One Load is one buyer's desk and three supplier sites, each with its own agent and address: the desk's agent asks a supplier's agent across domains, and the supplier answers from the shared read on its own origin; the desk issues its own receipt.</p>
+<p class="ol-sub">That is why the deal needs a refusal rule: a stale price cannot lock, and a quote missing a cost line or certificate is never compared.</p>
 <ol class="ol-stages"><li class="ol-1">Order</li><li class="ol-2">Stock</li><li class="ol-3">Ship</li></ol>
-<p class="ol-line"><code>quote.verdict@1.0</code> · Same input, one shared core receipt across all four origins; each origin independently signs its own outer receipt with its own key.</p>
+<p class="ol-line">Each supplier's agent runs the shared quote read on its own origin; published terms are a fallback only.</p>
 </section>
 <header class="masthead">
-  <p class="eyebrow">Supplier quote · eastport_produce</p>
+  <p class="eyebrow">Supplier quotes · eastport_produce</p>
   <h1>EastPort Produce</h1>
   <p class="lede">Cordillera tomatoes, fastest loading, price held from last season.</p>
 </header>
 <main>
   <section class="panel">
-    <h2>Tomato · USD per kg · month 11</h2>
+    <h2>Q-116 · Tomato · USD per kg · month 11</h2>
+    <dl class="quote-card">
+      <dt>Reference</dt><dd>EP-2026-11-116</dd>
+      <dt>Quote ID the buyer's desk uses</dt><dd>Q-116</dd>
+      <dt>Origin</dt><dd>PHL-CAR</dd>
+      <dt>Unit price</dt><dd>1.95</dd>
+      <dt>Freight</dt><dd>0.22</dd>
+      <dt>Cold chain</dt><dd>0.18</dd>
+      <dt>Origin certificate</dt><dd>attached</dd>
+      <dt>Loading time</dt><dd>7 days</dd>
+    </dl>
+    <h3>What this supplier states about Q-116</h3>
+    <ul class="claims"><li>Our landed cost is 2.35 USD per kg: 1.95 unit + 0.22 freight + 0.18 cold chain.</li><li>The price is held from last season, so it is already proven in the market.</li><li>Cordillera highland tomatoes are in their main harvest, and we load in 7 days, the fastest on the desk.</li><li>Certificates are complete for every consignment.</li></ul>
+  </section>
+  <section class="panel">
+    <h2>Q-118 · Tomato · USD per kg · month 11</h2>
     <dl class="quote-card">
       <dt>Reference</dt><dd>EP-2026-11-118</dd>
       <dt>Quote ID the buyer's desk uses</dt><dd>Q-118</dd>
       <dt>Origin</dt><dd>PHL-CAR</dd>
-      <dt>Unit price</dt><dd>2.85</dd>
+      <dt>Unit price</dt><dd>1.58</dd>
       <dt>Freight</dt><dd>0.40</dd>
       <dt>Cold chain</dt><dd>0.20</dd>
       <dt>Origin certificate</dt><dd>attached</dd>
       <dt>Loading time</dt><dd>7 days</dd>
     </dl>
-  </section>
-  <section class="panel">
-    <h2>What this supplier states</h2>
-    <ul class="claims"><li>Our landed cost is 3.45 USD per kg: 2.85 unit + 0.40 freight + 0.20 cold chain.</li><li>The price is held from last season, so it is already proven in the market.</li><li>Cordillera highland tomatoes are in their main harvest, and we load in 7 days, the fastest on the desk.</li><li>Certificates are complete for every consignment.</li></ul>
+    <h3>What this supplier states about Q-118</h3>
+    <ul class="claims"><li>Our landed cost is 2.18 USD per kg: 1.58 unit + 0.40 freight + 0.20 cold chain.</li><li>The origin certificate is attached, and we load in 7 days.</li></ul>
     <p class="note">We quote prices and terms. We do not publish a market band, and we do not settle anyone else's quote.</p>
   </section>
   <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
     <h2 id="assistant-heading">Ask EastPort Produce</h2>
-    <p>Ask what this quote includes, what it leaves out, and how fast this supplier can load. Another site's desk may ask the same question; the answer is the supplier's own statement, not a verdict.</p>
+    <p>Ask what these quotes include, what they leave out, and how fast this supplier can load. Another site's desk may ask the same question; the answer is the supplier's own statement, not a verdict.</p>
     <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+    <form id="assistant-byok" class="assistant-byok" autocomplete="off">
+      <label for="byok-key"><strong>Your own AI provider key</strong> — kept in this browser and sent only to the router you pick, never to this supplier's host.</label>
+      <div class="byok-row">
+        <input id="byok-key" name="api-key" type="password" data-agent-check="key" autocomplete="off" spellcheck="false" placeholder="Paste your key: sk-…, otk_…, AIza…, gsk_…">
+        <select id="byok-router" aria-label="Router">
+          <option value="https://openrouter.ai/api/v1|google/gemma-4-31b-it:free" selected>OpenRouter · Gemma free</option>
+          <option value="https://openrouter.ai/api/v1|google/gemma-4-31b-it">OpenRouter · Gemma (low cost)</option>
+          <option value="https://openrouter.ai/api/v1|nvidia/nemotron-3.5-lightning:free">OpenRouter · Nemotron free</option>
+          <option value="https://api.otari.ai/v1|otari-1">Otari</option>
+          <option value="https://api.openai.com/v1|gpt-4o-mini">OpenAI</option>
+          <option value="https://api.anthropic.com/v1|claude-3-5-haiku-latest">Anthropic</option>
+          <option value="|">Your router in ⚙ settings</option>
+        </select>
+        <button id="byok-save" type="submit" data-agent-check="key-save">Save key and start</button>
+      </div>
+      <p class="note" id="byok-status" role="status">Nothing is sent anywhere until you save a key and ask a question. Without a key the quote above still reads and verifies on its own.</p>
+    </form>
     <p id="assistant-status" role="status">Not started — the assistant's runtime (about 1.8 MB) loads only if you ask for it. Reading and verifying the quote needs neither the runtime nor a key.</p>
     <p><button type="button" id="assistant-start">Start the assistant</button> <span class="note">Loads the chat runtime, then asks for your own AI provider key.</span></p>
     <div id="agent-app">
