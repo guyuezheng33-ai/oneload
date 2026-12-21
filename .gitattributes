@@ -1,6 +1,5 @@
-* text=auto eol=lf
-*.png binary
-*.jpg binary
-*.parquet binary
-*.jsonl text
-*.pem text
+# This repository ships byte-exact records (sealed almanac days, supplier
+# witnesses, outside-anchor tokens, receipts) whose sha256 digests the test
+# suite re-computes from the bytes on disk. Git must therefore never rewrite
+# line endings on commit or checkout, on any platform.
+* -text

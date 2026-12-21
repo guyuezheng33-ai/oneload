@@ -1,0 +1,12 @@
+I can settle each quote on this desk: what the price leaves out, whether the origin is in season, and where the landed price sits against the published band. Only a passing receipt can be locked.
+Ask SouthBay Fresh for quote Q-115 using its shared quote read. Report the unit price, freight and certificate status exactly as the read returns them.
+🔗 Contact SouthBay Fresh on your behalf?
+guyue001aaa-oneload-southbay.static.hf.space · est. ~186 tokens
+“What are the unit price, freight, and certificate status for quote Q-115?”
+✓ Allowed
+
+SouthBay Fresh (quote Q‑115):
+
+Unit price: 1.38 USD / kg
+Freight: 0.30 USD / kg
+Certificate: not yet attached – still being processed

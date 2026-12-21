@@ -234,6 +234,31 @@ function main() {
   if (!r.ok) { console.error("DIST SELF-CHECK FAILED:\n - " + r.errors.join("\n - ")); process.exit(1); }
   console.log("DIST SELF-CHECK OK.");
 
+  // The action bridges. A supplier shares its quote read with the desk's origin, written in
+  // bridge/bridge-actions.js, so that origin is rewritten like every other. Check that each built
+  // bridge module ships where its manifest says, that every caller it lists is the target desk,
+  // and, for a public build, that no local origin is left in it.
+  const bridgeProblems = [];
+  let sharing = 0;
+  for (const site of SITES) {
+    const manifestFile = path.join(safeOut, site, "bridge", "agent-manifest.json");
+    if (!fs.existsSync(manifestFile)) { bridgeProblems.push(`${site}: no bridge/agent-manifest.json`); continue; }
+    const named = JSON.parse(fs.readFileSync(manifestFile, "utf8")).actions?.module;
+    if (!named) continue; // a bridge that shares nothing is still a valid bridge
+    const moduleFile = path.join(safeOut, site, "bridge", named);
+    if (!fs.existsSync(moduleFile)) { bridgeProblems.push(`${site}: bridge names ${named}, which is not in the build`); continue; }
+    const text = fs.readFileSync(moduleFile, "utf8");
+    const callers = [...text.matchAll(/static CALLERS = \[([^\]]*)\]/g)]
+      .flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
+    for (const caller of callers) {
+      if (caller !== o.desk) bridgeProblems.push(`${site}: the bridge shares with ${caller}, not with the desk ${o.desk}`);
+    }
+    if (o._mode === "public" && /127\.0\.0\.1|localhost/.test(text)) bridgeProblems.push(`${site}: bridge module still names a local origin`);
+    sharing += 1;
+  }
+  if (bridgeProblems.length) { console.error("DIST BRIDGE FAILED:\n - " + bridgeProblems.join("\n - ")); process.exit(1); }
+  console.log(`DIST BRIDGE OK: ${sharing} bridge module(s); every supplier read names ${o.desk} as its caller.`);
+
   const almanacDir = path.join(safeOut, "quote-desk", "almanac");
   if (fs.existsSync(almanacDir)) {
     const { index, entries } = loadChain(almanacDir);

@@ -1,10 +1,21 @@
 # 一车货（One Load）
 
+> **English summary.** One Load is a buyer's quote desk for fresh produce, with an assistant that
+> can question three supplier sites. It settles supplier quotes against a price band built from
+> 15,941 public WFP observations, refuses quotes that leave out a cost line (INCOMPLETE), and
+> records each decision as a receipt with a 48-hour window in a hash-chained ledger the buyer
+> keeps. Once a day the desk seals its 19 cells into a signed file, three supplier origins
+> countersign what they saw, and DigiCert timestamps the file. The notes below are the owner's
+> working notes in Chinese, kept as written on their dates; for the current, measured state read
+> [README.md](README.md).
+
 标语：食品价格会过期。过期的价格不该配同样的报价窗口。
 
-一车货是一个给食品批发商老板用的作业台：把一批货进多少、几天内出手、机构客户那行签哪一行压在同一张单上；每行由 15,941 条实测观测的价格数据集算出，对外是 HTTP 接口与 CLI；测试为根目录 23 个（22 过 1 条按需跳过，需 `OAW_RUBRIC_DIR`）+ awp-workspace/quote_desk_v2 19 个共 42 个 pytest 用例，另有 53 个 Node 契约/账本/自填报价/年鉴/见证/时间戳/封印互斥/不变量用例、schema 30/30、回包 8/8、30 份回执 `qd verify` 六项全过、部署自检 147 项全过。
+一车货是一个给食品批发商老板用的作业台：把一批货进多少、几天内出手、机构客户那行签哪一行压在同一张单上；每行由 15,941 条实测观测的价格数据集算出，对外是 HTTP 接口与 CLI。测试与检查（2026-12-16 实跑）：根目录 23 个 pytest（22 过、1 条按需跳过，需 `OAW_RUBRIC_DIR`），awp-workspace/quote_desk_v2 引擎 42 个 pytest，`npm test` 跑的浏览器侧 Node 用例全过（各工具自己打印条数），schema 30/30、回包 8/8、30 份回执 `qd verify` 六项全过，`verify_deploy.mjs` 全部通过。
 
 ## 主题卡（冻结 2026-12-05）
+
+> 2026-12-16 更正（不改下方冻结原文）：下文「4 个独立站点、同一输入同一份回执、sha 相同」不准确。准确说法见 README「Scope and limits」：四站共用一套实现，同一输入返回同一份内核回执 `rc_qd_99d28d94c4cb62`，各站外层回执用各自密钥签名、不逐字节相同；独立复算在 Python 与 JavaScript 之间（19/19 带、494/494 判价）。
 
 - 主题：这批货的单 —— 一间食品批发商的老板，同批货从订到交，手上永远是同一张单。
 - 主角：一间食品批发 / 小进口商的老板，一个人，周四下午。
@@ -67,7 +78,7 @@ WFP 的原始价格谁都能下，价格带谁都能算，判价规则写在一�
 
 ### 评委 60 秒路径（`/tour.html`）
 
-`deploy/public/quote-desk/tour.html` 是五步一页：①② settle `Q-114` / `Q-116`（PASS 与 FAIL）→ ② 回执的 48 小时窗口与 `LAPSED` → ③ 改一个价格让账本页报 `Chain broken at entry 1` → ④ 年鉴页在浏览器里重算整条链 → ⑤ 三行供应商见证 `same head, same entries`，以及删掉一天后三行同时 `this chain no longer has that day`。每步写清「点哪里 / 看到哪句原文 / 证明了什么 / 不证明什么」，并在页首给出痛点数字与 RFQ 出处。页面顶部导航第 0 项与首页都指向它。
+`deploy/public/quote-desk/tour.html` 是六步一页：① settle `Q-114` / `Q-116` / `Q-115`（PASS、FAIL 与 INCOMPLETE）→ ② 回执的 48 小时窗口与 `LAPSED` → ③ 改一个价格让账本页报 `Chain broken at entry 1` → ④ 年鉴页在浏览器里重算整条链 → ⑤ 三行供应商见证 `same head, same entries`，以及删掉一天后三行同时 `this chain no longer has that day` → ⑥ 外部时间戳页（`anchor.html`）。每步写清「点哪里 / 看到哪句原文 / 证明了什么 / 不证明什么」，并在页首给出痛点数字与 RFQ 出处。页面顶部导航第 0 项与首页都指向它。
 
 ## 功能清单
 

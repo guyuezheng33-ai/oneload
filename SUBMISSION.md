@@ -33,7 +33,7 @@
 | 字段 | 填什么 |
 | --- | --- |
 | Live demo URL | `https://guyue001aaa-oneload-desk.static.hf.space/`（desk，四个 origin 见描述）。已上线、HTTPS、官方 `check_partner.mjs` 四站全 `OK`；不要把 trycloudflare 临时隧道当提交链接。 |
-| Repository | owner push 的公开仓库地址（含 `awp-workspace/` 目录）。公开仓 `D:\桌面\Open Agentic Web Challenge\OneLoad-public` 已备好：单提交 `dd6cb1e`、tag `v1.0`、713 文件、0 个私钥；推法：`git remote add origin https://github.com/<你>/<仓库名>.git` → `git push -u origin release:main` → `git push origin v1.0`。 |
+| Repository | https://github.com/guyuezheng33-ai/oneload （公开，含 `awp-workspace/` 目录，`main` 分支，4 个提交，0 个私钥；本地包 `OneLoad-public` 已推送至该 remote）。 |
 | Video | 2 分钟以内、本人讲解（not AI generated）、YouTube 公开、无第三方商标与版权音乐；分镜见下，agent 不代录、不代传。 |
 
 **两个在线入口的区别（描述里要讲清，避免评委混淆）**：主入口是四站 agentic-web 演示（跨 origin agent、consent 卡、跨站回执、`/proof.html`），纯静态、无后端；HF 镜像 <https://guyue001aaa-one-load.static.hf.space/> 是 Python desk 的 19 格数据可视化单页（`cells.json` 由脚本导出），只作补充，不是主入口。
@@ -51,43 +51,24 @@
 5. 逐站 `curl https://<origin>/agent-manifest.json`：200 且 `allowed_peers` 恰为另外三个 https origin；再开 `https://<desk-origin>/proof.html` 确认 B8 证据页与四站外层回执表正常。
 6. 浏览器 agent 对话用 BYOK（Settings 填 OpenRouter / Google AI Studio / Groq key）；默认 `llm_router` 是 `https://api.otari.ai/api/v1` 且 `mock:false`，免 key 是否在评委浏览器可用未证实，公网演示要么配公开演示网关 key（**勿把私钥写进公开仓**），要么明确标注 BYOK。
 
-## 演示分镜（约 115 秒，硬上限 120 秒；浏览器内真实运行，本人英文讲解）
+## 演示分镜（2026-12-16 起：agent 优先，8 个镜头，约 2:00；本人英文讲解）
 
-> **逐镜照录版**（每镜逐字英文字幕、屏幕应显示的真实数字、点击步骤、验收点、启动命令、翻车处理）是 owner 本机维护的录制清单（仓库外），不进提交包。下表是提交文案用的精简权威版；数字以 2026-12-09 当前代码复算为准（静态站 `judge.js` 离线复算 + Python `/v1/matrix` 实测）。
->
-> 主画面是评委公网可点的**英文静态 agentic 站**（`awp-workspace/awp/deploy/public/quote-desk/`，纯静态、无后端）；Python 中文内核只做短证据镜头（终端为主）。**不要录当前页面不存在的交互**（顶部「订/在库/交」切换、改数量行尾浮价、在库三托标红、交段签/砍合计联动——当前实现没有这些），也**不要说「四站 sha 相同 / 四次独立估计」**（准确口径见下方 TI 段）。
+> 采集脚本是 `awp-workspace/awp/tools/film.mjs`，字幕与混音是 `tools/film_assemble.mjs`，录音清单和完整步骤在 `_video/YOUTUBE.md`。旧版 13 镜头的成片（`_video/oneload-demo.mp4`，合成引导音）不要上传。下表的时间来自 2026-12-16 本地四站的干跑（无 key，共 119.1 秒）；带 key 的真实采集里，ask 和 consent 两镜会更长。
 
-| 时间 | 画面（真实页面 / 操作） | 逐字英文字幕要点（=旁白，完整稿见逐镜表） |
-|---|---|---|
-| 00:00–00:07 | 静态站首屏 `One Load Quote Desk` + 五报价表，顶部阶段条高亮「订 order」 | "A food price expires. An expired price should not get the same quoting window. This is One Load — a buyer's desk that settles supplier quotes against one public retail band, right in the browser." |
-| 00:07–00:15 | `Desk board · Tomato · 12 months to 2026-11` 五报价 + 表下真实带 note（1.15–1.89、median 1.55、836 obs、76.7% walk-forward 覆盖） | 最便宜的 1.38 缺成本行与产地证，不能直接判 |
-| 00:15–00:24 | 点 `Settle Q-115` → 红色 **INCOMPLETE**：缺 cold-chain surcharge + origin certificate，不进带比较，无 Lock 按钮 | 最便宜的报价先出局：有洞的价格不是便宜，是不可判 |
-| 00:24–00:35 | `Settle Q-114` → 绿色 **PASS**：`landed 1.95 · unit 1.45 · flip 23.3% · desk v2`，三条 checks（definition/season/band）+ Sources + `Lock Q-114 — irreversible` | 成本齐全、unit 1.45 在带内、距上沿 23.3% 翻转空间；landed 1.95 = 1.45+0.35+0.15 |
-| 00:35–00:45 | `Settle Q-116` FAIL `unit 1.95 = +3.2% above`；`Q-117` PASS `unit 1.62`；`Q-118` PASS `unit 1.58` | 带讲产品不讲配送，故用 unit 对带、landed 另算给 ceiling/锁单；贴边与超带都可见 |
-| 00:45–00:56 | 设私有 ceiling `2.5`（状态行：仅本页、不进工具/模型/伙伴站）→ `Lock Q-114` → 原生确认框 `Lock this price?`（Landed 1.95 / Verdict PASS）→ `Lock the price` → `O-001 · locked purchase intent` | 私有上限不离开本页；仅 PASS 可锁、不可逆、带 desk 版本戳；锁的是购买意向不是付款 |
-| 00:56–01:10 | 底部 `Ask the Quote Desk`（BYOK）发官方示例 "Settle Q-114 and Q-116, compare the two receipts, and lock the cheaper one that passes."；可见 `get_desk_state`/`settle_quote`/`lock_order` 工具调用与回执 | agent 调用的是与按钮同一套页面动作，无独立后端 |
-| 01:10–01:21 | 跨站质询三个供应商 origin（9202–9204 / 公网三域名），每个跨 origin 请求弹独立 consent 卡，允许后才读取 | 跨站逐站授权；私有 ceiling 永不离开本页 |
-| 01:21–01:31 | `/proof.html`：one desk receipt `rc_qd_99d28d94c4cb62` + 四站各自外层签名 + GreenBank/SouthBay 独立 JS 复算 `matches_desk:true`（19/19 带、494/494 判价） | 同一内核回执（传输/签名确定性）+ 各站独立外层签名 + 跨语言复算 |
-| 01:31–01:40 | 终端真实输出：`node tools/verify_deploy.mjs` → ALL CHECKS PASSED；`band_parity.mjs` 19/19；`verdict_parity.mjs` 494/494 | 干净克隆可复现，视频每个数字都能重跑 |
-| 01:40–01:49 | 公网四站真实 https 域名 + 手机视口（**P0-1 部署后补录**，不得用 127.0.0.1/占位域名冒充） | 纯静态四 origin、无服务器、桌面与手机均可点 |
-| 01:49–01:56 | 收尾卡：公网主站 URL + GitHub 仓库 + Devpost 项目页，末帧停留 ≥2 秒 | 邀请评委自行 Settle、Lock、复现 |
+| 时间（干跑） | 镜头 | 画面（真实页面 / 操作） | 旁白（逐字，与字幕一致） |
+|---|---|---|---|
+| 0:00–0:12 | `open` | desk 首屏："A food price expires."，鼠标停在 Ask the desk | A food price expires. The data behind a quote gets older every day, and a buyer should know how old. |
+| 0:12–0:39 | `ask` | 点 Ask the desk → 输入问句 → agent 调页面自己的结算动作，Q-115 为 INCOMPLETE | I ask the desk's agent about the cheapest quote. It runs the same code as the buttons: no cold-chain line, no certificate, so it can't be compared at all. |
+| 0:39–0:59 | `consent` | SouthBay Fresh 的 consent 卡 → Allow → SouthBay 的 agent 按它公布的条款回答，desk 记为供应商说法 | Before it contacts SouthBay Fresh, on SouthBay's own site, it asks me. SouthBay answers from its own published quote, and the desk keeps that as a claim next to its record. |
+| 0:59–1:19 | `evidence` | Q-114 PASS 收据上的 Price evidence 行（38 天，aging）→ 回放 7 / 38 / 68 天 | Q-114 passes, and the receipt says how old the price data is. At seven days the band is tight. At sixty-eight it is twice as wide, and a PASS on it can no longer be locked. |
+| 1:19–1:31 | `lock` | Lock Q-114 → 页面自己的 "Lock this price?" → Lock the price → O-001 | Locking is the one step that can't be undone, so the browser asks me, not the model. |
+| 1:31–1:41 | `others` | 助手区的 "Other sites can ask too"（check_quote 共享给所有站）→ 架构页的可复用验证器 | Other agent sites can ask this desk the same question. It shares a read-only price check. |
+| 1:41–1:52 | `record` | 每日记录 → 三家供应商会签 → DigiCert 令牌页 | Every day the desk seals its prices, three supplier sites countersign them, and DigiCert timestamps the file. |
+| 1:52–1:59 | `address` | 地址卡（film_assemble 叠加 `_video/endcard.png`） | One Load. Try it at the address on screen. |
 
-**前置依赖（诚实标注，决定哪些镜头现在能录）**：S1–S6 与 S9–S10 现在本地即可录（`cd awp-workspace/awp; npm run site:a` 起 9201；终端命令见下与 README）；S7–S8 需 BYOK key（Google AI Studio / Groq / OpenRouter 免费 key）+ 四站同跑（仓库根 `node scripts/demo.mjs`，9300+9201–9204）；S11–S12 必须先完成 P0-1 四个公网静态站部署（SOP 见上）。agent 对话与 consent 若本地环境跑不通，**不得用动画/录屏伪造**，留到公网部署后用真实环境补录。
+**怎么录**：在一个 PowerShell 窗口里设 `$env:ONELOAD_FILM_KEY`（OpenRouter key，免费模型即可；脚本只从环境变量读，不打字、不打印，设置面板全程收起、不入镜），在 `awp-workspace/awp` 下运行 `node tools/film.mjs --capture-only`（加 `--local` 先在本地四站彩排），控制台在 ask 镜里必须出现 `consent card on screen`；然后在仓库根运行 `node _video\build_frames30.mjs`，按 `_video/YOUTUBE.md` 的清单录 8 段 WAV 放进 `_video\vo\`，最后 `node tools/film_assemble.mjs`。没有这 8 段里的任何一段时，film_assemble 会拒绝运行，所以旧的合成引导音不可能混进新片。
 
-**与已录版本的差异（如实标注）**：已录的那版视频里，回执卡还没有效期行、没有账本面板、也没有自填报价表单。之后页面加了这四件（48 小时窗口、`/ledger.html` 链校验、一键生成供应商文案、自己填一笔），所以**观众看完视频点开站点会多看到这些东西**——描述与 README 都写了，视频里没演。若重录，在 S4 之后插一个 10 秒镜头即可：`PASS` 回执上的 `Current · 47 h left` → `Put your own number in` 填 1.45/0.35/0.15 → 得到 `Y-001` 的 PASS 回执 → 打开 `/ledger.html` 拖入导出的 JSON → `Chain intact`，再改一个价格 → `Chain broken at entry 1`。不重录也不影响提交，只是这段卖点只出现在文字里。
-
-**2026-12-12 之后新增的四个页面（视频里没有）**：第一个请评委先点 `/tour.html`——六步、每步写清「点哪里 / 看到哪句原文 / 证明了什么 / 不证明什么」，五张图都是本机真机截图（回执窗口、账本 `Chain broken at entry 1`、见证表、删尾后的三行报错、锚点令牌），页首直接给痛点数字与菲律宾 PhilGEPS 的价格有效期出处；它是视频的替代阅读路径，评委不装环境也能一次看懂全部主张。`/almanac.html` 是每日年鉴页——台子每天把当天 19 格 + 当班看板那条带 + 买家账本指纹封成一个签名文件，接到前一天；页面在浏览器里重算哈希链、验 Ed25519，并**跨 origin 取回三家供应商签的「我看见的 head」**，逐日比对。它是「数字可复现、日期不可复现」这句话的唯一实物，也是最容易被评委当场验证的一段（`node tools/almanac.mjs --verify`、`node tools/witness.mjs --verify`）。第三个是页面上的**见证表**：`same head, same entries` ×3，删掉一天就变成 `this chain no longer has that day` ×3。第四个是 /anchor.html——整个站点的签名都是台子自己的钥，所以每天那份封印另外交给 DigiCert 做一次 RFC 3161 时间戳：令牌覆盖当天文件的确切 sha256（`sha256:BzS-x9wUpEpcX9bY…`），带着签发时间、序列号与策略 OID，根证书随包发布（`almanac/tsa/digicert-trusted-root-g4.pem`），一条 `openssl ts -verify` 就出 `Verification: OK`。它不证明数字对，只证明「这串字节在那之前就存在」，是全场唯一一份不由台子签的文件。视频里没有它们，描述里必须点名——否则评委点进站点会看到视频没解释的页面。
-
-**补录分镜（12 秒，接在结尾前，可选但优先级最高）**
-
-| 秒 | 画面（真实的公网站点） | 旁白 |
-| --- | --- | --- |
-| 0–3 | `/almanac.html` 首屏，`Chain intact · 1 day · head sha256:ICagQUA6s…` | Every number here can be recomputed by anyone. A date cannot. |
-| 3–6 | 同一页的 `Witnessed by the three suppliers` 表：三行 `valid · same head, same entries` | Three supplier origins sign the head they saw, on their own domains, with their own keys. |
-| 6–9 | 用本地副本删掉当天封印文件后刷新 → `Chain broken — 2026-12-12: file missing` + 三行 `this chain no longer has that day` + `3 witness problem(s)` | Delete a day, and the page names it — from a copy this desk does not control. |
-| 9–12 | 终端 `node tools/seal_daily.mjs` 输出 seal → verify → witness → build → upload | Sealing is one command, and it will not upload a chain that does not verify. |
-
-字幕与画面同屏：第 2 秒的 `sha256:ICagQUA6s…`、第 5 秒的三行 `same head, same entries`、第 8 秒的 `no longer has that day` 都必须在画面里真实出现（不要贴图），删尾那段必须是真删真刷新的结果（副本见 `PUBLIC_DEPLOY.md`，仓库内 `tests/witness.test.mjs` 覆盖同一规则）。
+**口径**：在本包的运行时下，SouthBay 的 agent 回答的是它公布的条款，不是实时调用 `get_supplier_quote`；旁白说的是 "answers from its own published quote"，与此一致。agent 对话必须是真实运行的结果，不得用动画或拼接冒充。前 30 秒的画面和旁白都不出现 audit、verification、gate、acceptance、trust、reliability。
 
 **TI 这一层的准确口径（视频/描述都按此说，不要说「四次独立估计」或「四站 sha 相同」）**：
 

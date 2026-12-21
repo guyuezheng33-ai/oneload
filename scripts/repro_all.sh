@@ -40,10 +40,10 @@ step "verify_deploy (every page, link, number and verdict)"
 
 step "node --test (four origins, receipts, ledger, almanac, witness, seal lock, both corridors, red team)"
 (cd "$awp" && {
-  # All eleven suites, keys or no keys: the signing suites go through tools/site_key.mjs, which mints an
+  # All fourteen suites, keys or no keys: the signing suites go through tools/site_key.mjs, which mints an
   # ephemeral key when the deployed private key is absent. Skipping them here would quietly turn a clean
   # clone into 41 tests and a smaller claim than the one in README.
-  suites="tests/peers_consistency.test.mjs tests/ledger.test.mjs tests/own_quote.test.mjs tests/anchor.test.mjs tests/invariants.test.mjs tests/first_load.test.mjs tests/almanac.test.mjs tests/witness.test.mjs tests/seal_lock.test.mjs tests/corridor2.test.mjs tests/redteam.test.mjs"
+  suites="tests/peers_consistency.test.mjs tests/ledger.test.mjs tests/own_quote.test.mjs tests/anchor.test.mjs tests/invariants.test.mjs tests/first_load.test.mjs tests/almanac.test.mjs tests/witness.test.mjs tests/seal_lock.test.mjs tests/corridor2.test.mjs tests/redteam.test.mjs tests/suppliers_match_desk.test.mjs tests/evidence_age.test.mjs tests/bridge_shares.test.mjs"
   # shellcheck disable=SC2086
   node --test $suites
 })

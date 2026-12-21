@@ -9,7 +9,7 @@
   "dependencies": {},
   "devDependencies": {},
   "scripts": {
-    "test": "node --test tests/peers_consistency.test.mjs tests/ledger.test.mjs tests/own_quote.test.mjs tests/almanac.test.mjs tests/witness.test.mjs tests/anchor.test.mjs tests/seal_lock.test.mjs tests/first_load.test.mjs",
+    "test": "node --test tests/peers_consistency.test.mjs tests/suppliers_match_desk.test.mjs tests/evidence_age.test.mjs tests/bridge_shares.test.mjs tests/ledger.test.mjs tests/own_quote.test.mjs tests/almanac.test.mjs tests/witness.test.mjs tests/anchor.test.mjs tests/seal_lock.test.mjs tests/first_load.test.mjs",
     "verify": "node tools/verify_deploy.mjs",
     "anchor": "node tools/stamp_day.mjs",
     "anchor:verify": "node tools/verify_anchors.mjs",

@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-16T19:06:04.796Z",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "router": "https://openrouter.ai/api/v1",
+  "desk": "https://guyue001aaa-oneload-desk.static.hf.space/",
+  "engineState": {
+    "hasEngine": true,
+    "keyPresent": true,
+    "keyLength": 73,
+    "mockLLM": false,
+    "router": "https://openrouter.ai/api/v1"
+  },
+  "sawTurn": true,
+  "consentAllowed": 1,
+  "traceEventCount": 111,
+  "sawSupplierQuoteTool": true,
+  "traceHasQ115And138": true,
+  "domHasQ115And138And030": true,
+  "domHasConsentCardAllowed": true,
+  "toolEventCount": 90
+}

@@ -23,9 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: browser-side suites (40 tests)
+      - name: browser-side suites (86 tests)
         run: npm test --prefix awp-workspace/awp
-      - name: static bundle checks (111 today; the tool prints its own count)
+      - name: static bundle checks (222 today; the tool prints its own count)
         run: node awp-workspace/awp/tools/verify_deploy.mjs
       - name: the dated record still verifies
         run: |

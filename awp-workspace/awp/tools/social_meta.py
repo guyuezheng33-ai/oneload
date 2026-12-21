@@ -27,14 +27,15 @@ BASES = {
 META = {
     ("quote-desk", "index.html"): (
         "One Load — the quote desk that says how old its price is",
-        "Settle a food supplier's quote against a public retail band: what the quote leaves out, how "
-        "old the evidence is, and how much slack a PASS leaves. Signed receipt, 48-hour window, and a "
-        "record three other origins countersign.",
+        "Settle a food supplier's quote against a public retail band: what the quote leaves out, which "
+        "months of public prices it is judged on, and how much slack a PASS leaves. A receipt with a "
+        "48-hour window, a ledger the buyer keeps, and a daily record three other origins countersign.",
     ),
     ("quote-desk", "tour.html"): (
         "One Load — the 60-second tour",
-        "Five clicks through the desk: settle a quote, read the receipt, break the ledger, check the "
-        "daily seal. Every step is the real product, with no install and no key.",
+        "Five steps through the desk: ask its agent, see how old the price data is, break your own "
+        "ledger, check the daily record, take the verifier. Every step is the real product, with "
+        "nothing to install.",
     ),
     ("quote-desk", "proof.html"): (
         "Protocol proof — One Load Quote Desk",
@@ -47,29 +48,32 @@ META = {
         "Crypto and no key, naming the first entry that no longer chains.",
     ),
     ("quote-desk", "almanac.html"): (
-        "One Load — the daily almanac",
-        "One page per UTC day: what the desk said, sealed and chained, witnessed by three other "
+        "One Load — the daily record",
+        "One page per UTC day: what the desk said, sealed and chained, countersigned by three other "
         "origins and timestamped by a third-party authority.",
     ),
     ("quote-desk", "anchor.html"): (
-        "One Load — the outside anchor",
+        "One Load — the outside timestamp",
         "The desk's daily seal, checked against a timestamp the desk cannot issue itself. If the chain "
         "were rewritten, this is the page that would disagree.",
     ),
     ("greenbank", "index.html"): (
         "GreenBank Supply — tomato quote",
-        "A supplier origin with its own key: the quote it publishes, the band it is checked against, "
-        "and its own signed receipt for every answer it gives.",
+        "GreenBank Supply's own site: the quote it publishes for the One Load desk, an assistant that "
+        "answers about it in the supplier's own terms, and a daily signed statement of the desk record "
+        "it saw.",
     ),
     ("southbay", "index.html"): (
-        "SouthBay Fresh — tomato quote",
-        "A supplier origin with its own key: the quote it publishes, the band it is checked against, "
-        "and its own signed receipt for every answer it gives.",
+        "SouthBay Fresh — tomato quotes",
+        "SouthBay Fresh's own site: the two quotes it publishes for the One Load desk, an assistant that "
+        "answers about them in the supplier's own terms, and a daily signed statement of the desk record "
+        "it saw.",
     ),
     ("eastport", "index.html"): (
-        "EastPort Produce — tomato quote",
-        "A supplier origin with its own key: the quote it publishes, the band it is checked against, "
-        "and its own signed receipt for every answer it gives.",
+        "EastPort Produce — tomato quotes",
+        "EastPort Produce's own site: the two quotes it publishes for the One Load desk, an assistant that "
+        "answers about them in the supplier's own terms, and a daily signed statement of the desk record "
+        "it saw.",
     ),
 }
 

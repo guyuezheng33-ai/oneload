@@ -38,9 +38,10 @@ const steps = [
   },
   {
     name: "every browser behaviour is under test",
-    prove: "peer consistency, ledger, typed quotes, almanac, witnesses, anchors",
+    prove: "peer consistency, suppliers match the desk, price evidence, shared reads, ledger, typed quotes, almanac, witnesses, anchors",
     run: () => spawnSync(process.execPath, ["--test",
-      "tests/peers_consistency.test.mjs", "tests/ledger.test.mjs", "tests/own_quote.test.mjs",
+      "tests/peers_consistency.test.mjs", "tests/suppliers_match_desk.test.mjs",
+      "tests/evidence_age.test.mjs", "tests/bridge_shares.test.mjs", "tests/ledger.test.mjs", "tests/own_quote.test.mjs",
       "tests/almanac.test.mjs", "tests/witness.test.mjs", "tests/anchor.test.mjs",
       "tests/invariants.test.mjs"], { cwd: AWP, encoding: "utf8" }),
     detail: (out) => {

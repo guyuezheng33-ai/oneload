@@ -115,6 +115,88 @@ const lapsedCheck = clocked.checkOrder({ quoteId: "Y-001" });
 ok(!lapsedCheck.ok && /lapsed/.test(String(lapsedCheck.reason)), "a lapsed receipt refuses to lock a price");
 ok(clocked.settleCustom({ unitPrice: "1.50", freight: "0.35", coldChain: "0.15", certificate: true }).receipt.receiptId === "R-002", "settling again issues a new receipt, not a rewritten one");
 
+// 2i) A food price expires, and so does the desk's own band. Every receipt says how old the band's
+// newest price was on the quote's date; stale evidence is shown, never locked; expired evidence is
+// declined. The rule comes from the engine's config through a generated file, and the page states
+// the same rule the code applies.
+console.log("\n===== price evidence (the engine's staleness rule on the desk's band) =====");
+{
+  const { checkEvidenceAge } = await import(new URL("./build_evidence_age.mjs", import.meta.url));
+  const { EVIDENCE } = await import(pathToFileURL(path.join(PUB, "quote-desk", "data", "evidence-age.js")).href);
+  const { addDays, evidenceRule } = await import(pathToFileURL(path.join(PUB, "quote-desk", "evidence-age.js")).href);
+  ok(checkEvidenceAge().ok, "data/evidence-age.js is generated from the engine's params.yaml and half_life.calibrated.yaml");
+  const band = Object.values(App.page.data.bands)[0];
+  const worked = Object.entries(expect).map(([qid]) => App.page.results[qid]).filter(Boolean);
+  ok(worked.length === 5 && worked.every((r) => r.evidence && r.evidence.quoteDate === band.asOf && r.evidence.contractual),
+    `the five worked quotes are dated ${band.asOf} and carry contract-grade evidence (${worked[0]?.evidence?.ageDays} days, ${worked[0]?.evidence?.tier})`);
+  const deskHtml = fs.readFileSync(path.join(PUB, "quote-desk", "index.html"), "utf8");
+  ok(deskHtml.includes(evidenceRule(EVIDENCE.tiers)), "the page states the same age rule the code applies");
+  ok(/id="evidence-panel"/.test(deskHtml) && /id="own-date"/.test(deskHtml), "the desk shows the age panel and dates a typed quote");
+  const day = (n) => `${addDays(band.asOfFreshest, n)}T09:00:00.000Z`;
+  const staleDay = EVIDENCE.tiers.aging_max + 1;
+  const aged = new deskMod.QuoteDeskPage(App.page.data, () => day(staleDay), null);
+  const typed = aged.settleCustom({ unitPrice: "1.50", freight: "0.35", coldChain: "0.15", certificate: true, quoteDate: day(staleDay).slice(0, 10) });
+  ok(typed.ok && typed.receipt.verdict === "PASS" && typed.receipt.evidence.exploratory, `a quote typed ${staleDay} days after the newest price keeps its PASS and is marked exploratory`);
+  const refusedLock = aged.checkOrder({ quoteId: typed.receipt.quoteId });
+  ok(!refusedLock.ok && refusedLock.field === "evidence", "an exploratory PASS is refused at lock time");
+  const lateDay = EVIDENCE.tiers.stale_max + 1;
+  const late = new deskMod.QuoteDeskPage(App.page.data, () => day(lateDay), null);
+  const declined = late.settleCustom({ unitPrice: "1.50", freight: "0.35", coldChain: "0.15", certificate: true, quoteDate: day(lateDay).slice(0, 10) });
+  ok(!declined.ok && declined.field === "quoteDate" && Object.keys(late.results).length === 0, `${lateDay} days after the newest price the desk declines to price, and writes nothing`);
+  const deskManifest = JSON.parse(fs.readFileSync(path.join(PUB, "quote-desk", "agent-manifest.json"), "utf8"));
+  const actionsSrc = fs.readFileSync(path.join(PUB, "quote-desk", "site-actions.js"), "utf8");
+  ok(deskManifest.actions.agentTools.includes("get_evidence_age") && /name: "get_evidence_age"/.test(actionsSrc),
+    "the assistant can ask how old the evidence is (get_evidence_age is registered and listed)");
+}
+
+// 2j) What each site's action bridge shares with other agent sites. A partner's agents get only
+// what its bridge shares (runtime/action-transport.js, serveActionBridge), so the bridge files
+// are part of the product: each supplier shares its quote read with the desk, and the desk
+// shares its price check with every site. A shared action must be a read, must be the page's
+// own definition, and must be in the site's agentTools, or a partner never sees it.
+console.log("\n===== shared reads (action bridges) =====");
+{
+  const deskLocal = "http://127.0.0.1:9201";
+  const collect = async (file) => {
+    const mod = await import(pathToFileURL(file).href);
+    const defs = [];
+    await mod.registerActions({ register: (d) => { defs.push(d); return d.name; } });
+    return defs;
+  };
+  for (const site of SITES) {
+    const main = JSON.parse(fs.readFileSync(path.join(PUB, site, "agent-manifest.json"), "utf8"));
+    const bridge = JSON.parse(fs.readFileSync(path.join(PUB, site, "bridge", "agent-manifest.json"), "utf8"));
+    const modulePath = path.join(PUB, site, "bridge", "bridge-actions.js");
+    const named = bridge.actions?.module === "./bridge-actions.js" && fs.existsSync(modulePath);
+    ok(named, `${site}: bridge/agent-manifest.json names bridge-actions.js, and the file ships`);
+    if (!named) continue;
+    const want = site === "quote-desk"
+      ? { name: "check_quote", callers: ["*"], who: "every site" }
+      : { name: "get_supplier_quote", callers: [deskLocal], who: "the desk only" };
+    const shared = await collect(modulePath);
+    const own = (await collect(path.join(PUB, site, "site-actions.js"))).find((d) => d.name === want.name);
+    const d = shared[0];
+    ok(shared.length === 1 && d.name === want.name && d.effect === "read" && d.availability === "bridge"
+      && JSON.stringify(d.callerOrigins) === JSON.stringify(want.callers),
+      `${site}: the bridge shares one read, ${want.name}, with ${want.who}`);
+    ok(Boolean(own) && own.description === d.description && JSON.stringify(own.inputSchema) === JSON.stringify(d.inputSchema)
+      && main.actions.agentTools.includes(want.name),
+      `${site}: it is the page's own ${want.name}, and agentTools lists it`);
+  }
+  const lotOf = (q) => ({ unitPrice: q.unitPrice, certificate: Boolean(q.certificate), quoteDate: Object.values(App.page.data.bands)[0].asOf,
+    ...(q.freight == null ? {} : { freight: q.freight }), ...(q.coldChain == null ? {} : { coldChain: q.coldChain }) });
+  const probe = new deskMod.QuoteDeskPage(App.page.data, () => "2026-12-16T09:00:00.000Z", null);
+  probe.setCeiling("9.87");
+  const before = JSON.stringify([probe.results, probe.seq, probe.version, probe.order]);
+  const verdicts = App.page.data.quotes.map((q) => probe.checkQuote(lotOf(q)).verdict);
+  ok(JSON.stringify(verdicts) === JSON.stringify(Object.values(expect)),
+    `check_quote on the five worked quotes' numbers gives the page's verdicts (${verdicts.join(" ")})`);
+  const checked = probe.checkQuote({ unitPrice: 1.5, freight: 0.35, coldChain: 0.15, certificate: true });
+  ok(JSON.stringify([probe.results, probe.seq, probe.version, probe.order]) === before && checked.issued === false
+    && !("receiptId" in checked) && !JSON.stringify(checked).includes("9.87"),
+    "a price check records nothing, issues no receipt, and never carries the buyer's ceiling");
+}
+
 // 2c) The almanac: every number on the desk is reproducible, so the dated record has to be the
 // thing that is not. These checks assert the record exists, chains, and describes the same
 // engine the desk is serving right now.
@@ -365,6 +447,20 @@ const challenge = (net.tools || []).find((t) => t.name === "challenge_agent");
 const wantTools = peers.map((p) => `${p.origin}/${p.network}`).sort();
 const gotTools = [...(challenge?.tools || [])].sort();
 ok(JSON.stringify(gotTools) === JSON.stringify(wantTools), "challenge_agent.tools match peers.js");
+
+// 3b) Each supplier publishes exactly the quotes the desk holds for it: the same IDs and figures in
+// the data its site action returns, on its page and in its assistant's instructions, and the desk
+// describes and routes it the same way. A judge who opens GreenBank from the desk must read the
+// Q-114 the desk just settled, not an older one.
+console.log("\n===== suppliers publish the desk's quotes =====");
+{
+  const { checkSuppliers } = await import(new URL("./supplier_consistency.mjs", import.meta.url));
+  const supplierResults = await checkSuppliers(PUB);
+  const supplierFailures = supplierResults.filter((result) => !result.pass);
+  for (const result of supplierFailures) ok(false, result.message);
+  ok(supplierFailures.length === 0,
+    `${supplierResults.length} supplier/desk quote checks agree (${supplierResults.length - supplierFailures.length} pass)`);
+}
 
 // 4) Shipped source is the clean local reference form: no dead tunnel / stale port.
 console.log("\n===== shipped-source origin hygiene =====");

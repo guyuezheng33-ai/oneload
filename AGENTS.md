@@ -43,7 +43,7 @@ Run from the **repository root** unless a command says otherwise.
 | Regenerate numbers | `awp-workspace/quote_desk_v2` | `python -m qd numbers` | `NUMBERS.md` changes only in the date line |
 | Schema — receipts | root | `python awp-workspace/awp/spec/check_schema.py` | `30/30` |
 | Schema — responses | root | `python awp-workspace/awp/spec/check_schema.py --responses` | `8/8` |
-| Node suite (all) | `awp-workspace/awp` | `npm test` | `# tests 48 / # pass 48` (peers 5, ledger 6, typed quotes 7, almanac 13, witnesses 9, anchors 6, seal lock 2) |
+| Node suite (all) | `awp-workspace/awp` | `npm test` | `# tests 86 / # pass 86` (eleven suite files: peers, suppliers-vs-desk, evidence age, bridge shares, ledger, typed quotes, almanac, witnesses, anchors, seal lock, first load) |
 | Almanac seal | `awp-workspace/awp` | `node tools/almanac.mjs --emit` | `sealed <today> seq N`; a second seal exits 2, a past day exits 3 |
 | Almanac verify | `awp-workspace/awp` | `node tools/almanac.mjs --verify` | `N day(s), head sha256:…, 0 problem(s)` |
 | Supplier witnesses | `awp-workspace/awp` | `node tools/witness.mjs --all` then `--verify` | 3 × `witnessed <date> seq N`; `every witness agrees with this chain` |
@@ -52,7 +52,7 @@ Run from the **repository root** unless a command says otherwise.
 | Sixty-second path | root | `node awp-workspace/awp/tools/judge_path.mjs` | six `PASS` lines, `READY in N s` |
 | Price movement | `awp-workspace/quote_desk_v2` | `python ../tools/impact_30d.py` | `19 cells, 385 moves`, `median |move| 5.4%`, `13.2%` over half a band |
 | Node peer contract | root | `node --test awp-workspace/awp/tests/peers_consistency.test.mjs` | `# tests 5 / # pass 5` |
-| Deploy bundle checks | root | `node awp-workspace/awp/tools/verify_deploy.mjs` | `ALL CHECKS PASSED`, prints its own count (147 on 2026-12-13), exit 0 |
+| Deploy bundle checks | root | `node awp-workspace/awp/tools/verify_deploy.mjs` | `ALL CHECKS PASSED`, prints its own count (222 on 2026-12-16), exit 0 |
 | Source peer consistency | `awp-workspace/awp` | `node tools/prepare_deploy.mjs --check` | `CHECK OK` |
 | Build static bundles | `awp-workspace/awp` | `node tools/prepare_deploy.mjs` | `DIST SELF-CHECK OK` → `deploy/dist/` |
 | One-click full demo | root | `node scripts/demo.mjs [--deep|--stop]` | `4/4 origins up`; `--deep` ends `B8 PASS` |

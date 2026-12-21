@@ -16,22 +16,18 @@ const ROOT = path.resolve(HERE, "..", "..", "..");
 const OUT = path.join(ROOT, "_video");
 const FFMPEG = path.join(ROOT, "_tools", "ffmpeg.exe");
 
-// One line per scene, written the way it is spoken: numbers as words, so the caption
-// does not disagree with the audio.
+// One line per scene of the agent-first storyboard (tools/film.mjs), written the way it is
+// spoken: numbers as words, so the caption does not disagree with the audio. The owner records
+// each line as _video/vo/<scene>.wav in their own voice; _video/YOUTUBE.md lists them.
 const SPOKEN = {
-  board: "A food price expires in forty eight hours. This is what a buyer answers with.",
-  incomplete: "Q one fifteen is the cheapest quote. And it has no cold chain line and no certificate, so it cannot be compared at all.",
-  pass: "Q one fourteen passes: one point four five, inside a band of one point one five to one point eight nine. The receipt prints the window, the rules it used, and the desk version.",
-  fail: "Q one sixteen is three point two percent over the top edge. Refused. The edge is the rule, not a suggestion.",
-  ledger: "Every settlement enters a hash chained ledger in the buyer's own browser. Export it, and anyone can verify it with no server.",
-  origins: "The same receipt came back from all four origins, each one signing it with its own key.",
-  tour: "Six clicks, and what each one proves. The shortest path through the product.",
-  week: "One week, five quotes: three clear, one that cannot be compared, one three percent over. On a twenty tonne truck, the gap is eight thousand dollars.",
-  notdo: "No model in the verdict. No filling in a supplier's missing costs. No price on stale evidence. And we withdrew our own first number.",
-  almanac: "Once a day the board is sealed, signed, and witnessed by the three supplier origins on their own domains.",
-  anchor: "One file a day goes to DigiCert: an RFC three one six one token anyone can check offline, without trusting us.",
-  mobile: "The same desk at three ninety by eight forty four. Same rule, same receipt, one thumb.",
-  close: "One Load. A price that expires, and a record that does not.",
+  open: "A food price expires. The data behind a quote gets older every day, and a buyer should know how old.",
+  ask: "I ask the desk's agent about the cheapest quote. It runs the same code as the buttons: no cold chain line, no certificate, so it can't be compared at all.",
+  consent: "Before it contacts SouthBay Fresh, on SouthBay's own site, it asks me. SouthBay's own agent calls the shared quote read on its own origin and answers from the returned lines; the published terms are a fallback only, and the desk keeps that answer next to its record.",
+  evidence: "Q one fourteen passes, and the receipt says how old the price data is. At seven days the band is tight. At sixty eight it is twice as wide, and a PASS on it can no longer be locked.",
+  lock: "Locking is the one step that can't be undone, so the browser asks me, not the model.",
+  others: "Other agent sites can ask this desk the same question. It shares a read only price check.",
+  record: "Every day the desk seals its prices, three supplier sites countersign them, and DigiCert timestamps the file.",
+  address: "One Load. Try it at the address on screen.",
 };
 
 const dur = (file) => {
@@ -105,26 +101,37 @@ const labels = [];
 const TITLE_END = 3400;
 const tail = scenes[scenes.length - 1];
 const END_START = Math.round(tail.end - 5200);
-const START = { board: TITLE_END + 150, close: END_START + 300 };
-// the click scenes need the receipt on screen before the line is spoken, so the narration
+const START = { open: TITLE_END + 150, address: END_START + 300 };
+// the click scenes need their result on screen before the line is spoken, so the narration
 // starts after the interaction instead of over the previous card
-const LEAD = { incomplete: 450, pass: 450, fail: 450, ledger: 200, origins: 300, tour: 600, week: 600, notdo: 300, almanac: 400, anchor: 400, mobile: 400 };
+const LEAD = { ask: 1200, consent: 600, evidence: 500, lock: 400, others: 400, record: 400 };
 // a quiet label in the left margin (the pages are centred, so this strip is empty on every
 // screen): it names the beat and the one number that beat is about
 const CALLOUT = {
-  board: ["QUOTE DESK · C1 / PHL", "ONE BAND, FIVE QUOTES"],
-  incomplete: ["Q-115", "CHEAPEST · INCOMPARABLE"],
-  pass: ["Q-114", "PASS · 1.45 IN BAND"],
-  fail: ["Q-116", "FAIL · 3.2% OVER BAND"],
-  ledger: ["LEDGER", "HASH-CHAINED, IN TAB"],
-  origins: ["AWP", "4 ORIGINS · 4 KEYS"],
-  tour: ["TOUR", "SIX CLICKS · NO INSTALL"],
-  week: ["ONE WEEK", "3 PASS · 1 REFUSED"],
-  notdo: ["BOUNDARIES", "FOUR REFUSALS"],
-  almanac: ["ALMANAC", "SEALED · 3 WITNESSES"],
-  anchor: ["ANCHOR", "RFC 3161 · OFFLINE"],
-  mobile: ["MOBILE", "390 × 844 · SAME RULE"],
+  open: ["QUOTE DESK · C1 / PHL", "ONE BAND, FIVE QUOTES"],
+  ask: ["Q-115", "CHEAPEST · INCOMPARABLE"],
+  consent: ["SOUTHBAY FRESH", "ASKED AFTER YOU AGREE"],
+  evidence: ["Q-114", "PASS · 38 DAYS · AGING"],
+  lock: ["LOCK", "CONFIRMED IN THE PAGE"],
+  others: ["CHECK_QUOTE", "SHARED WITH EVERY SITE"],
+  record: ["DAILY RECORD", "3 COUNTERSIGNATURES"],
 };
+
+// Only scenes with a voice clip get narration. A storyboard with no clip recorded yet is not a
+// cut: stop before anything is written, so an old guide track can never stand in for the voice.
+const voiced = scenes.filter((s) => SPOKEN[s.name] && fs.existsSync(path.join(OUT, "vo", s.name + ".wav")));
+if (!voiced.length) {
+  console.error(`no voice clip for this storyboard yet: record ${scenes.map((s) => `_video/vo/${s.name}.wav`).join(", ")} (lines in _video/YOUTUBE.md), then run this again.`);
+  process.exit(1);
+}
+// frames30.txt is built from frames.txt by _video/build_frames30.mjs. One older than frames.txt
+// belongs to an earlier capture, and would put the old picture under the new voice.
+const framesList = path.join(OUT, "frames.txt");
+const frames30 = path.join(OUT, "frames30.txt");
+const useFrames30 = fs.existsSync(frames30) && fs.statSync(frames30).mtimeMs >= fs.statSync(framesList).mtimeMs;
+if (fs.existsSync(frames30) && !useFrames30) {
+  console.log("frames30.txt is older than this capture's frames.txt; using frames.txt (run node _video/build_frames30.mjs for a constant 30 fps table)");
+}
 
 const report = [];
 scenes.forEach((s) => {
@@ -181,13 +188,13 @@ for (const s of scenes) {
 ass += `Dialogue: 0,${cc(0)},${cc(TITLE_END)},Fill,,0,0,0,,${fill}\n`;
 ass += `Dialogue: 1,${cc(150)},${cc(TITLE_END)},Kicker,,0,0,0,,OPEN AGENTIC WEB CHALLENGE · 2027 · QUOTE DESK SG\n`;
 ass += `Dialogue: 1,${cc(520)},${cc(TITLE_END)},Big,,0,0,0,,One Load\n`;
-ass += `Dialogue: 1,${cc(1500)},${cc(TITLE_END)},Mid,,0,0,0,,A food price expires. A receipt does not.\n`;
+ass += `Dialogue: 1,${cc(1500)},${cc(TITLE_END)},Mid,,0,0,0,,A food price expires. The desk says how old it is.\n`;
 
 fs.writeFileSync(path.join(OUT, "captions.ass"), ass, "utf8");
 console.table(report);
 
 const args = [
-  "-y", "-f", "concat", "-safe", "0", "-i", fs.existsSync(path.join(OUT, "frames30.txt")) ? "frames30.txt" : "frames.txt",
+  "-y", "-f", "concat", "-safe", "0", "-i", useFrames30 ? "frames30.txt" : "frames.txt",
   ...inputs,
   "-filter_complex", filters.join(";"),
   "-map", "[vout]", "-map", "[aout]",

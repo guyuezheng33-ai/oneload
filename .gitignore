@@ -49,6 +49,5 @@ _tools/
 # The public-release repository (clean history, separate git repo). Nested, not tracked here.
 OneLoad-public/
 
-# Malaysia PriceCatcher parquet extracts (36 MB): only tools/generalize_provider.py reads
-# them, to regenerate the 19 bands. Public data, not required by any cell or check.
-awp-workspace/quote_desk_v2/data/ext/
+# The conformance client's loopback identity is generated on first use, never committed.
+awp-workspace/awp/conformance/client-key.json

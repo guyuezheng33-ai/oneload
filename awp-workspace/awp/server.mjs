@@ -79,22 +79,33 @@ async function main() {
   mkdirSync(join(stateDir, "receipts"), { recursive: true });
 
   const manifest = JSON.parse(readFileSync(join(publicDir, ".well-known", "agent.json"), "utf8"));
-  const privatePem = readFileSync(join(siteDir, "keys", "private.pem"), "utf8");
   const check = verifyManifest(manifest);
   if (!check.ok) {
     console.error(`refusing to serve ${slug}: manifest does not verify (${check.reasons.join(",")})`);
     process.exit(2);
   }
+  // Each site publishes its public half and not its signing key: the four deployed origins sign
+  // with a key that lives outside this repository, and their peers pin that half. So a checkout
+  // without `sites/<site>/keys/private.pem` serves the pages and the read-only documents, and says
+  // which endpoints are off, instead of dying on a missing file.
+  const keyPath = join(siteDir, "keys", "private.pem");
+  const signed = existsSync(keyPath);
+  const privatePem = signed ? readFileSync(keyPath, "utf8") : null;
+  if (!signed) {
+    console.log(`site ${slug}: no site key in this checkout — serving pages and read-only documents only; /v1/invoke and /demo/settle answer 503. See README, "Run the four sites locally".`);
+  }
   manifest.__privatePem = privatePem;
 
   const peers = loadPeers(join(publicDir, ".well-known", "peers.json"));
-  const outbound = new Outbound({
-    agentId: config.agent_id,
-    origin: config.origin,
-    privatePem,
-    keyId: manifest.manifest_sig.key_id,
-    peers,
-  });
+  const outbound = signed
+    ? new Outbound({
+        agentId: config.agent_id,
+        origin: config.origin,
+        privatePem,
+        keyId: manifest.manifest_sig.key_id,
+        peers,
+      })
+    : null;
 
   const capabilities = [];
   for (const name of config.capabilities) {
@@ -119,16 +130,18 @@ async function main() {
   }
 
   const receipts = new Map();
-  const invoker = new Invoker({
-    site: { agentId: config.agent_id, origin: config.origin, slug, localEstimate: Boolean(config.local_estimate), localVerdict: Boolean(config.local_verdict) },
-    manifest,
-    peers,
-    capabilities,
-    nonces: new NonceStore(),
-    rate: new RateWindow(),
-    ledgerFile: join(stateDir, "ledger.jsonl"),
-    receipts,
-  });
+  const invoker = signed
+    ? new Invoker({
+        site: { agentId: config.agent_id, origin: config.origin, slug, localEstimate: Boolean(config.local_estimate), localVerdict: Boolean(config.local_verdict) },
+        manifest,
+        peers,
+        capabilities,
+        nonces: new NonceStore(),
+        rate: new RateWindow(),
+        ledgerFile: join(stateDir, "ledger.jsonl"),
+        receipts,
+      })
+    : null;
 
   const send = (req, res, status, body, extra = {}) => {
     const isText = typeof body === "string";
@@ -191,6 +204,15 @@ async function main() {
       return;
     }
     if (req.method === "POST" && path === "/v1/invoke") {
+      if (!invoker) {
+        send(req, res, 503, {
+          awp_version: "0.1",
+          status: 503,
+          code: "no_site_key",
+          detail: `this checkout has no sites/${slug}/keys/private.pem, so ${slug} cannot sign a receipt; the four deployed origins sign with keys the repository does not publish`,
+        });
+        return;
+      }
       let parsed;
       let raw;
       try {
@@ -221,6 +243,13 @@ async function main() {
     // The proof page's backend: this site calls itself over HTTP with its own key, so the answer
     // the visitor sees is an ordinary AWP receipt from the ordinary pipeline — not a shortcut.
     if (req.method === "POST" && path === "/demo/settle") {
+      if (!outbound) {
+        send(req, res, 503, {
+          code: "no_site_key",
+          detail: `this checkout has no sites/${slug}/keys/private.pem, so the desk cannot make its own signed call here; the captured evidence on /proof.html still verifies`,
+        });
+        return;
+      }
       if (!config.capabilities.includes("quote.chain")) { send(req, res, 404, { code: "capability_not_declared" }); return; }
       let parsed;
       try {
