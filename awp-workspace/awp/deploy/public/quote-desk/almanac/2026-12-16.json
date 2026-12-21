@@ -1,0 +1,361 @@
+{
+  "kind": "oneload.almanac.day",
+  "version": 1,
+  "date": "2026-12-16",
+  "seq": 5,
+  "prev": "sha256:J9fmgD6Qci7hWJUHqNuodMxgthNA1LiZrR-jWhp6cgk",
+  "cells_n": 19,
+  "cells": [
+    {
+      "id": "C1/ETH",
+      "commodity": "Tomato",
+      "country": "Ethiopia",
+      "low": 0.49,
+      "median": 0.68,
+      "high": 0.93,
+      "ci95": [
+        0.61,
+        0.74
+      ],
+      "n": 159,
+      "markets": 28,
+      "oos_pct": 76.7,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:5E0WHog_clFI-bQ1QjI1UyXWbbjS88GcN-z4qi4qXvM"
+    },
+    {
+      "id": "C1/IRQ",
+      "commodity": "Tomato",
+      "country": "Iraq",
+      "low": 0.49,
+      "median": 0.66,
+      "high": 0.77,
+      "ci95": [
+        0.66,
+        0.76
+      ],
+      "n": 181,
+      "markets": 18,
+      "oos_pct": 76.7,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:Cswe9Z4D7x8-2DtrK1XvdGmzlM8oTezPqzdG430khyQ"
+    },
+    {
+      "id": "C1/LBY",
+      "commodity": "Tomato",
+      "country": "Libya",
+      "low": 0.5,
+      "median": 1.05,
+      "high": 1.26,
+      "ci95": [
+        0.95,
+        1.1
+      ],
+      "n": 210,
+      "markets": 21,
+      "oos_pct": 76.7,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:s1jektjycyrscUhcudPFw7GJu5eqQBgDMP9kHBTMfgU"
+    },
+    {
+      "id": "C1/MWI",
+      "commodity": "Tomato",
+      "country": "Malawi",
+      "low": 0.35,
+      "median": 0.69,
+      "high": 1.38,
+      "ci95": [
+        0.69,
+        0.69
+      ],
+      "n": 799,
+      "markets": 97,
+      "oos_pct": 76.7,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:lq9fET8jWitluGYi3NwDaUSujNemzbMeILO3wrQzHL4"
+    },
+    {
+      "id": "C1/PHL",
+      "commodity": "Tomato",
+      "country": "Philippines",
+      "low": 1.27,
+      "median": 1.71,
+      "high": 2.09,
+      "ci95": [
+        1.59,
+        1.76
+      ],
+      "n": 836,
+      "markets": 76,
+      "oos_pct": 76.7,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:xrdYPdEa5XjXNhAgGjXQj_4bAALjiSxG8LwN0-vxQ3M"
+    },
+    {
+      "id": "C1/SYR",
+      "commodity": "Tomato",
+      "country": "Syria",
+      "low": 0.27,
+      "median": 0.34,
+      "high": 0.46,
+      "ci95": [
+        0.32,
+        0.35
+      ],
+      "n": 683,
+      "markets": 77,
+      "oos_pct": 76.7,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I"
+    },
+    {
+      "id": "C1/TJK",
+      "commodity": "Tomato",
+      "country": "Tajikistan",
+      "low": 0.49,
+      "median": 0.81,
+      "high": 1.5,
+      "ci95": [
+        0.63,
+        0.88
+      ],
+      "n": 150,
+      "markets": 15,
+      "oos_pct": 76.7,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:Yg36o1_QK7WUBu6u-WameDwEvUJVfQPG8IIGjT0Gjsg"
+    },
+    {
+      "id": "C2/ETH",
+      "commodity": "Rice",
+      "country": "Ethiopia",
+      "low": 0.79,
+      "median": 0.92,
+      "high": 1.12,
+      "ci95": [
+        0.86,
+        0.99
+      ],
+      "n": 307,
+      "markets": 43,
+      "oos_pct": 83.5,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:_KVCHzi-AGNoL21zABkEZxIXNjeLl6KWKhx5Y3K34j0"
+    },
+    {
+      "id": "C2/IRQ",
+      "commodity": "Rice",
+      "country": "Iraq",
+      "low": 1.32,
+      "median": 1.72,
+      "high": 2.1,
+      "ci95": [
+        1.53,
+        1.81
+      ],
+      "n": 180,
+      "markets": 18,
+      "oos_pct": 83.5,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:VsbpGuwO6ypY8qmdWV0Hh3QtZavttKDgRSux2-2lyuQ"
+    },
+    {
+      "id": "C2/LBY",
+      "commodity": "Rice",
+      "country": "Libya",
+      "low": 0.95,
+      "median": 1.17,
+      "high": 1.46,
+      "ci95": [
+        1.1,
+        1.26
+      ],
+      "n": 210,
+      "markets": 21,
+      "oos_pct": 83.5,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:YigeqMUszqWfsfGA1NEIAi7U5nLLvz7HdCeMal45SJ0"
+    },
+    {
+      "id": "C2/MWI",
+      "commodity": "Rice",
+      "country": "Malawi",
+      "low": 1.73,
+      "median": 1.96,
+      "high": 2.31,
+      "ci95": [
+        1.85,
+        2.02
+      ],
+      "n": 794,
+      "markets": 97,
+      "oos_pct": 83.5,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:cWOvAM1Gdw5wzPWCRyTYPAHYTz9nHFPy_6E3YC29Nx4"
+    },
+    {
+      "id": "C2/SYR",
+      "commodity": "Rice",
+      "country": "Syria",
+      "low": 0.96,
+      "median": 1.08,
+      "high": 1.22,
+      "ci95": [
+        1.06,
+        1.09
+      ],
+      "n": 683,
+      "markets": 77,
+      "oos_pct": 83.5,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:QAHIhPMLF8X2iVAR16f8Kb9K6ph4XDje_LOPvJPeW1o"
+    },
+    {
+      "id": "C2/TJK",
+      "commodity": "Rice",
+      "country": "Tajikistan",
+      "low": 1.3,
+      "median": 1.73,
+      "high": 2.32,
+      "ci95": [
+        1.45,
+        1.95
+      ],
+      "n": 150,
+      "markets": 15,
+      "oos_pct": 83.5,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:Eiqf6ecvLcCcY8RiYr_VPPuk_qiiLneytXqbWT7CjvQ"
+    },
+    {
+      "id": "C3/ETH",
+      "commodity": "Sugar",
+      "country": "Ethiopia",
+      "low": 0.81,
+      "median": 1.24,
+      "high": 1.56,
+      "ci95": [
+        0.92,
+        1.38
+      ],
+      "n": 139,
+      "markets": 16,
+      "oos_pct": 77.2,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:kIW49RYL6zk1CCb7LITQPG9WsDYWqSDtDkxYBluVpSI"
+    },
+    {
+      "id": "C3/IRQ",
+      "commodity": "Sugar",
+      "country": "Iraq",
+      "low": 0.76,
+      "median": 0.99,
+      "high": 1.15,
+      "ci95": [
+        0.95,
+        1.15
+      ],
+      "n": 181,
+      "markets": 18,
+      "oos_pct": 77.2,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:LEmNOZudLkhLTCEy2TLfeO3WRqi7321b6TCvGoNJ93k"
+    },
+    {
+      "id": "C3/LBY",
+      "commodity": "Sugar",
+      "country": "Libya",
+      "low": 0.6,
+      "median": 0.84,
+      "high": 1.19,
+      "ci95": [
+        0.79,
+        0.88
+      ],
+      "n": 210,
+      "markets": 21,
+      "oos_pct": 77.2,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:C4abn7Q6me6RAwVj3Ooj3ySGEtSZMNblflCPCjziGvs"
+    },
+    {
+      "id": "C3/MWI",
+      "commodity": "Sugar",
+      "country": "Malawi",
+      "low": 2.61,
+      "median": 2.86,
+      "high": 3.17,
+      "ci95": [
+        2.85,
+        2.86
+      ],
+      "n": 1072,
+      "markets": 97,
+      "oos_pct": 77.2,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:ILRum1G1Tp_2i5yhV8tFYeJYuC3TPr9DGn-IGRVQq70"
+    },
+    {
+      "id": "C3/SYR",
+      "commodity": "Sugar",
+      "country": "Syria",
+      "low": 0.7,
+      "median": 0.78,
+      "high": 0.89,
+      "ci95": [
+        0.77,
+        0.79
+      ],
+      "n": 683,
+      "markets": 77,
+      "oos_pct": 77.2,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:WTJkHj6sbwYLOk0P4Jbh0JMF12AN831E0_WdUW32ON4"
+    },
+    {
+      "id": "C3/TJK",
+      "commodity": "Sugar",
+      "country": "Tajikistan",
+      "low": 1.08,
+      "median": 1.18,
+      "high": 1.41,
+      "ci95": [
+        1.16,
+        1.33
+      ],
+      "n": 150,
+      "markets": 15,
+      "oos_pct": 77.2,
+      "as_of": "2026-11-22",
+      "snapshot": "sha256:wSs6aW3vqep0o4tN8P6RbLeYHisdtmNf3Obud8Eff9Y"
+    }
+  ],
+  "board": {
+    "id": "band-phl-11",
+    "low": 1.15,
+    "median": 1.55,
+    "high": 1.89,
+    "samples": 836,
+    "window": "2025-11-22 to 2026-11-22",
+    "coverage_pct": 76.7
+  },
+  "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+  "anchors": [],
+  "desk": "https://guyue001aaa-oneload-desk.static.hf.space",
+  "policy": {
+    "cadence": "one entry per UTC day, appended, never rewritten",
+    "gaps": "a missed day is not backfilled; the index keeps the gap, so the record can be shorter than the calendar but never longer",
+    "cells": "every cell the engine currently publishes, with its own sample size and out-of-sample coverage",
+    "anchors": "buyer-ledger fingerprints submitted to the desk, listed but not verified by the desk",
+    "backdating": "an entry's prev field is the previous day's hash; changing any past file breaks every later link",
+    "deletion": "a deleted tail cannot be detected from the remaining files; anchor the head elsewhere to catch it",
+    "signatures": "ed25519 with the desk key; verify with node tools/almanac.mjs --verify, offline"
+  },
+  "hash": "sha256:pzfs1WG8XnlU1rvyzjpRO4OkmIDFByYGrNS7I23bOq0",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "k-2026-e3f14b8e567d",
+    "public_key": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+    "sig": "zZyUfNjS63hc2s3Dma-WXuqQbxF5qh0nmT7acQEKHSx16142fY3HFCRymCaYTSSED3btakFq3L-i0Zf6p--CBw"
+  }
+}

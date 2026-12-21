@@ -37,6 +37,47 @@ export class SiteActions {
     });
 
     actions.register({
+      name: "get_evidence_age",
+      description:
+        "How old the price evidence behind the desk's band is on a date: the band's newest observation, its age in days, the tier (fresh, aging, stale or expired), how much the engine widens the band at that age, and the dates after which a PASS stops being contract-grade and the desk stops pricing. Reads only. The worked quotes are dated the day the band was published; a typed quote carries its own date.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          quoteDate: {
+            type: "string",
+            description: "The quote date as YYYY-MM-DD. Leave it out for today.",
+          },
+        },
+      },
+      execute: (args) => App.page.evidenceFor(args && args.quoteDate),
+    });
+
+    // The read other sites may call: bridge/bridge-actions.js shares this same definition with
+    // every origin, because it returns only what the public page computes for anyone who types
+    // the same numbers.
+    actions.register({
+      name: "check_quote",
+      description:
+        "Price-check a tomato quote that is not on the board, without settling it: the desk's own rule, band and evidence age, and no receipt. Give the unit price, and the freight, cold-chain surcharge and certificate only as the quote states them: a line the quote leaves out stays out, and the answer is INCOMPLETE. Returns the verdict (PASS, INCOMPLETE or FAIL), the landed price, the band and its sample, and how old the band's newest price is on the quote date, which defaults to today. Reads only; nothing is recorded and nothing can be locked from it.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["unitPrice"],
+        properties: {
+          unitPrice: { type: "number", description: "The quote's unit price in USD per kg: the number the band judges." },
+          freight: { type: "number", description: "Freight in USD per kg. Leave it out if the quote does not state it." },
+          coldChain: { type: "number", description: "The cold-chain surcharge in USD per kg, on its own line. Leave it out if the quote does not state it." },
+          certificate: { type: "boolean", description: "True only if the quote says an origin certificate is attached." },
+          quoteDate: { type: "string", format: "date", description: "The quote date as YYYY-MM-DD. Leave it out for today." },
+        },
+      },
+      execute: (args) => App.page.checkQuote(args),
+    });
+
+    actions.register({
       name: "lock_order",
       description:
         "Lock a settled price into a purchase intent. Only a PASS receipt can be locked, and the call carries the desk version it was decided on, so a changed desk is refused instead of locked silently. This writes an order and cannot be undone.",

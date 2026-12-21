@@ -5,7 +5,7 @@
       "name": "quote_desk",
       "front_man": "quote_desk",
       "hocon": "./quote_desk.network.json",
-      "description": "Settle a supplier quote before you order: find what the price leaves out, recompute it against a public price band, and issue a receipt that names its sources and its verdict.",
+      "description": "Settle a supplier quote before you order: find what the price leaves out, recompute it against a public price band, say how old that band's newest price is, and issue a receipt that names its sources and its verdict. Other agent sites may call its read-only price check, check_quote.",
       "tags": [
         "agentified-website",
         "quote-attestation",
@@ -17,7 +17,9 @@
         "Is 1.62 per kg for tomatoes a real price? Check it against the public band and tell me what the quote leaves out.",
         "Settle Q-114 and Q-116, compare the two receipts, and lock the cheaper one that passes.",
         "A supplier says the missing cold-chain fee is only 0.05. Can I lock the price now?",
-        "Show me the receipt for the price you locked, including every source it used."
+        "Show me the receipt for the price you locked, including every source it used.",
+        "How old is the price data behind this band, and could I still lock a price on it today?",
+        "Price-check 1.62 per kg with 0.30 freight and 0.15 cold chain, certificate attached, without settling it."
       ]
     }
   ],
@@ -79,6 +81,8 @@
     "agentTools": [
       "get_desk_state",
       "settle_quote",
+      "get_evidence_age",
+      "check_quote",
       "lock_order"
     ]
   }

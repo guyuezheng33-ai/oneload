@@ -320,4 +320,40 @@ if (typeof window !== "undefined") {
     // keyboard user who tabs to the chat does not have to find the button first.
     section.addEventListener("focusin", () => start(), { once: true });
   }
+
+  // The page's own key form. It saves the tab's setup the same way the runtime's settings
+  // panel does, then starts the chat, so a visitor who pastes a key never has to find the
+  // settings panel first. The key stays in this browser: it goes into sessionStorage and
+  // localStorage under runtime/byok.js's own names, never into a request to this host.
+  const form = document.querySelector("#assistant-byok");
+  const status = document.querySelector("#byok-status");
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const field = document.querySelector("#byok-key");
+      const choice = document.querySelector("#byok-router");
+      const key = field ? field.value.trim() : "";
+      const [router, model] = String(choice ? choice.value : "").split("|");
+      if (!key) {
+        if (status) status.textContent = "Paste your key first, or use Connect with OpenRouter in ⚙ AI model settings.";
+        if (field) field.focus();
+        return;
+      }
+      if (status) status.textContent = "Key saved in this browser. Loading the assistant…";
+      import("./runtime/byok.js")
+        .then((byok) => {
+          byok.upsertByokProfile({ key, router, model });
+          byok.saveTabByokSetup({ key, router, model });
+          return start();
+        })
+        .then(() => {
+          if (status) status.textContent = "Assistant ready. Ask it a question below; the key is used only for that request.";
+          const box = document.querySelector("#ns-input");
+          if (box) box.focus();
+        })
+        .catch(() => {
+          if (status) status.textContent = "The assistant's runtime did not load. Reload the page and try again; the settlement buttons above still work.";
+        });
+    });
+  }
 }

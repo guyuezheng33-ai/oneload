@@ -6,6 +6,8 @@
 import { App } from "./script.js";
 import { DeskLedger, supplierMessage } from "./ledger.js";
 import { hoursLeft, receiptState } from "./expiry.js";
+import { addDays, evidenceAge, evidenceRule } from "./evidence-age.js";
+import { EVIDENCE } from "./data/evidence-age.js";
 
 const page = App.page;
 const $ = (id) => document.getElementById(id);
@@ -29,6 +31,9 @@ const ownCold = $("own-cold");
 const ownCert = $("own-cert");
 const ownSettle = $("own-settle");
 const ownStatus = $("own-status");
+const ownDate = $("own-date");
+const evReplay = $("evidence-replay");
+const evResult = $("evidence-result");
 
 const storage = (() => {
   try { return window.localStorage; } catch { return null; }
@@ -56,6 +61,52 @@ function fmtShort(iso) {
 
 function nowIso() {
   try { return new Date().toISOString(); } catch { return "1970-01-01T00:00:00.000Z"; }
+}
+
+/** A calendar day: 15 Oct 2026. */
+function fmtDay(iso) {
+  const t = Date.parse(`${iso}T00:00:00Z`);
+  if (!Number.isFinite(t)) return String(iso ?? "");
+  const d = new Date(t);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+/** How old the band's newest price was on the quote's date, and what that allows. */
+function evidenceLine(r) {
+  const e = r.evidence;
+  if (!e) return "";
+  const head = `Price evidence: newest observation ${fmtDay(e.asOfFreshest)}, ${e.ageDays} days old on ${fmtDay(e.quoteDate)}`;
+  if (e.exploratory) {
+    return `<p class="evidence evidence-stale">${esc(head)} · <strong>stale</strong>. Exploratory: the desk shows where this quote sits, and does not lock a price on evidence this old.</p>`;
+  }
+  return `<p class="evidence evidence-${esc(e.tier)}">${esc(head)} · <strong>${esc(e.tier)}</strong>. `
+    + `Contract-grade until ${esc(fmtDay(e.contractUntil))}; exploratory after that; `
+    + `the desk stops pricing on this band after ${esc(fmtDay(e.pricedUntil))}.</p>`;
+}
+
+/** The replay: the same band at 7, 38 and 68 days, and today. */
+function renderEvidence(choice) {
+  if (!evResult) return;
+  const board = page.primaryBand();
+  if (!board || !board.band.asOfFreshest) return;
+  const band = board.band;
+  const today = nowIso().slice(0, 10);
+  const date = choice === "today" ? today : addDays(band.asOfFreshest, Number(choice));
+  const e = evidenceAge(band, date);
+  if (!e) {
+    evResult.textContent = "This band carries no fitted decay, so the desk states no age rule for it.";
+    return;
+  }
+  const when = choice === "today" ? `Today, ${fmtDay(date)}, the band is ${e.ageDays} days old` : `At ${e.ageDays} days (${fmtDay(date)})`;
+  const reach = e.tier === "expired" ? "Expired: the desk declines to price on it."
+    : e.exploratory ? "Stale: exploratory, settled but never locked."
+      : `${e.tier[0].toUpperCase()}${e.tier.slice(1)}: contract-grade, a PASS can be locked.`;
+  evResult.innerHTML = `${esc(when)}: the engine's model widens it ×${esc(e.widthInflation.toFixed(3))}, `
+    + `from ${esc(band.low)}–${esc(band.high)} to ${esc(e.bandAged.low.toFixed(2))}–${esc(e.bandAged.high.toFixed(2))} USD/kg. `
+    + `<strong>${esc(reach)}</strong>`;
+  if (evReplay) {
+    evReplay.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.age === String(choice))));
+  }
 }
 
 function verifyUrl() {
@@ -113,13 +164,14 @@ function renderReceipts() {
       }).join("");
       const sources = (r.sources || []).map((s) =>
         `<p class="source">· ${esc(s.label)}${s.url ? ` — <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">source</a>` : ""}</p>`).join("");
-      const lock = r.verdict === "PASS" && state === "current"
+      const lock = r.verdict === "PASS" && state === "current" && !(r.evidence && r.evidence.exploratory)
         ? `<button type="button" class="ghost lock-btn" data-quote="${esc(id)}" data-receipt="${esc(r.receiptId)}">Lock ${esc(id)} — irreversible</button>`
         : "";
       return `<article class="receipt" data-quote="${esc(id)}">
         <div class="receipt-head"><p class="receipt-id">${esc(r.receiptId)} · ${esc(r.quoteId)} · ${esc(r.supplier)}</p>${badge(r.verdict)}${state === "lapsed" ? '<span class="badge badge-lapsed">LAPSED</span>' : ""}</div>
-        <p class="receipt-numbers">landed <strong>${r.landed === null || r.landed === undefined ? "—" : esc(r.landed)}</strong> ${esc(r.currency || "USD")}/${esc(r.unit || "kg")} · unit ${esc(r.unitPrice)} · flip ${r.flipPct === null || r.flipPct === undefined ? "—" : esc(r.flipPct) + "%"} · desk v${esc(r.deskVersion)}</p>
+        <p class="receipt-numbers">landed <strong>${r.landed === null || r.landed === undefined ? "—" : esc(r.landed)}</strong> ${esc(r.currency || "USD")} ${esc(/^per /.test(r.unit || "") ? r.unit : `per ${r.unit || "kg"}`)} · unit ${esc(r.unitPrice)} · flip ${r.flipPct === null || r.flipPct === undefined ? "—" : esc(r.flipPct) + "%"} · desk v${esc(r.deskVersion)}</p>
         ${rangeSlack(r) ? `<p class="receipt-slack">${rangeSlack(r)}</p>` : ""}
+        ${evidenceLine(r)}
         <ul class="checks">${checks}</ul>
         <div class="sources"><p class="sources-title">Sources</p>${sources}</div>
         <p class="issued" title="${esc(r.issuedAt)}">issued ${esc(fmtUtc(r.issuedAt))}</p>
@@ -310,6 +362,110 @@ if (settleBar) {
     settleBar.appendChild(b);
   }
 }
+// A typed quote is dated today unless the visitor changes it. The judging window falls after the
+// band's pricing window, so "today" can be expired (the desk declines to price) or stale (an
+// exploratory receipt that cannot lock). The tier cut-offs are read from data/evidence-age.js via
+// evidenceAge(); nothing here hard-codes the 90-day threshold or invents the band's own date.
+const ownDateStatus = $("own-date-status");
+const ownDateToday = $("own-date-today");
+const ownPrimary = page.primaryBand();
+const ownBand = ownPrimary && ownPrimary.band;
+const todayIso = () => nowIso().slice(0, 10);
+const ownEvidence = (iso) => (ownBand && iso ? evidenceAge(ownBand, iso) : null);
+
+function ownDateMessage(iso) {
+  const e = ownEvidence(iso);
+  if (!e) return { text: "", warn: false };
+  const day = fmtDay(iso);
+  if (e.tier === "expired") {
+    return {
+      warn: true,
+      text: `On ${day} this band's newest price is ${e.ageDays} days old (newest observation ${fmtDay(ownBand.asOfFreshest)}), past the ${EVIDENCE.tiers.stale_max}-day pricing window: the desk declines to price a quote dated ${day}. Use the band's own date to replay the full path, including the lock.`,
+    };
+  }
+  if (e.tier === "stale") {
+    return {
+      warn: true,
+      text: `On ${day} this band's newest price is ${e.ageDays} days old: exploratory only — the desk shows where the quote sits, but a PASS cannot be locked. Use the band's own date to see the lock path.`,
+    };
+  }
+  return {
+    warn: false,
+    text: `On ${day} this band's newest price is ${e.ageDays} days old (${e.tier}): a PASS is contract-grade and can be locked.`,
+  };
+}
+
+function renderOwnDateStatus() {
+  if (!ownDateStatus || !ownDate) return;
+  const { text, warn } = ownDateMessage(ownDate.value || todayIso());
+  ownDateStatus.textContent = text;
+  ownDateStatus.classList.toggle("is-warn", warn);
+}
+
+if (ownDate) {
+  const todayEvidence = ownEvidence(todayIso());
+  // Default to the band's own date when today cannot reach the lock path (stale or expired);
+  // otherwise keep today as the default. The band date comes from the loaded band (band.asOf).
+  if (todayEvidence && !todayEvidence.contractual && ownBand && ownBand.asOf) {
+    ownDate.value = ownBand.asOf;
+    if (ownDateStatus) {
+      const todayWord = todayEvidence.tier === "expired"
+        ? "so the desk declines to price on it"
+        : "so the desk only gives an exploratory answer that cannot be locked";
+      ownDateStatus.textContent = `Today this band's newest price is ${todayEvidence.ageDays} days old, ${todayWord}. The date is set to ${fmtDay(ownBand.asOf)} — press Settle my quote to see the full path, including the lock.`;
+      ownDateStatus.classList.add("is-warn");
+    }
+  } else if (!ownDate.value) {
+    ownDate.value = todayIso();
+    renderOwnDateStatus();
+  } else {
+    renderOwnDateStatus();
+  }
+  ownDate.addEventListener("change", renderOwnDateStatus);
+  ownDate.addEventListener("input", renderOwnDateStatus);
+}
+// The band's own date (22 Nov 2026 for this band): the date on which a typed quote reaches a
+// lockable PASS. The value is read from the loaded band, not hard-coded.
+const ownDateBand = $("own-date-band");
+if (ownDateBand && ownDate) {
+  ownDateBand.addEventListener("click", () => {
+    ownDate.value = ownBand && ownBand.asOf ? ownBand.asOf : "2026-11-22";
+    ownDate.dispatchEvent(new Event("input", { bubbles: true }));
+    ownDate.dispatchEvent(new Event("change", { bubbles: true }));
+    ownDate.focus();
+  });
+}
+// Explicit "use today" entry: keeps the honest refusal / exploratory path reachable on purpose.
+if (ownDateToday && ownDate) {
+  ownDateToday.addEventListener("click", () => {
+    ownDate.value = todayIso();
+    ownDate.dispatchEvent(new Event("input", { bubbles: true }));
+    ownDate.dispatchEvent(new Event("change", { bubbles: true }));
+    ownDate.focus();
+  });
+}
+if (evReplay) {
+  const board = page.primaryBand();
+  if (board && board.band.asOfFreshest) {
+    const freshest = $("evidence-freshest");
+    const boardDate = $("evidence-board-date");
+    const rule = $("evidence-rule");
+    const boardEvidence = evidenceAge(board.band, board.band.asOf);
+    if (freshest) freshest.textContent = fmtDay(board.band.asOfFreshest);
+    if (boardDate && boardEvidence) boardDate.textContent = `${fmtDay(board.band.asOf)}, when it was ${boardEvidence.ageDays} days old`;
+    if (rule) rule.textContent = evidenceRule();
+  }
+  for (const choice of ["7", "38", "68", "today"]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ghost";
+    b.dataset.age = choice;
+    b.textContent = choice === "today" ? "Today" : `${choice} days`;
+    b.addEventListener("click", () => renderEvidence(choice));
+    evReplay.appendChild(b);
+  }
+  renderEvidence("38");
+}
 if (ceilSet) ceilSet.addEventListener("click", () => {
   const r = page.setCeiling(ceilInput.value);
   if (r.ok && ceilInput) ceilInput.value = "";
@@ -328,6 +484,7 @@ if (ownSettle) ownSettle.addEventListener("click", async () => {
     freight: ownFreight ? ownFreight.value : "",
     coldChain: ownCold ? ownCold.value : "",
     certificate: Boolean(ownCert && ownCert.checked),
+    quoteDate: ownDate && ownDate.value ? ownDate.value : undefined,
   });
   if (!res.ok) {
     if (ownStatus) ownStatus.textContent = res.reason;
@@ -367,6 +524,14 @@ async function backfill() {
   }
   renderLedger();
 }
+
+// "Ask the desk" is the visitor asking for the assistant, so it presses the same start button
+// site.js wires up (which loads the runtime once); the link itself scrolls to the chat.
+const askDesk = $("ask-desk");
+if (askDesk) askDesk.addEventListener("click", () => {
+  const start = $("assistant-start");
+  if (start && !start.disabled) start.click();
+});
 
 renderCeiling();
 renderReceipts();

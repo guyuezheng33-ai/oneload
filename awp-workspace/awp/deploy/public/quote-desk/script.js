@@ -4,6 +4,8 @@ import { DESK } from "./data/quotes.js";
 import { CORRIDOR2 } from "./data/corridor2.js";
 import { judgeQuote } from "./judge.js";
 import { VALIDITY_HOURS, VALIDITY_POLICY, isLapsed, validUntil } from "./expiry.js";
+import { EVIDENCE } from "./data/evidence-age.js";
+import { evidenceAge, evidenceSentence, isIsoDate } from "./evidence-age.js";
 
 const round2 = (value) => Math.round(value * 100) / 100;
 const round1 = (value) => Math.round(value * 10) / 10;
@@ -155,10 +157,18 @@ export class QuoteDeskPage {
         verdict: receipt ? receipt.verdict : "UNSETTLED",
         receiptId: receipt ? receipt.receiptId : null,
         validUntil: receipt ? receipt.validUntil ?? null : null,
+        evidenceTier: receipt && receipt.evidence ? receipt.evidence.tier : null,
       };
     });
+    const board = this.primaryBand();
     return {
       asOf: this.data.asOf,
+      // How old the band's newest price is: on the date the worked quotes carry, and today.
+      evidence: board ? {
+        boardQuoteDate: board.band.asOf,
+        board: evidenceAge(board.band, board.band.asOf),
+        today: evidenceAge(board.band, String(this.clock()).slice(0, 10)),
+      } : null,
       item: this.data.item,
       month: this.data.month,
       currency: this.data.currency,
@@ -279,6 +289,41 @@ export class QuoteDeskPage {
     return this.data.quotes.map((quote) => quote.id);
   }
 
+  /** The band a typed quote is judged against: the first one on this desk. */
+  primaryBand() {
+    const id = Object.keys(this.data.bands || {})[0];
+    return id ? { id, band: this.data.bands[id] } : null;
+  }
+
+  /**
+   * How old the price evidence behind the desk's band is on a given date, and what that age
+   * allows. Reads only; nothing is written.
+   *
+   * :param quoteDate: YYYY-MM-DD; defaults to today.
+   * :return: {ok: true, band, evidence, sentence, boardQuoteDate} or {ok: false, reason, field}.
+   */
+  evidenceFor(quoteDate) {
+    const board = this.primaryBand();
+    if (!board) return { ok: false, reason: "No price band is loaded.", field: "band" };
+    const date = quoteDate || String(this.clock()).slice(0, 10);
+    if (!isIsoDate(date)) return { ok: false, reason: "Give the date as YYYY-MM-DD.", field: "quoteDate" };
+    const evidence = evidenceAge(board.band, date);
+    if (!evidence) {
+      return {
+        ok: false,
+        reason: "This band carries no fitted decay, so the desk states no age rule for it.",
+        field: "band",
+      };
+    }
+    return {
+      ok: true,
+      band: board.id,
+      evidence,
+      sentence: evidenceSentence(evidence),
+      boardQuoteDate: board.band.asOf,
+    };
+  }
+
   /**
    * Settle one quote: what it left out, whether its origin is in season, and where its
    * landed price sits against the public band. Returns a receipt, not a score.
@@ -329,6 +374,34 @@ export class QuoteDeskPage {
     if (coldChain !== null && coldChain < 0) {
       return { ok: false, reason: "The cold-chain surcharge cannot be negative.", field: "coldChain" };
     }
+    // A typed quote may carry its own date; the page sends today's. Without one it is judged on
+    // the date the worked quotes carry, so older callers see no change.
+    let quoteDate = null;
+    if (input && input.quoteDate !== undefined && input.quoteDate !== null && input.quoteDate !== "") {
+      if (!isIsoDate(input.quoteDate)) {
+        return { ok: false, reason: "Enter the quote date as YYYY-MM-DD.", field: "quoteDate" };
+      }
+      quoteDate = input.quoteDate;
+      const evidence = evidenceAge(band, quoteDate);
+      if (evidence && evidence.ageDays < 0) {
+        return {
+          ok: false,
+          reason: `This band's newest price is from ${band.asOfFreshest}, after ${quoteDate}. `
+            + "A quote is judged only against prices that existed on its date.",
+          field: "quoteDate",
+        };
+      }
+      if (evidence && evidence.tier === "expired") {
+        return {
+          ok: false,
+          reason: `This band's newest price is from ${band.asOfFreshest}, ${evidence.ageDays} days before ${quoteDate}. `
+            + `After ${EVIDENCE.tiers.stale_max} days the desk declines to price on it: a food price expires, `
+            + "and that includes the desk's own. "
+            + `To replay it on a day the desk still priced this band, date it between ${band.asOfFreshest} and ${evidence.pricedUntil}.`,
+          field: "quoteDate",
+        };
+      }
+    }
     const used = Object.keys(this.results).filter((id) => id.startsWith("Y-")).length;
     const quote = {
       id: `Y-${String(used + 1).padStart(3, "0")}`,
@@ -340,8 +413,50 @@ export class QuoteDeskPage {
       coldChain,
       certificate: Boolean(input && input.certificate),
       leadDays: null,
+      quoteDate,
     };
     return this.record(quote, band);
+  }
+
+  /**
+   * Price-check a quote without settling it: the read another site's assistant may call
+   * through this desk's action bridge. It runs settleCustom on a scratch copy of this desk, so
+   * the rule, the band, the evidence age and every refusal are the page's own, while this
+   * desk's receipts, ledger, order and version stay as they are. No receipt is issued, nothing
+   * can be locked from the answer, and the buyer's ceiling is never read.
+   *
+   * :param input: {unitPrice, freight, coldChain, certificate, quoteDate}. A line the quote does
+   *   not state is left out and stays out. quoteDate defaults to today, not to the worked
+   *   quotes' date, because a check is about a price someone is holding now.
+   * :return: {ok: true, issued: false, verdict, landed, band, evidence, ...} or
+   *   {ok: false, reason, field}.
+   */
+  checkQuote(input) {
+    const args = input && typeof input === "object" ? input : {};
+    const scratch = new QuoteDeskPage(this.data, this.clock, null);
+    const res = scratch.settleCustom({ ...args, quoteDate: args.quoteDate || String(this.clock()).slice(0, 10) });
+    if (!res.ok) return res;
+    const r = res.receipt;
+    return {
+      ok: true,
+      issued: false,
+      verdict: r.verdict,
+      unitPrice: r.unitPrice,
+      landed: r.landed,
+      deltaPct: r.deltaPct,
+      flipPct: r.flipPct,
+      missing: r.missing,
+      checks: r.checks,
+      currency: r.currency,
+      unit: r.unit,
+      band: r.band,
+      quoteDate: r.quoteDate,
+      evidence: r.evidence,
+      evidenceNote: r.evidenceNote,
+      sources: r.sources,
+      note: "A price check, not a receipt: nothing was recorded on the desk and nothing can be locked from it. "
+        + "To keep a receipt, settle the quote on the desk's own page.",
+    };
   }
 
   /**
@@ -354,6 +469,9 @@ export class QuoteDeskPage {
    */
   record(quote, band) {
     const judged = judgeQuote(quote, band, this.data.month);
+    // The worked quotes are dated the day their band was published; a typed quote carries its own
+    // date. The verdict above does not depend on it. The evidence below says how far it reaches.
+    const evidence = evidenceAge(band, quote.quoteDate || band.asOf);
 
     this.seq += 1;
     this.version += 1;
@@ -406,6 +524,11 @@ export class QuoteDeskPage {
       // long. The window is the desk's stated policy, printed as policy, not sold as a finding.
       validUntil: validUntil(issuedAt, VALIDITY_HOURS),
       validity: { hours: VALIDITY_HOURS, policy: VALIDITY_POLICY },
+      // How old the band's newest price was on the quote's date, and what that allows. Null for a
+      // band without a fitted decay (the second corridor), which then behaves as before.
+      quoteDate: evidence ? evidence.quoteDate : null,
+      evidence,
+      evidenceNote: evidenceSentence(evidence),
       deskVersion: this.version,
       issuedAt,
     };
@@ -452,6 +575,18 @@ export class QuoteDeskPage {
         reason: `${receipt.receiptId} was current until ${receipt.validUntil} and has lapsed. `
           + `A lapsed receipt is a record of a past decision, not a price: settle ${args.quoteId} again and lock the new one.`,
         field: "receiptId",
+      };
+    }
+    // A PASS on stale evidence is shown, not signed off: the engine treats a band past the aging
+    // limit as exploratory, and the desk applies the same rule to its own band.
+    if (receipt.evidence && receipt.evidence.exploratory) {
+      return {
+        ok: false,
+        reason: `${receipt.receiptId} is exploratory: on ${receipt.evidence.quoteDate} the newest price in this band `
+          + `was ${receipt.evidence.ageDays} days old, past the ${EVIDENCE.tiers.aging_max}-day limit for a `
+          + "contract-grade answer. The desk settles it so you can see where it sits, and does not lock a price "
+          + "on evidence that old.",
+        field: "evidence",
       };
     }
     // The ceiling is enforced here, in the page's own rule. The refusal deliberately does not

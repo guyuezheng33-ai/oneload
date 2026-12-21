@@ -55,6 +55,6 @@ this project.
 ## The honest sample
 
 If no buyer is available before the deadline, `example-week.csv` is labelled an example everywhere
-it appears, and it is not evidence. The desk's public quotes Q-114…Q-118 are real desk output on
-real quotes; the pilot is the step after that, and it is the one step this repository cannot take
-on its own.
+it appears, and it is not evidence. The desk's public quotes Q-114…Q-118 are illustrative supplier
+quotes judged by the real desk against a band built from real public prices; the pilot is the step
+after that, and it is the one step this repository cannot take on its own.

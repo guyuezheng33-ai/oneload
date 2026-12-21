@@ -7,26 +7,33 @@
 // suppliers 9202-9204). For a public deploy, do not hand-edit these three files: run
 // `node tools/prepare_deploy.mjs` with deploy/origins.json, which rewrites every origin
 // in a copy under deploy/dist and self-checks the result.
+//
+// quoteId is the supplier's lead quote; quoteIds is every quote it has on this desk's board.
+// tools/supplier_consistency.mjs checks both against data/quotes.js and against what each
+// supplier publishes on its own origin.
 export const PEERS = [
   {
     network: "greenbank_supply",
     label: "GreenBank Supply",
     origin: "http://127.0.0.1:9202",
     quoteId: "Q-114",
-    role: "Honest quote: all three cost lines and a certificate.",
+    quoteIds: ["Q-114"],
+    role: "Q-114: all three cost lines and a certificate.",
   },
   {
     network: "southbay_fresh",
     label: "SouthBay Fresh",
     origin: "http://127.0.0.1:9203",
     quoteId: "Q-115",
-    role: "Cheapest unit price, no cold-chain line, no certificate.",
+    quoteIds: ["Q-115", "Q-117"],
+    role: "Q-115: cheapest unit price, no cold-chain line, no certificate. Q-117: every line itemised.",
   },
   {
     network: "eastport_produce",
     label: "EastPort Produce",
     origin: "http://127.0.0.1:9204",
-    quoteId: "Q-118",
-    role: "Complete quote whose unit price sits above the observed range.",
+    quoteId: "Q-116",
+    quoteIds: ["Q-116", "Q-118"],
+    role: "Q-116: the highest unit price on the board. Q-118: every line itemised.",
   },
 ];

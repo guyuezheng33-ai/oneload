@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One Load — Desk almanac</title>
+<title>One Load — the daily record</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
-<meta name="description" content="One page per UTC day: what the desk said, sealed and chained, witnessed by three other origins and timestamped by a third-party authority.">
+<meta name="description" content="One page per UTC day: what the desk said, sealed and chained, countersigned by three other origins and timestamped by a third-party authority.">
 <link rel="canonical" href="https://guyue001aaa-oneload-desk.static.hf.space/almanac.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="One Load">
-<meta property="og:title" content="One Load — the daily almanac">
-<meta property="og:description" content="One page per UTC day: what the desk said, sealed and chained, witnessed by three other origins and timestamped by a third-party authority.">
+<meta property="og:title" content="One Load — the daily record">
+<meta property="og:description" content="One page per UTC day: what the desk said, sealed and chained, countersigned by three other origins and timestamped by a third-party authority.">
 <meta property="og:url" content="https://guyue001aaa-oneload-desk.static.hf.space/almanac.html">
 <meta property="og:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="One Load — the daily almanac">
-<meta name="twitter:description" content="One page per UTC day: what the desk said, sealed and chained, witnessed by three other origins and timestamped by a third-party authority.">
+<meta name="twitter:title" content="One Load — the daily record">
+<meta name="twitter:description" content="One page per UTC day: what the desk said, sealed and chained, countersigned by three other origins and timestamped by a third-party authority.">
 <meta name="twitter:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
 </head>
 <body>
 <header class="masthead">
-  <p class="eyebrow">One Load · desk almanac · signed daily</p>
+  <p class="eyebrow">One Load · daily record · signed daily</p>
   <h1>What this desk said, day by day</h1>
   <p class="lede">
     Every number here can be recomputed from public data by anyone, so a number cannot be a
@@ -34,24 +34,24 @@
     <a href="index.html"><span>1</span>Back to the desk</a>
     <a href="ledger.html"><span>2</span>Check a ledger</a>
     <a href="proof.html"><span>3</span>Protocol proof</a>
-    <a href="anchor.html"><span>4</span>Outside anchor</a>
+    <a href="anchor.html"><span>4</span>Outside timestamp</a>
   </nav>
 </header>
 <main>
   <section class="panel">
     <h2>The chain</h2>
     <p class="note">This page fetches the entries from the same static origin and recomputes every hash in your browser: no endpoint, no key, no trust in the server beyond the bytes it sent.</p>
-    <p class="ledger-status" id="almanac-status">Reading the almanac…</p>
+    <p class="ledger-status" id="almanac-status">Reading the daily record…</p>
     <p class="note" id="almanac-continuity"></p>
     <div id="almanac-days"></div>
   </section>
 
   <section class="panel">
-    <h2>Witnessed by the three suppliers</h2>
+    <h2>Countersigned by the three suppliers</h2>
     <p class="note">A desk that stops publishing and deletes its last files leaves a chain that still verifies — the one hole this page cannot close from the inside. So each supplier origin fetches this desk's head once a day and signs what it saw, on its own domain, with its own key. Those statements are fetched here from the three supplier origins, cross-origin, and compared with the chain above.</p>
-    <div id="almanac-witness">Reading the witnesses…</div>
+    <div id="almanac-witness">Reading the countersignatures…</div>
     <ul class="claims">
-      <li><strong>What a witness proves:</strong> on that date, from another origin, the desk's head was this hash at entry <em>n</em>. A later rewrite of that day would contradict a document the desk cannot edit.</li>
+      <li><strong>What a countersignature proves:</strong> on that date, from another origin, the desk's head was this hash at entry <em>n</em>. A later rewrite of that day would contradict a document the desk cannot edit.</li>
       <li><strong>What it closes:</strong> a deleted tail. If a supplier saw day 41 and this page shows 30, the missing days are named here instead of being silently absent.</li>
       <li><strong>What it still does not prove:</strong> that the numbers are right, or that every supplier looks every day. A day witnessed by nobody is a day with no outside check, and the table says so.</li>
     </ul>
@@ -64,11 +64,11 @@
   </section>
 
   <section class="panel">
-    <h2>Anchors: a public date for a private record</h2>
+    <h2>A public date for a private record</h2>
     <p class="note">Your ledger stays in your browser and is never sent anywhere. What can be published is its fingerprint: export the ledger, copy the head line the desk offers, send it once. It appears in the next day's entry, so from then on the file you hold has a public date that neither you nor this desk can move.</p>
     <ul class="claims">
       <li><strong>What the desk checks:</strong> that the head you sent is 64 hex characters and that it appears once. It does not see your entries and cannot reconstruct them from the head.</li>
-      <li><strong>What an anchor proves:</strong> this ledger already existed, with this head, before that day's entry was sealed. It is the one part of a buyer's record that gets stronger with time.</li>
+      <li><strong>What the fingerprint proves:</strong> this ledger already existed, with this head, before that day's entry was sealed. It is the one part of a buyer's record that gets stronger with time.</li>
       <li><strong>What it does not prove:</strong> that the numbers inside are right. That claim is the receipt's, and it is checked against public data, not against this page.</li>
     </ul>
   </section>

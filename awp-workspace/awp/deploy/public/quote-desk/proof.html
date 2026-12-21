@@ -319,7 +319,8 @@ node scripts/demo.mjs --stop</pre>
     <ul>
       <li><strong>No model in the verdict.</strong> The rule that turns a quote into PASS, FAIL or
         INCOMPLETE is deterministic code with a published parameters hash (<code>quote_desk_v2</code>);
-        the same input returns the same receipt on all four origins. A language model can explain a
+        the same input returns the same desk receipt from all four protocol nodes, each of which signs
+        its own envelope. A language model can explain a
         verdict, never produce one.</li>
       <li><strong>We do not fill in a supplier's missing cost lines.</strong> A quote without a
         cold-chain surcharge or an origin certificate comes back INCOMPLETE with the missing field
