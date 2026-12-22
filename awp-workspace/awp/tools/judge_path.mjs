@@ -1,8 +1,10 @@
 // The sixty-second path, for someone who has the clone and not much time.
 //
 // Seven checks, in the order that fails fastest, each with the one number it proves. Nothing is
-// started, nothing is uploaded, no network is needed: if this prints "READY" the repository is
-// internally consistent on this machine and the claims in README.md are the ones it just proved.
+// started and nothing is uploaded: six checks run offline, and the MCP check recomputes verdicts
+// from the public desk's published judge.js, bands and quotes. If this prints "READY" the
+// repository is internally consistent on this machine and the claims in README.md are the ones it
+// just proved.
 //
 //   node awp-workspace/awp/tools/judge_path.mjs        # from the repository root
 //   node tools/judge_path.mjs                          # from awp-workspace/awp
@@ -91,7 +93,7 @@ const steps = [
 ];
 
 const started = Date.now();
-console.log("One Load — seven checks, no install, no network\n");
+console.log("One Load — seven checks, no install, no upload; six offline, one from the public desk's published bytes\n");
 let failed = 0;
 for (const [index, step] of steps.entries()) {
   const at = Date.now();

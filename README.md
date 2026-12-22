@@ -13,7 +13,7 @@ One Load is a buyer's quote desk for fresh produce. Four origins, four addresses
 
 **Try the agent:** on the desk press **Ask the desk**, then in ⚙ AI model settings choose **Connect with OpenRouter** (nothing to paste; free model, daily limit), and ask *"Settle Q-115. It is the cheapest quote, so ask SouthBay why the cold-chain line is missing."* No key: **Settle without a key** runs the same rule with no model.
 
-**Check it offline, one command:** `node awp-workspace/awp/tools/judge_path.mjs` — seven checks, ends in `READY`.
+**Check it, one command:** `node awp-workspace/awp/tools/judge_path.mjs` — seven checks, ends in `READY`; six run offline, and one recomputes verdicts from the public desk's published judge.js, bands and quotes.
 
 ## Evidence: the full path, and why it matters
 

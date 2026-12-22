@@ -207,5 +207,7 @@ challenge's own words: the desk's front agent owns no partner tools itself, and 
 ## Files kept in step by this deploy
 
 `README.md`, `README.zh.md`, `SUBMISSION.md` and `ADOPTION.md` point at these four origins. If the
-hosts ever change, change `deploy/origins.json`, rebuild, and update those four documents — the
-numbers themselves live in `awp-workspace/quote_desk_v2/NUMBERS.md` and do not move.
+hosts ever change, change `deploy/origins.json`, rebuild, and update those four documents. The
+shipped board band is the December phase of the 836-observation, 76-market C1/PHL sample; `NUMBERS.md`
+§2 records the engine cell before the fitted December/November 0.906 factor, and `NUMBERS.md` is
+generated from the engine and is not edited for this submission.

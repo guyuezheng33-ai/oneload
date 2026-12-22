@@ -1,0 +1,21 @@
+{
+  "kind": "oneload.almanac.witness",
+  "version": 1,
+  "witness": "https://guyue001aaa-oneload-greenbank.static.hf.space",
+  "network": "greenbank_supply",
+  "observed_on": "2026-12-22",
+  "desk": "https://guyue001aaa-oneload-desk.static.hf.space",
+  "day": {
+    "date": "2026-12-22",
+    "seq": 11,
+    "hash": "sha256:k3bS2A_7C72-3o8JxX0ySLN0iS6pIWQBeZUi20WNGbc",
+    "count": 11
+  },
+  "hash": "sha256:7zueOVvYTDj0jEFVV4l2n_D2CQeAe5As4eMQvUV91xw",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "k-2026-d7c0a1e19da0",
+    "public_key": "-ie1i7vwyNy8KbmmBhKGJo1cdUMCQpYsyNP_IU-llTc",
+    "sig": "9P1uX6BCw0I_Jexfm0wnIHLNu5caqN4lHM44xoepISo3DpJA0WCe6kdS_dx9b6SBjWPHNITFPoIAxGKgvjFhBA"
+  }
+}

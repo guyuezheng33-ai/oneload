@@ -208,12 +208,12 @@
 
   <section class="panel" id="ledger-panel">
     <h2>Your decision ledger</h2>
-    <p class="note">Every settlement is appended here, in this browser, and each entry hashes the one before it. The desk never sees this file. Export it when you want to hand your record to someone: <a href="ledger.html">the ledger check page</a> recomputes the chain with no server, no key and no trust in whoever sent it.</p>
+    <p class="note">Every settlement is appended here, in this browser, and each entry hashes the one before it. The desk never sees this file. Export it when you want to hand your record to someone: <a href="ledger.html">the ledger check page</a> recomputes the chain with no server, no key and no reliance on whoever sent it.</p>
     <div class="ledger-actions">
       <button type="button" class="ghost" id="ledger-export">Export the ledger (JSON)</button>
       <a class="ledger-link" href="ledger.html">Check an exported ledger →</a>
     </div>
-    <p class="ledger-status" id="ledger-status">Nothing to verify yet.</p>
+    <p class="ledger-status" id="ledger-status">Nothing settled yet.</p>
     <div id="ledger-box"></div>
   </section>
 
@@ -234,6 +234,7 @@
     <p>Try “Settle Q-115. It is the cheapest quote, so ask SouthBay why the cold-chain line is missing.”, then “Settle Q-114 and lock it.” The desk may question the three supplier sites, each behind its own consent card, and a lock always opens this page's own confirmation.</p>
     <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The buyer's private ceiling is enforced on this page only: it is never returned by a tool, sent to a model, or sent to a partner site.</p>
     <p class="assistant-note"><strong>No provider key yet?</strong> Paste your own key below, or open ⚙ AI model settings and choose <strong>Connect with OpenRouter</strong>: you sign in at OpenRouter and approve a key for this site, with nothing to copy; it runs a low-cost model that answers reliably, and the model list also offers free ones. Without any key, the settle buttons above use the same rule and no model.</p>
+    <p class="assistant-note"><strong>Give it a moment:</strong> a question that crosses to a supplier site waits on the AI provider's reply and on your consent on the card; that exchange usually takes about 10–30 seconds. If it does not come back, the recorded run in the tour shows the same step.</p>
     <form id="assistant-byok" class="assistant-byok" autocomplete="off">
       <label for="byok-key"><strong>Your own AI provider key</strong> — kept in this browser and sent only to the router you pick, never to this site's host.</label>
       <div class="byok-row">

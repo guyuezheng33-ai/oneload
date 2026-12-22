@@ -80,7 +80,7 @@ buyer's browser. Once a day the desk seals its prices, three supplier sites coun
 their own domains, and DigiCert timestamps the file (RFC 3161), checkable offline.
 
 Judge map for the four criteria (the full table is in Evidence below):
-- Technological implementation: four sites, four agents on four addresses, with the desk's agent calling a supplier's agent across origins and the supplier's agent executing the shared read on its own origin — see tour.html step 1 with the 2026-12-16 run screenshot, and run `node awp-workspace/awp/tools/judge_path.mjs` (77 browser-behaviour checks, 222 static bundle checks on the current tree, ends READY; the bundle count rises by one per shipped screenshot).
+- Technological implementation: four sites, four agents on four addresses, with the desk's agent calling a supplier's agent across origins and the supplier's agent executing the shared read on its own origin — see tour.html step 1 with the 2026-12-16 run screenshot, and run `node awp-workspace/awp/tools/judge_path.mjs` (77 browser-behaviour checks, 271 static bundle checks on the current tree, ends READY; the bundle count rises by one per shipped screenshot).
 - Design completeness: one buyer desk plus three supplier sites, a no-key recorded run, deterministic settle buttons, the typed-quote date picker and the same desk at 390x844 — see the first screen, tour.html and mobile.html.
 - Potential impact: 5.4% median monthly price move against a 48-hour window, and 8,000 USD between the cheapest passing and the refused load in one week — see the Impact section below and the desk's "How old is this band?" panel.
 - Idea quality: the deal is four agents on four addresses making one transaction, with the refusal rule (missing cost lines, stale evidence, consent before contact) enforced in code — see tour.html step 1 and "What we deliberately do not do" below.
@@ -112,8 +112,9 @@ not four separately computed answers.
 ### Accomplishments we're proud of
 
 ```
-The rule is identical in two languages: 19/19 bands, 494/494 verdicts. Seven checks run offline in
-under a minute (node awp-workspace/awp/tools/judge_path.mjs ends in READY). Delete one sealed day from
+The rule is identical in two languages: 19/19 bands, 494/494 verdicts. Seven checks end in
+READY in about 75 s on this machine (node awp-workspace/awp/tools/judge_path.mjs): six run offline,
+and one recomputes verdicts from the public desk's published judge.js, bands and quotes. Delete one sealed day from
 a copy, and three supplier domains report that the chain no longer has it. Twenty-four vectors in two
 markets let another team test its own implementation, and a red-team page publishes four attacks we
 ran on ourselves.
@@ -186,8 +187,8 @@ also offers free ones.
 
 No key needed to judge the product. The settlement buttons run the same site actions and the same
 refusals with no model at all, and the tour's first step is a recorded run of the live cross-site
-exchange with its raw trace. The challenge's Stage 1 script confirmed that the page itself runs the
-published network on a model when a key is present.
+exchange with its raw trace. With a visitor's own key, the page calls the published network through
+that provider; the keyless path runs the same published network by script.
 ```
 
 ### Keywords
@@ -349,16 +350,17 @@ quotes, and the value sits in the two that do not clear.
   board was a method artefact; the artefact file marks v1 `withdrawn`, and the page keeps the
   correction instead of the better-sounding number.
 
-## How to check it in 60 seconds
+## How to check it in about a minute
 
 ```
-node awp-workspace/awp/tools/judge_path.mjs      # seven checks, under a minute, ends in READY
+node awp-workspace/awp/tools/judge_path.mjs      # seven checks, ends READY; six offline, one from the public desk's published bytes
 ```
 
 One issued receipt verified offline; 30 receipts and 8 responses against the published JSON Schema;
 the browser-side suites; the static checks over the four shipped bundles; then the daily chain, the
 three witness statements and one outside timestamp token. Exit 0 only if every one passes. No
-network, no key, nothing started.
+key, nothing started; the MCP check recomputes verdicts from the public desk's published judge.js,
+bands and quotes.
 
 ## Judge map — the four criteria, and where the evidence is
 
