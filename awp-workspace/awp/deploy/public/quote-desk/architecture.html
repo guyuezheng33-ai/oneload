@@ -247,6 +247,15 @@ $ # change one field of the receipt, run it again
   <p>All four origins publish <code>/.well-known/ai-catalog.json</code> and <code>/.well-known/ard.json</code>
     — the two names an Agentic Resource Discovery consumer fetches — so an agent that lands on any one of
     the four can walk to the other three from that file, and to the rule, the quotes and the component.</p>
+
+  <p>And the page offers itself as a tool provider, not only as a document: where the browser has
+    WebMCP, this desk registers <code>get_desk_state</code>, <code>settle_quote</code>,
+    <code>check_quote</code> and <code>get_evidence_age</code> through
+    <code>document.modelContext.registerTool()</code>, so a browser agent settles a quote by calling the
+    page instead of reading it. <code>lock_order</code> is not in that list: the load is 20,000 kg, and the
+    lock stays on this page's button and its confirmation dialog, pressed by the person at the desk.
+    <code>check_quote</code> is exposed to the three supplier origins only, the same three the peer allowlist
+    names.</p>
   <div class="foot">
     <p>Next: <a href="tour.html">the 60-second tour</a> · <a href="proof.html">protocol proof, with the
       captured four-origin run</a> · <a href="almanac.html">daily seal chain</a> ·
