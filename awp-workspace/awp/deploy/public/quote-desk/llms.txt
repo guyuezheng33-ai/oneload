@@ -1,0 +1,43 @@
+# One Load — quote desk sg
+
+> A buyer's quote desk for fresh produce, built for the Open Agentic Web Challenge 2027
+> (Cognizant, with MIT Media Lab NANDA, Mozilla, UN ITU-T SG17, AWS, UT Austin, AI Commons).
+> One buyer's desk, three supplier agents on their own origins, five quotes on one board.
+> The buyer settles a quote against a published WFP price band and locks the load:
+> 20,000 kg, one landed price, two clicks. A lock is irreversible and confirmed by the
+> buyer in the page, not by the model.
+
+## What is on the board
+
+- Q-114 · GreenBank Supply · unit 1.45, freight 0.35, cold chain 0.15 → landed 1.95 · PASS · can be locked.
+- Q-115 · SouthBay Fresh · unit 1.38 · no cold-chain line, no origin certificate → INCOMPLETE · nothing to lock.
+- Q-116 · EastPort Produce · unit 1.95 → FAIL, 3.2% above the top edge of the band.
+- Q-117 · unit 1.62 · PASS. Q-118 · unit 1.58 · PASS.
+- Band: WFP VAM retail tomato prices (HDX, CC BY 4.0), 836 market-month observations,
+  1.15-1.89 USD/kg, month 11, 76.7% of held-out markets inside the same range.
+- Price age: the receipt states how old the band's newest observation was on the quote's date
+  (38 days for the five board quotes). Contract-grade up to 45 days, exploratory to 90, refused after.
+
+## Entry points
+
+- Desk: https://guyue001aaa-oneload-desk.static.hf.space/
+- 60-second path, buy first, no key: https://guyue001aaa-oneload-desk.static.hf.space/tour.html#step-buy
+- Agent network description: https://guyue001aaa-oneload-desk.static.hf.space/agent-manifest.json
+- Quotes and bands the pages read: /data/quotes.js, /data/bands.js
+- Source: https://github.com/guyuezheng33-ai/oneload
+- Reusable component (receipt format, witness format, 48-line verifier): /component/README.md
+- MCP server, five tools (list_quotes, settle_quote, get_band, verify_receipt, get_almanac_head):
+  https://github.com/guyuezheng33-ai/oneload/blob/main/mcp/oneload-mcp.mjs
+
+## The other three origins
+
+- https://guyue001aaa-oneload-greenbank.static.hf.space/
+- https://guyue001aaa-oneload-southbay.static.hf.space/
+- https://guyue001aaa-oneload-eastport.static.hf.space/
+
+The desk's allowed peers are exactly those three origins; each supplier site answers from the
+quote read it publishes on its own address, and the desk keeps that answer next to its own receipt.
+
+## One line to reproduce
+
+`node awp-workspace/awp/tools/judge_path.mjs` — seven checks, ends in READY, no key and no server.

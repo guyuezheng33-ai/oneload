@@ -224,6 +224,16 @@ $ # change one field of the receipt, run it again
       a statement about a moment, not a live quote — and saying so is cheaper than pretending otherwise.</p>
   </div>
 
+  <h2>The lock, in the vocabulary agent commerce already uses</h2>
+  <p>Agent commerce split into two halves in 2026: a <em>mandate</em> half that records what a buyer
+    allowed an agent to do (AP2's signed mandate, the agent-recognition half of Visa's Trusted Agent
+    Protocol, the checkout object in Google's UCP), and a <em>money</em> half that moves value
+    (x402, MPP). One Load ships the mandate half, scoped tight: the lock is a signed statement of what
+    the buyer allowed — one quote, one landed price, one band age, addressed by its receipt id
+    (<code>rc_…</code>) — and the desk asks the buyer to confirm it in the page, not the model. Any rail
+    that can read a JSON file can settle against that receipt; the desk never holds the buyer's money
+    and never needs to.</p>
+
   <div class="scope">
     <strong>What this page does not claim.</strong>
     <ul>
@@ -242,7 +252,8 @@ $ # change one field of the receipt, run it again
       <a href="corridor-2.html">the second corridor</a> ·
       <a href="red-team.html">four attacks, and what still fails</a> ·
       <a href="pilot/README.md">the pilot kit</a> ·
-      <a href="prior-art.html">what already exists, and what does not</a></p>
+      <a href="prior-art.html">what already exists, and what does not</a> ·
+      <a href="llms.txt">the same summary for an agent that reads text</a></p>
     <p>One Load Quote Desk · static, no install, no key · <a href="./">back to the desk</a></p>
   </div>
 </main>
