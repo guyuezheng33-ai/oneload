@@ -25,13 +25,13 @@ One Load
 ### Elevator pitch — 200 characters
 
 ```
-A food price expires. One Load is a buyer's desk plus three supplier agents: its agent asks a supplier's agent across domains, gives its own receipt, and refuses incomplete or stale quotes.
+A food price expires. One Load is a buyer's desk and three supplier agents: the desk asks across domains, refuses the cheaper quote that cannot ship, and locks the load when the price holds.
 ```
 
 ### Elevator pitch — the longer field, if there is one (76 words)
 
 ```
-A food price expires. One Load is one buyer's desk and three supplier sites, each with its own agent and address. The desk's agent asks a supplier's agent across domains; the supplier agent answers from its shared read and the desk issues its own receipt. Price age drives the refusal rule: missing cost lines are never compared, stale evidence never locks, and you confirm the lock yourself. Other agent sites can call its read-only price check.
+A food price expires. One Load is one buyer's desk and three supplier sites, each with its own agent and address. The desk asks the cheapest supplier's own agent across domains, and that answer does not survive: no cold-chain line, no certificate. It asks the next one, the price sits inside a measured band, and the desk locks 20,000 kg at 1.45 landed — you confirm the lock yourself. Missing cost lines are never compared and stale evidence never locks.
 ```
 
 ### Inspiration
@@ -75,7 +75,7 @@ Other agent sites can ask. The desk's action bridge shares one read, check_quote
 price check against this band and its age, with no receipt and no access to the buyer's private
 ceiling. Each supplier's bridge shares its quote with the desk.
 
-The record cannot be quietly taken back. Every settlement goes into a hash-chained ledger in the
+The record stays yours. Every settlement goes into a hash-chained ledger in the
 buyer's browser. Once a day the desk seals its prices, three supplier sites countersign the record on
 their own domains, and DigiCert timestamps the file (RFC 3161), checkable offline.
 

@@ -60,8 +60,8 @@
 </style>
 <p class="ol-k">One Load · v2</p>
 <p class="ol-claim">A food price expires.</p>
-<p class="ol-en">One Load is one buyer's desk and three supplier sites, each with its own agent and address: the desk's agent asks a supplier's agent across domains, and the supplier answers from the shared read on its own origin; the desk issues its own receipt.</p>
-<p class="ol-sub">That is why the deal needs a refusal rule: a stale price cannot lock, and a quote missing a cost line or certificate is never compared.</p>
+<p class="ol-en">One Load is one buyer's desk and three supplier sites, each with its own agent and address. The desk asks a supplier's agent across domains; the supplier answers from its own read; the desk prices that answer against a measured band and decides. Q-115 asks the lowest price on the board, 1.38, and is refused: no cold-chain line, no certificate. Q-114 asks 1.45 landed, prices inside the band, and the desk locks the load — 20,000 kg, in the ship window the supplier states.</p>
+<p class="ol-sub">A quote missing a cost line is never compared, and a band too old to stand behind cannot lock a price. That refusal is why the lock is worth anything: the load goes to the quote that can actually ship.</p>
 <ol class="ol-stages"><li class="ol-1">Order</li><li class="ol-2">Stock</li><li class="ol-3">Ship</li></ol>
 <p class="ol-line">Each supplier's agent runs the shared quote read on its own origin; published terms are a fallback only.</p>
 </section>
@@ -69,10 +69,10 @@
   <div class="hero-text">
   <p class="eyebrow">Quote Desk SG · buyer's desk</p>
   <h1>One Load Quote Desk</h1>
-  <p class="lede" style="margin-bottom:2px"><strong>What this is:</strong> one buyer's desk and three supplier sites — GreenBank, SouthBay, EastPort — each with its own agent and address. The desk's agent asks a supplier's agent across domains behind a consent card; the supplier answers from its own shared read, and the desk issues its own receipt. Price age is why the desk refuses: an old band only explores and cannot lock, and an incomplete quote is never compared. Receipts last 48 hours and enter a browser-local hash-chained ledger.</p>
+  <p class="lede" style="margin-bottom:2px"><strong>What this is:</strong> one buyer's desk, three supplier agents, one load of Philippine tomatoes bought. Q-115 asks less — 1.38 — and is refused: no cold-chain line, no certificate. Q-114 asks 1.45 landed, prices inside a measured band, and the desk locks 20,000 kg. The desk asks each supplier's own agent across domains, behind a consent card; the band behind the decision is public WFP retail data, and every receipt says how old that price was on the quote's day.</p>
   <div class="ol-quick" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0 6px">
     <a href="#assistant" id="ask-desk" style="background:#1f6f5c;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600">Ask the desk</a>
-    <a href="#settle-panel" style="border:1px solid #1f6f5c;color:#1f6f5c;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600">Settle without a key</a>
+    <a href="#settle-panel" style="border:1px solid #1f6f5c;color:#1f6f5c;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600">Buy a load, no key</a>
     <a href="tour.html#step-agent" id="see-deal" class="see-deal" style="background:#1c2124;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">See two agents do a deal (3 min, no key)</a>
   </div>
   <p class="note" style="margin:4px 0 0"><strong>No key and no sign-in?</strong> The dark button opens the tour's first step: a recorded real run of the desk asking SouthBay's agent, consent card and Q-115 figures on screen. One command instead: <code>node awp-workspace/awp/tools/judge_path.mjs</code> — seven checks, ends <code>READY</code>, no key or server.</p>
@@ -83,37 +83,36 @@
     one rule you can re-run.
   </p>
   <nav class="jump" aria-label="Start here">
-    <a href="tour.html"><span>1</span>Tour</a>
-    <a href="#settle-panel"><span>2</span>Settle</a>
+    <a href="#settle-panel"><span>1</span>Buy the load</a>
+    <a href="tour.html"><span>2</span>Tour</a>
     <a href="#assistant"><span>3</span>Ask</a>
-    <a href="proof.html"><span>4</span>Proof</a>
-    <a href="#more"><span>5</span>More</a>
+    <a href="#more"><span>4</span>More</a>
   </nav>
   <p class="note" style="margin:10px 0 0">If you are judging: the <a href="tour.html#step-agent"><strong>three-minute no-key path starts at tour step 1</strong></a> (a recorded cross-site run), and the full five-step tour says what each step proves. Reading this on a phone? <a href="mobile.html">the same desk on a 390&nbsp;px screen</a>.</p>
   </div>
   <figure class="hero-fig">
     <img src="hero-receipt.png" width="572" height="410" alt="Receipt R-001 for Q-114 from GreenBank Supply: PASS, landed 1.95 USD per kg from unit 1.45, freight 0.35 and cold chain 0.15, and its price evidence: newest observation 15 Oct 2026, 38 days old on 22 Nov 2026, aging, contract-grade until 29 Nov 2026.">
-    <figcaption>A real receipt from this page, not a mock: Q-114 at <strong>1.45</strong>, inside <strong>1.15–1.89</strong>, and how old the band's newest price was on the quote's date: <strong>38 days</strong>. Press <em>Settle Q-114</em> and yours is issued in about a second.</figcaption>
+    <figcaption>A real receipt from this page, not a mock: Q-114 at <strong>1.45</strong>, inside <strong>1.15–1.89</strong>, and how old the band's newest price was on the quote's date: <strong>38 days</strong>. This is the receipt that let the desk lock the load. Press <em>Settle Q-114</em> and yours is issued in about a second.</figcaption>
   </figure>
 </header>
-<nav class="quick-path" aria-label="60-second path, no key or sign-in">
-  <p class="qp-k">60 seconds · no key, no sign-in</p>
+<nav class="quick-path" aria-label="60-second path to a bought load, no key or sign-in">
+  <p class="qp-k">60 seconds · no key, no sign-in · one load bought</p>
   <ol>
     <li>
       <a href="#settle-panel">
         <span class="qp-n">1</span>
         <span class="qp-body">
-          <strong>Settle Q-114 on this page</strong>
-          <span>The same rule the agent calls, no model. The receipt states how old the price data is.</span>
+          <strong>Settle Q-114, then lock the load</strong>
+          <span>1.45 landed, inside 1.15–1.89, dated the day the band was published. The lock is 20,000 kg and it cannot be undone.</span>
         </span>
       </a>
     </li>
     <li>
-      <a href="#evidence-panel">
+      <a href="#settle-panel">
         <span class="qp-n">2</span>
         <span class="qp-body">
-          <strong>Replay the band at 68 days</strong>
-          <span>The band widens; a PASS on it can no longer be locked.</span>
+          <strong>Try the cheaper quote instead</strong>
+          <span>Q-115 asks 1.38 and comes back INCOMPLETE — no cold-chain line, no certificate — so there is nothing to lock.</span>
         </span>
       </a>
     </li>
@@ -121,8 +120,8 @@
       <a href="tour.html#step-agent">
         <span class="qp-n">3</span>
         <span class="qp-body">
-          <strong>See the recorded cross-site run</strong>
-          <span>Consent card first, then SouthBay's own answer on its public host.</span>
+          <strong>Watch the desk ask SouthBay's own agent</strong>
+          <span>Recorded run: consent card first, then the supplier answers on its own host.</span>
         </span>
       </a>
     </li>
@@ -276,14 +275,19 @@
   </section>
 
   <section class="panel" id="more">
-    <h2>More</h2>
+    <h2>The same desk, and how its numbers are checked</h2>
     <ul class="claims">
+      <li><a href="corridor-2.html">A second market</a>: Malaysian red onion, a different data provider, the same <code>judge.js</code> — the desk buys in more than one market.</li>
+      <li><a href="mobile.html">The desk on a phone</a>: the same board, quotes and lock on a 390 px screen — this is where a buyer actually opens it.</li>
+      <li><a href="architecture.html">How it fits together</a>: who signs what, on one screen, and the verifier a stranger can take.</li>
+    </ul>
+    <p class="note">If you want the numbers behind the lock, this is where they live. None of it is needed to buy a load.</p>
+    <ul class="claims">
+      <li><a href="proof.html#worth">What a PASS is worth</a>: the band's 76.7% coverage re-derived, the four-origin round trip, and the one thing a PASS does not claim.</li>
       <li><a href="almanac.html">The daily record</a>: once a day the desk seals its prices, three supplier sites countersign the same record on their own domains, and the page recomputes every hash in your browser.</li>
       <li><a href="anchor.html">The outside timestamp</a>: one file a day stamped by DigiCert (RFC 3161), with the command that checks it offline.</li>
-      <li><a href="architecture.html">How it fits together</a>: who signs what, on one screen, and the verifier a stranger can take.</li>
-      <li><a href="corridor-2.html">A second market</a>: Malaysian red onion, a different data provider, the same <code>judge.js</code>.</li>
       <li><a href="red-team.html">What we attacked</a>: four attacks we ran on ourselves, and the three that do not fully fail.</li>
-      <li><a href="proof.html#worth">What a PASS is worth</a> · <a href="ledger.html">Check an exported ledger</a> · <a href="mobile.html">The desk on a phone</a> · <a href="prior-art.html">Prior art</a></li>
+      <li><a href="ledger.html">Check an exported ledger</a> · <a href="prior-art.html">Prior art</a></li>
     </ul>
   </section>
 </main>
