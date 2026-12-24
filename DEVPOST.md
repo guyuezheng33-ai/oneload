@@ -173,8 +173,11 @@ supplier domains countersign, timestamped by DigiCert (RFC 3161).
 The same read is published for other agent sites: links.json and an action bridge let any site call
 one price check against this band and its age, with no receipt and no access to private data. The
 verifier is reusable — 24 vectors in two markets let another team test its own implementation — and
-the four sites, the network JSON and the verifier are public. Everything a judge runs here runs from
-a clean clone, and the challenge's Stage 1 script passes on all four addresses.
+the four sites, the network JSON and the verifier are public. Each of the four origins also
+publishes /.well-known/ai-catalog.json and /.well-known/ard.json (Agentic Resource Discovery 1.0):
+an agent that finds any one of the four can walk to the other three, to the rule and to the quotes
+without being told where they are. Everything a judge runs here runs from a clean clone, and the
+challenge's Stage 1 script passes on all four addresses.
 ```
 
 ### Try it with your own key, or with none
