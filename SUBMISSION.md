@@ -35,7 +35,7 @@
 | 字段 | 填什么 |
 | --- | --- |
 | Live demo URL | `https://guyue001aaa-oneload-desk.static.hf.space/`（desk，四个 origin 见描述）。已上线、HTTPS、官方 `check_partner.mjs` 四站全 `OK`；不要把 trycloudflare 临时隧道当提交链接。 |
-| Repository | https://github.com/guyuezheng33-ai/oneload （公开，含 `awp-workspace/` 目录，`main` 分支，4 个提交，0 个私钥；本地包 `OneLoad-public` 已推送至该 remote）。 |
+| Repository | https://github.com/guyuezheng33-ai/oneload （公开，含 `awp-workspace/` 目录，`main` 分支，0 个私钥；本地包 `OneLoad-public` 已推送至该 remote）。 |
 | Video | 60 秒（上限 2 分钟）、本人讲解（not AI generated）、YouTube 公开、无第三方商标与版权音乐；分镜与逐字稿见下与 `_video/YOUTUBE.md`，agent 不代录、不代传。 |
 
 **两个在线入口的区别（描述里要讲清，避免评委混淆）**：主入口是四站 agentic-web 演示（跨 origin agent、consent 卡、跨站回执、`/proof.html`），纯静态、无后端；HF 镜像 <https://guyue001aaa-one-load.static.hf.space/> 是 Python desk 的 19 格数据可视化单页（`cells.json` 由脚本导出），只作补充，不是主入口。
