@@ -31,7 +31,7 @@ A food price expires. A buyer's desk and three supplier agents: the desk asks ac
 ### Elevator pitch — the longer field, if there is one (76 words)
 
 ```
-A food price expires. One Load is one buyer's desk and three supplier sites, each with its own agent and address. The desk asks the cheapest supplier's own agent across domains, and that answer does not survive: no cold-chain line, no certificate. It asks the next one, the price sits inside a measured band, and the desk locks 20,000 kg at 1.45 landed — you confirm the lock yourself. Missing cost lines are never compared and stale evidence never locks.
+A food price expires. One Load is one buyer's desk and three supplier sites, each at its own address with its own agent. The desk asks the cheapest supplier's agent across domains, and that answer does not survive: no cold-chain line, no certificate. The next quote sits inside a published band, so the desk locks 20,000 kg at 1.45 landed — you confirm the lock yourself. Missing cost lines are never compared; stale evidence never locks.
 ```
 
 ### Inspiration
