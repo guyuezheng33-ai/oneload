@@ -120,6 +120,24 @@ markets let another team test its own implementation, and a red-team page publis
 ran on ourselves.
 ```
 
+### Measured in a judge's browser
+
+```
+Every page in the four origins, loaded in a clean headless browser and read through the
+accessibility tree (node awp-workspace/awp/tools/perf_a11y.mjs) — the numbers a reviewer can
+reproduce in one command:
+
+| what | desk home | tour | mobile | each supplier |
+| --- | --- | --- | --- | --- |
+| interactive elements without an accessible name | 0 of 46 | 0 of 15 | 0 | 0 of 7 |
+| images without alt text | 0 of 1 | 0 of 7 | 0 of 4 | 0 |
+| cumulative layout shift | 0 | 0 | 0 | 0 |
+| page weight | 69 KB / 5 requests | 143 KB / 6 | 1 request | 10-12 KB / 3-4 |
+
+Language is declared on every page, each page carries exactly one h1, and the same script
+prints the raw navigation timings next to them.
+```
+
 ### What we learned
 
 ```
