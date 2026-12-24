@@ -1,0 +1,67 @@
+{
+  "specVersion": "1.0",
+  "host": "guyue001aaa-oneload-desk.static.hf.space",
+  "entries": [
+    {
+      "identifier": "urn:air:guyue001aaa-oneload-desk.static.hf.space:network/quote-desk",
+      "displayName": "One Load Quote Desk — agent network",
+      "type": "application/json",
+      "url": "https://guyue001aaa-oneload-desk.static.hf.space/agent-manifest.json",
+      "description": "One buyer's desk and three supplier agents on their own origins. Settles a produce quote against a published WFP price band, refuses a quote that leaves a cost line out, and locks the load at one landed price after the buyer confirms in the page.",
+      "capabilities": [
+        "list_quotes",
+        "settle_quote",
+        "get_band",
+        "verify_receipt",
+        "get_almanac_head"
+      ],
+      "representativeQueries": [
+        "which Philippine tomato quote can I lock today",
+        "settle a supplier quote against a published retail price band",
+        "how old is the price behind this quote"
+      ]
+    },
+    {
+      "identifier": "urn:air:guyue001aaa-oneload-desk.static.hf.space:rule/judge",
+      "displayName": "One Load verdict rule (judge.js)",
+      "type": "text/javascript",
+      "url": "https://guyue001aaa-oneload-desk.static.hf.space/judge.js",
+      "description": "The settlement rule the desk and its agent both call: landed price against the band for the quote's month, four verdicts, a price-age tier, and the missing-cost-line refusal.",
+      "capabilities": [
+        "settle_quote"
+      ],
+      "representativeQueries": [
+        "apply this band rule to my own tomato quote",
+        "what verdict would 1.45 unit plus 0.35 freight get"
+      ]
+    },
+    {
+      "identifier": "urn:air:guyue001aaa-oneload-desk.static.hf.space:data/quotes",
+      "displayName": "The five supplier quotes on the board",
+      "type": "text/javascript",
+      "url": "https://guyue001aaa-oneload-desk.static.hf.space/data/quotes.js",
+      "description": "Q-114 to Q-118 as the pages read them: unit price, freight, cold chain, certificate, and which lines each quote leaves out.",
+      "capabilities": [
+        "list_quotes"
+      ],
+      "representativeQueries": [
+        "what five quotes are on the buyer's board",
+        "which quote is missing the cold-chain line"
+      ]
+    },
+    {
+      "identifier": "urn:air:guyue001aaa-oneload-desk.static.hf.space:component/receipt-format",
+      "displayName": "Receipt and witness formats, and a 48-line verifier",
+      "type": "text/markdown",
+      "url": "https://guyue001aaa-oneload-desk.static.hf.space/component/README.md",
+      "description": "The part another team can take: the receipt format, the almanac witness format, and a zero-dependency verifier that prints one JSON object and exits 0 only if every check passed.",
+      "capabilities": [
+        "verify_receipt"
+      ],
+      "representativeQueries": [
+        "verify a One Load receipt offline without this domain",
+        "reuse the receipt and witness formats in my own site"
+      ]
+    }
+  ]
+}

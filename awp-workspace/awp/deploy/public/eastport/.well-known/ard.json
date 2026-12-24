@@ -1,0 +1,35 @@
+{
+  "specVersion": "1.0",
+  "host": "guyue001aaa-oneload-eastport.static.hf.space",
+  "entries": [
+    {
+      "identifier": "urn:air:guyue001aaa-oneload-eastport.static.hf.space:agent",
+      "displayName": "EastPort Produce — supplier agent",
+      "type": "application/json",
+      "url": "https://guyue001aaa-oneload-eastport.static.hf.space/agent-manifest.json",
+      "description": "Port-side consolidated produce with a full cost stack. Answers from the quote it publishes on its own address.",
+      "capabilities": [
+        "get_supplier_quote"
+      ],
+      "representativeQueries": [
+        "what is your landed cost per kg for tomatoes this month",
+        "how much of your unit price is freight",
+        "what is your cold-chain surcharge"
+      ]
+    },
+    {
+      "identifier": "urn:air:guyue001aaa-oneload-eastport.static.hf.space:data/quote",
+      "displayName": "EastPort Produce — published quote read",
+      "type": "text/javascript",
+      "url": "https://guyue001aaa-oneload-eastport.static.hf.space/data/quote.js",
+      "description": "Port-side consolidated produce with a full cost stack. Answers from the quote it publishes on its own address.",
+      "capabilities": [
+        "get_supplier_quote"
+      ],
+      "representativeQueries": [
+        "what is your landed cost per kg for tomatoes this month",
+        "how much of your unit price is freight"
+      ]
+    }
+  ]
+}

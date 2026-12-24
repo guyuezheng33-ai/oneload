@@ -1,0 +1,35 @@
+{
+  "specVersion": "1.0",
+  "host": "guyue001aaa-oneload-southbay.static.hf.space",
+  "entries": [
+    {
+      "identifier": "urn:air:guyue001aaa-oneload-southbay.static.hf.space:agent",
+      "displayName": "SouthBay Fresh — supplier agent",
+      "type": "application/json",
+      "url": "https://guyue001aaa-oneload-southbay.static.hf.space/agent-manifest.json",
+      "description": "Coastal lowland tomatoes at the lowest unit price on the board. Answers from the quote it publishes on its own address, including the cost lines it does not carry.",
+      "capabilities": [
+        "get_supplier_quote"
+      ],
+      "representativeQueries": [
+        "what is your unit price per kg for tomatoes this month",
+        "why is there no cold-chain line on your quote",
+        "can you attach an origin certificate"
+      ]
+    },
+    {
+      "identifier": "urn:air:guyue001aaa-oneload-southbay.static.hf.space:data/quote",
+      "displayName": "SouthBay Fresh — published quote read",
+      "type": "text/javascript",
+      "url": "https://guyue001aaa-oneload-southbay.static.hf.space/data/quote.js",
+      "description": "Coastal lowland tomatoes at the lowest unit price on the board. Answers from the quote it publishes on its own address, including the cost lines it does not carry.",
+      "capabilities": [
+        "get_supplier_quote"
+      ],
+      "representativeQueries": [
+        "what is your unit price per kg for tomatoes this month",
+        "why is there no cold-chain line on your quote"
+      ]
+    }
+  ]
+}

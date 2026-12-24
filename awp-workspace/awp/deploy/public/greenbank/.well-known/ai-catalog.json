@@ -1,0 +1,35 @@
+{
+  "specVersion": "1.0",
+  "host": "guyue001aaa-oneload-greenbank.static.hf.space",
+  "entries": [
+    {
+      "identifier": "urn:air:guyue001aaa-oneload-greenbank.static.hf.space:agent",
+      "displayName": "GreenBank Supply — supplier agent",
+      "type": "application/json",
+      "url": "https://guyue001aaa-oneload-greenbank.static.hf.space/agent-manifest.json",
+      "description": "Cordillera highland tomatoes, cold chain included, origin certificate attached. Answers a buyer's desk from the quote it publishes on its own address.",
+      "capabilities": [
+        "get_supplier_quote"
+      ],
+      "representativeQueries": [
+        "what is your landed cost per kg for tomatoes this month",
+        "is the cold-chain surcharge included in your unit price",
+        "do you attach an origin certificate, and how many days until you can load"
+      ]
+    },
+    {
+      "identifier": "urn:air:guyue001aaa-oneload-greenbank.static.hf.space:data/quote",
+      "displayName": "GreenBank Supply — published quote read",
+      "type": "text/javascript",
+      "url": "https://guyue001aaa-oneload-greenbank.static.hf.space/data/quote.js",
+      "description": "Cordillera highland tomatoes, cold chain included, origin certificate attached. Answers a buyer's desk from the quote it publishes on its own address.",
+      "capabilities": [
+        "get_supplier_quote"
+      ],
+      "representativeQueries": [
+        "what is your landed cost per kg for tomatoes this month",
+        "is the cold-chain surcharge included in your unit price"
+      ]
+    }
+  ]
+}

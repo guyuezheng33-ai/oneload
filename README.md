@@ -165,6 +165,8 @@ An older data-only mirror stays up at <https://guyue001aaa-one-load.static.hf.sp
 
 The agentic-web surface is a separate, deployable bundle: four independent origins (one quote desk + three supplier sites) under `awp-workspace/awp/deploy/public/`. Each site is a static bundle (`index.html`, `agent-manifest.json`, `quote_desk.network.json` / `<site>.network.json`, `links.json`, `site-actions.js`, `judge.js` on the desk, `_headers`). The browser runs the deterministic quote rule in JavaScript (`judge.js`, byte-identical to the AWP-cap source — checked by `verify_deploy.mjs`); natural-language agent chat uses a BYOK LLM key in the browser.
 
+Every one of the four origins also tells a visiting agent what it serves: `/.well-known/ai-catalog.json` and `/.well-known/ard.json` hold the same document under both names (Agentic Resource Discovery 1.0), each page head carries `<link rel="ai-catalog">` and `<link rel="ard">`, and each `robots.txt` adds an `Agentmap:` line. The desk's manifest names four entries — its agent network, the rule (`judge.js`), the five quotes, and the receipt-format component — and each supplier's names its agent and its published quote read, so an agent that finds any one of the four origins can walk to the other three and to the rule. `node tools/publish_discovery.mjs` regenerates the eight files from `deploy/origins.json` and refuses to write an entry whose file the site does not serve.
+
 **Run the four sites locally with the AWP node (recommended).** From `awp-workspace/awp`, open four terminals (each `npm run site:<a|b|c|d>` starts `node server.mjs --site <x> --port 920<1..4> --static deploy/public/<site>`):
 
 ```bash
