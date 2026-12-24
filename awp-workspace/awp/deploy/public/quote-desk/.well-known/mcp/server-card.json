@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "space.hf.static.guyue001aaa-oneload-desk/quote-desk",
+  "version": "1.0.0",
+  "title": "One Load Quote Desk",
+  "description": "The buyer's desk as five read tools: board, settle, band, receipt, almanac head.",
+  "websiteUrl": "https://guyue001aaa-oneload-desk.static.hf.space/",
+  "repository": "https://github.com/guyuezheng33-ai/oneload"
+}

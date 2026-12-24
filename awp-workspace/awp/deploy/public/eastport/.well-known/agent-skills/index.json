@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "answer-a-buyer",
+      "type": "skill-md",
+      "description": "Answer a buyer from this supplier's published quote: the lines it states, the lines it does not carry, and the date the price was taken.",
+      "url": "https://guyue001aaa-oneload-eastport.static.hf.space/.well-known/agent-skills/answer-a-buyer/SKILL.md",
+      "digest": "sha256:6b2be76e428fafc7317cccb362cb7388c8995837427850b952ea5a857dad847b"
+    }
+  ]
+}

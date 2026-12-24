@@ -52,7 +52,7 @@ Run from the **repository root** unless a command says otherwise.
 | Sixty-second path | root | `node awp-workspace/awp/tools/judge_path.mjs` | seven `PASS` lines, `READY in N s` |
 | Price movement | `awp-workspace/quote_desk_v2` | `python ../tools/impact_30d.py` | `19 cells, 385 moves`, `median |move| 5.4%`, `13.2%` over half a band |
 | Node peer contract | root | `node --test awp-workspace/awp/tests/peers_consistency.test.mjs` | `# tests 5 / # pass 5` |
-| Deploy bundle checks | root | `node awp-workspace/awp/tools/verify_deploy.mjs` | `ALL CHECKS PASSED`, prints its own count (271 on 2026-12-23), exit 0 |
+| Deploy bundle checks | root | `node awp-workspace/awp/tools/verify_deploy.mjs` | `ALL CHECKS PASSED`, prints its own count (311 on 2026-12-25), exit 0 |
 | Source peer consistency | `awp-workspace/awp` | `node tools/prepare_deploy.mjs --check` | `CHECK OK` |
 | Build static bundles | `awp-workspace/awp` | `node tools/prepare_deploy.mjs` | `DIST SELF-CHECK OK` → `deploy/dist/` |
 | One-click full demo | root | `node scripts/demo.mjs [--deep|--stop]` | `4/4 origins up`; `--deep` ends `B8 PASS` |

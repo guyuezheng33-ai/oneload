@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://guyue001aaa-oneload-desk.static.hf.space/sitemap.xml
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Agentmap: https://guyue001aaa-oneload-desk.static.hf.space/.well-known/ard.json

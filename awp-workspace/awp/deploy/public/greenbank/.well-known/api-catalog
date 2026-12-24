@@ -1,0 +1,43 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://guyue001aaa-oneload-greenbank.static.hf.space/",
+      "service-desc": [
+        {
+          "href": "https://guyue001aaa-oneload-greenbank.static.hf.space/agent-manifest.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://guyue001aaa-oneload-greenbank.static.hf.space/.well-known/ard.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://guyue001aaa-oneload-greenbank.static.hf.space/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://guyue001aaa-oneload-greenbank.static.hf.space/.well-known/agent-skills/index.json",
+          "type": "application/json"
+        }
+      ],
+      "service-meta": [
+        {
+          "href": "https://guyue001aaa-oneload-greenbank.static.hf.space/agent-mcp.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://guyue001aaa-oneload-greenbank.static.hf.space/agent-manifest.json",
+          "type": "application/json"
+        }
+      ],
+      "item": [
+        {
+          "href": "https://guyue001aaa-oneload-greenbank.static.hf.space/data/quote.js",
+          "type": "text/javascript"
+        }
+      ]
+    }
+  ]
+}

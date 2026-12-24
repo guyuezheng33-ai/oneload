@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "buy-a-load",
+      "type": "skill-md",
+      "description": "Buy a produce load on the One Load desk: settle the five supplier quotes against the published band, read the age of the price behind it, lock the landed price with the buyer, and keep the receipt.",
+      "url": "https://guyue001aaa-oneload-desk.static.hf.space/.well-known/agent-skills/buy-a-load/SKILL.md",
+      "digest": "sha256:4ebb1e96b030cc05d81a41442b584c671ddc841cc83b8d7d40f3cafd616365cb"
+    }
+  ]
+}

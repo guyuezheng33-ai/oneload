@@ -3,20 +3,37 @@
   "network": "quote_desk",
   "front_man": "quote_desk",
   "available": true,
-  "transports": ["stdio"],
+  "transports": [
+    "stdio"
+  ],
   "entry": "mcp/oneload-mcp.mjs",
   "install": "node mcp/oneload-mcp.mjs",
   "tools": [
-    { "name": "list_quotes", "summary": "the five quotes on the board, with the cost lines each states" },
-    { "name": "settle_quote", "summary": "PASS / FAIL / INCOMPLETE, landed cost, band, distance to the nearest edge" },
-    { "name": "get_band", "summary": "the published band: range, median, sample size, coverage, source" },
-    { "name": "verify_receipt", "summary": "signature and hash of a receipt or witness file, offline" },
-    { "name": "get_almanac_head", "summary": "sealed UTC days, head hash, previous links" }
+    {
+      "name": "list_quotes",
+      "summary": "the five quotes on the board, with the cost lines each states"
+    },
+    {
+      "name": "settle_quote",
+      "summary": "PASS / FAIL / INCOMPLETE, landed cost, band, distance to the nearest edge"
+    },
+    {
+      "name": "get_band",
+      "summary": "the published band: range, median, sample size, coverage, source"
+    },
+    {
+      "name": "verify_receipt",
+      "summary": "signature and hash of a receipt or witness file, offline"
+    },
+    {
+      "name": "get_almanac_head",
+      "summary": "sealed UTC days, head hash, previous links"
+    }
   ],
   "computes_from": [
     "https://guyue001aaa-oneload-desk.static.hf.space/data/bands.js",
     "https://guyue001aaa-oneload-desk.static.hf.space/data/quotes.js",
     "https://guyue001aaa-oneload-desk.static.hf.space/judge.js"
   ],
-  "note": "The server holds no band, quote or verdict of its own: it runs the desk's published bytes, so an agent and the page reach the same answer. It cannot sign; the desk key is private. A remote HTTP facade would need an application host and is not deployed."
+  "note": "The server holds no band, quote or verdict of its own: it runs the desk's published bytes, so an agent and the page reach the same answer. It cannot sign; the desk key is private."
 }

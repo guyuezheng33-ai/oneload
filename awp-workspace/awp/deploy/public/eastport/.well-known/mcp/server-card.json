@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "space.hf.static.guyue001aaa-oneload-eastport/eastport",
+  "version": "1.0.0",
+  "title": "EastPort Produce agent",
+  "description": "This supplier's published tomato quote, answered from its own origin.",
+  "websiteUrl": "https://guyue001aaa-oneload-eastport.static.hf.space/",
+  "repository": "https://github.com/guyuezheng33-ai/oneload"
+}

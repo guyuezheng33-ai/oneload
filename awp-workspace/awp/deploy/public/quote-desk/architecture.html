@@ -248,6 +248,17 @@ $ # change one field of the receipt, run it again
     — the two names an Agentic Resource Discovery consumer fetches — so an agent that lands on any one of
     the four can walk to the other three from that file, and to the rule, the quotes and the component.</p>
 
+  <p>Three more documents sit beside those two, and <code>node tools/publish_discovery.mjs</code> writes all
+    of them from one origin map. <code>/.well-known/mcp/server-card.json</code> is a SEP-2127 MCP Server Card
+    naming this origin's stdio server, its repository and its site. <code>/.well-known/agent-skills/index.json</code>
+    lists the skills an agent may follow — <code>buy-a-load</code> here, <code>answer-a-buyer</code> on each
+    supplier — and every entry carries the sha256 of the <code>SKILL.md</code> bytes the site serves, so the
+    instructions can be checked, not just read. <code>/.well-known/api-catalog</code> is an RFC 9727 linkset of
+    everything this origin ships, with a relation written only for a file that exists. Each page head carries
+    <code>&lt;link rel="api-catalog"&gt;</code>, <code>&lt;link rel="agent-skills"&gt;</code> and
+    <code>&lt;link rel="mcp-server-card"&gt;</code> beside the two catalog links, so a crawler that reads only
+    the markup still finds all four.</p>
+
   <p>And the page offers itself as a tool provider, not only as a document: where the browser has
     WebMCP, this desk registers <code>get_desk_state</code>, <code>settle_quote</code>,
     <code>check_quote</code> and <code>get_evidence_age</code> through

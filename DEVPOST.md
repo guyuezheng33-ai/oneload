@@ -80,7 +80,7 @@ buyer's browser. Once a day the desk seals its prices, three supplier sites coun
 their own domains, and DigiCert timestamps the file (RFC 3161), checkable offline.
 
 Judge map for the four criteria (the full table is in Evidence below):
-- Technological implementation: four sites, four agents on four addresses, with the desk's agent calling a supplier's agent across origins and the supplier's agent executing the shared read on its own origin — see tour.html step 1 with the 2026-12-16 run screenshot, and run `node awp-workspace/awp/tools/judge_path.mjs` (77 browser-behaviour checks, 271 static bundle checks on the current tree, ends READY; the bundle count rises by one per shipped screenshot). The pages are also tool providers: where the browser ships WebMCP, the desk registers get_desk_state, settle_quote, check_quote and get_evidence_age and each supplier registers its quote read, so a browser agent settles a quote by calling the page instead of scraping it — `node awp-workspace/awp/tools/webmcp_check.mjs` records that registration and gets a PASS receipt for Q-114. The irreversible step is deliberately absent from that surface: the lock stays on the page's own button and dialog.
+- Technological implementation: four sites, four agents on four addresses, with the desk's agent calling a supplier's agent across origins and the supplier's agent executing the shared read on its own origin — see tour.html step 1 with the 2026-12-16 run screenshot, and run `node awp-workspace/awp/tools/judge_path.mjs` (77 browser-behaviour checks, 311 static bundle checks on the current tree, ends READY; the bundle count rises by one per shipped screenshot). The pages are also tool providers: where the browser ships WebMCP, the desk registers get_desk_state, settle_quote, check_quote and get_evidence_age and each supplier registers its quote read, so a browser agent settles a quote by calling the page instead of scraping it — `node awp-workspace/awp/tools/webmcp_check.mjs` records that registration and gets a PASS receipt for Q-114. The irreversible step is deliberately absent from that surface: the lock stays on the page's own button and dialog. Every origin also serves a SEP-2127 MCP Server Card, an Agent Skills index whose every entry carries the sha256 of the SKILL.md it publishes, and an RFC 9727 API catalog of its own files; Cloudflare's agent-readiness scan reads the API catalog, the server card, the skills index, WebMCP and the ARD manifest on all four addresses.
 - Design completeness: one buyer desk plus three supplier sites, a no-key recorded run, deterministic settle buttons, the typed-quote date picker and the same desk at 390x844 — see the first screen, tour.html and mobile.html.
 - Potential impact: 5.4% median monthly price move against a 48-hour window, and 8,000 USD between the cheapest passing and the refused load in one week — see the Impact section below and the desk's "How old is this band?" panel.
 - Idea quality: the deal is four agents on four addresses making one transaction, with the refusal rule (missing cost lines, stale evidence, consent before contact) enforced in code — see tour.html step 1 and "What we deliberately do not do" below.
@@ -176,7 +176,10 @@ verifier is reusable — 24 vectors in two markets let another team test its own
 the four sites, the network JSON and the verifier are public. Each of the four origins also
 publishes /.well-known/ai-catalog.json and /.well-known/ard.json (Agentic Resource Discovery 1.0):
 an agent that finds any one of the four can walk to the other three, to the rule and to the quotes
-without being told where they are. Everything a judge runs here runs from a clean clone, and the
+without being told where they are. Each origin serves an MCP Server Card and an API catalog too, and
+an Agent Skills index whose SKILL.md files are hashed, so another team can lift the receipt format,
+the rule and these instructions and run them on its own domain.
+Everything a judge runs here runs from a clean clone, and the
 challenge's Stage 1 script passes on all four addresses.
 ```
 
