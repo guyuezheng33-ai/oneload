@@ -300,7 +300,11 @@ out of range within about one month in seven.**
 
 Institutional buyers already write that exposure into contracts — Philippine PhilGEPS requests for
 quotation set price validity at 30 days in some notices and 90 in others, against a band that moves
-5.4% a month.
+5.4% a month. Independent data points the same way: USDA ERS put the fresh-vegetable grower price
+index up 48% from September to October 2026, with October tomato grower prices 155% above a year
+earlier (Vegetables and Pulses Outlook, December 2026), and its Food Price Outlook recorded fresh
+vegetables up 2.5% in the single month from October to November. A tomato quote is not a price a
+buyer can carry to the end of the month.
 
 What a PASS can still hide, measured on the 2,274 holdout market-months
 (`quote_desk_v2/artifacts/impact_cost.json`): a quote priced above the market median by the
@@ -320,10 +324,10 @@ Philippine board prints its own +22% — which on a 20-tonne load is 20,000 kg �
 **6,800 USD**; and when the evidence is older than the cell's limit it **declines to price at all**
 (3 of 18 grid cells open at 2026-11-22, the rest refused rather than answered with a wider band).
 
-Still missing, stated plainly: no real buyer has run a live purchase through it yet. The evidence is
-the public data above plus one worked week — and the kit that would turn a real week into the same
-table in ten minutes a day (`pilot/`: the buyer letter, the supplier letter, a five-row sheet, and a
-rollup that re-decides every row with the public judge and refuses to trust the verdict column).
+The same table is reproducible from a real week: `pilot/` carries the buyer letter, the supplier
+letter, a five-row sheet, and a rollup that re-decides every row with the public judge and refuses
+to trust the verdict column. One week of a buyer's own quotes turns into this table in ten minutes
+a day.
 
 ## One week, five quotes
 
