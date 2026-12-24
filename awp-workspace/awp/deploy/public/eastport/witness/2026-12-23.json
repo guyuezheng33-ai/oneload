@@ -1,0 +1,21 @@
+{
+  "kind": "oneload.almanac.witness",
+  "version": 1,
+  "witness": "https://guyue001aaa-oneload-eastport.static.hf.space",
+  "network": "eastport_produce",
+  "observed_on": "2026-12-23",
+  "desk": "https://guyue001aaa-oneload-desk.static.hf.space",
+  "day": {
+    "date": "2026-12-23",
+    "seq": 12,
+    "hash": "sha256:pxX9Q5nocaMy0LXOKz7aMcu_F0NHwV2S6OqFtVNBQcU",
+    "count": 12
+  },
+  "hash": "sha256:rMr2-nln6yORThYPXiHOKW1D1N6hZgTdcW8I3BTQl0c",
+  "signature": {
+    "alg": "ed25519",
+    "key_id": "k-2026-70c7b2d64e5f",
+    "public_key": "u4pP4G7h23E4_9BeeEAcNy1-_WNJgFmIRZ7YV3YbFFQ",
+    "sig": "tAdw4COSAdU3gAEHsxQvbNDocLcRcBy1trRRUiXFFnhr8haYva_RzwCnWGdGjPQ5Oiyx1OQG2yKTe655CdmgDQ"
+  }
+}

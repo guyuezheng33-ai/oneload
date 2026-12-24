@@ -6,28 +6,28 @@
 <title>One Load — the 60-second tour</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Five steps through the desk: ask its agent, see how old the price data is, break your own ledger, check the daily record, take the verifier. Every step is the real product, with nothing to install.">
+<meta name="description" content="Six steps through the desk: buy the load, ask its agent, see how old the price data is, break your own ledger, check the daily record, take the verifier. Every step is the real product, with nothing to install.">
 <link rel="canonical" href="https://guyue001aaa-oneload-desk.static.hf.space/tour.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="One Load">
 <meta property="og:title" content="One Load — the 60-second tour">
-<meta property="og:description" content="Five steps through the desk: ask its agent, see how old the price data is, break your own ledger, check the daily record, take the verifier. Every step is the real product, with nothing to install.">
+<meta property="og:description" content="Six steps through the desk: buy the load, ask its agent, see how old the price data is, break your own ledger, check the daily record, take the verifier. Every step is the real product, with nothing to install.">
 <meta property="og:url" content="https://guyue001aaa-oneload-desk.static.hf.space/tour.html">
 <meta property="og:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="One Load — the 60-second tour">
-<meta name="twitter:description" content="Five steps through the desk: ask its agent, see how old the price data is, break your own ledger, check the daily record, take the verifier. Every step is the real product, with nothing to install.">
+<meta name="twitter:description" content="Six steps through the desk: buy the load, ask its agent, see how old the price data is, break your own ledger, check the daily record, take the verifier. Every step is the real product, with nothing to install.">
 <meta name="twitter:image" content="https://guyue001aaa-oneload-desk.static.hf.space/card.png">
 </head>
 <body>
 <header class="masthead">
-  <p class="eyebrow">One Load · start here · five steps, nothing to install</p>
-  <h1>The line you have to defend tomorrow</h1>
+  <p class="eyebrow">One Load · start here · six steps, nothing to install</p>
+  <h1>Buy one load, then see what stands behind the price</h1>
   <p class="lede">
-    A wholesaler signs one landed price for a truck of tomatoes. Weeks later someone asks why that
-    number was right, and the price data it was checked against has aged out. This tour is the five
-    things to do, in order, and what each one proves. Every string below is real text on these
-    pages; nothing here is a mock-up.
+    A wholesaler signs one landed price for a truck of tomatoes. Six weeks later someone asks why that
+    number was right, and the price data it was checked against has aged out. This tour is the six
+    things to do, in order: buy the load first, then watch what the desk refuses to buy. Every string
+    below is real text on these pages; nothing here is a mock-up.
   </p>
   <p class="note">
     Why the age of a price matters, measured on this repository's own data: across the 19 published
@@ -43,8 +43,15 @@
   </p>
 </header>
 <main>
+  <section class="panel" id="step-buy">
+    <h2>1 · Buy the load: settle Q-114, then lock it</h2>
+    <p class="note"><strong>Do:</strong> open <a href="index.html#settle-panel">the desk</a> and press <code>Settle Q-114</code>. It comes back <strong>PASS</strong>: unit 1.45 inside the 1.15–1.89 band, landed 1.95. Then press <code>Lock the price</code> and confirm in the page's own dialog, <code>Lock this price?</code>.</p>
+    <p class="note"><strong>See:</strong> the order box prints <code>O-001 · locked purchase intent</code> — Q-114 · GreenBank Supply · landed <strong>1.95</strong> USD/kg · receipt R-001 · desk v1 — and the same entry lands in your ledger. That is 20,000 kg at 1.45 a kilo, bought against a published band in two clicks. Then press <code>Settle Q-115</code>, the cheapest quote on the board at 1.38: it comes back <strong>INCOMPLETE</strong> — no cold-chain line, no certificate — and there is no lock to press. The 0.07 it saves is 1,400 USD on the load, and it is not a saving you can bank on a line nobody stated.</p>
+    <p class="note"><strong>Proves:</strong> the one irreversible step in the product is the buyer's own, and the cheaper quote cannot reach it. A quote that leaves out a cost line is never compared with the band, so the desk never has to argue about it later — it was never on the table.</p>
+  </section>
+
   <section class="panel" id="step-agent">
-    <h2>1 · Ask the desk, and let it question a supplier</h2>
+    <h2>2 · Ask the desk, and let it question a supplier</h2>
     <p class="note"><strong>Do:</strong> on <a href="index.html">the desk</a>, press <code>Ask the desk</code>. With no key, open ⚙ AI model settings and choose <code>Connect with OpenRouter</code>: you sign in at OpenRouter and approve a key for this site, with nothing to copy; it runs a free model with a daily limit. Then ask: <code>Settle Q-115. It is the cheapest quote, so ask SouthBay why the cold-chain line is missing.</code> When it reports back, ask it to settle <code>Q-114</code> and lock it.</p>
     <p class="note"><strong>See:</strong> the desk's agent calls the page's own settle action, so <code>Q-115</code> comes back <strong>INCOMPLETE</strong> from the same code the buttons run: no cold-chain line, no origin certificate. Before anything is sent to SouthBay Fresh, a consent card shows the site's name, its host and the first 140 characters of the request; nothing leaves until you press Allow. SouthBay's own agent then calls the shared quote read its site publishes (<code>website_get_supplier_quote</code>), executing it on the supplier's own origin — <code>127.0.0.1:9203</code> in the local four-site bundle — and answers from the returned lines; the published terms are a fallback only if that read is unavailable. The read also carries a stamp the page never prints — <code>readStamp.servingOrigin</code> and <code>readStamp.servingSince</code> — so you can see the answer was produced on SouthBay's own address at that moment, not recited from the page. The desk keeps that answer next to its own receipt. <code>Q-114</code> comes back <strong>PASS</strong>, and the lock opens this page's dialog, <code>Lock this price?</code>, with <code>Lock the price</code> and <code>Don't lock</code>: the browser asks you, not the model.</p>
     <p class="note"><strong>Proves:</strong> the agent decides nothing on its own: verdicts come from the page's code, another site is contacted only after you agree, and the one irreversible step is confirmed by you in the page. It also works the other way round: the desk's action bridge shares one read, <code>check_quote</code>, with every site, so another site's assistant can price-check a quote here without a receipt and without ever seeing your ceiling. Each supplier's bridge shares its quote read with this desk's address.</p>
@@ -74,7 +81,7 @@ Certificate: not yet attached - still being processed</pre>
   </section>
 
   <section class="panel" id="step-evidence">
-    <h2>2 · See how old the price is, and what that age allows</h2>
+    <h2>3 · See how old the price is, and what that age allows</h2>
     <p class="note"><strong>Do:</strong> settle <code>Q-114</code>, then open <a href="index.html#evidence-panel">How old is this band?</a> on the desk and press <code>7 days</code>, <code>38 days</code>, <code>68 days</code> and <code>Today</code>. Then type a quote into <em>Put your own number in</em>: it is dated today.</p>
     <p class="note"><strong>See:</strong> the receipt names the desk version it was decided on, the band and its sample, the sources, and <code>Current · 47 h left</code> — the 48-hour window, stated as policy rather than measured. It also carries <code>Price evidence: newest observation 15 Oct 2026, 38 days old on 22 Nov 2026 · aging</code>, contract-grade until 29 Nov 2026: the five worked quotes are dated 22 Nov 2026, the day the band was published. The replay shows the engine's model widening the same band with age, and its tier. A quote typed today settles on stale evidence with no lock button, and after 13 Jan 2027 the desk declines to price on this band at all.</p>
     <img src="tour/receipt-window.png" alt="A PASS receipt for Q-114: unit 1.45 inside the 1.15-1.89 band, 47 hours left, and the copy-message action" style="max-width:100%;border:1px solid rgba(0,0,0,.12);border-radius:10px">
@@ -83,7 +90,7 @@ Certificate: not yet attached - still being processed</pre>
   </section>
 
   <section class="panel" id="step-ledger">
-    <h2>3 · Edit your own record and watch the page find it</h2>
+    <h2>4 · Edit your own record and watch the page find it</h2>
     <p class="note"><strong>Do:</strong> settle a quote, export the ledger, open <a href="ledger.html">the ledger check page</a>, drop the file in, then change one price in the JSON and drop it in again.</p>
     <p class="note"><strong>See:</strong> <code>Chain intact</code> with one row per decision; after the edit, <code>Chain broken at entry 1</code>, naming the entry rather than denying the file.</p>
     <img src="tour/ledger-broken.png" alt="The ledger page after one price was edited: chain broken at entry 1" style="max-width:100%;border:1px solid rgba(0,0,0,.12);border-radius:10px">
@@ -91,7 +98,7 @@ Certificate: not yet attached - still being processed</pre>
   </section>
 
   <section class="panel" id="step-record">
-    <h2>4 · The daily record: sealed, countersigned by three suppliers, timestamped outside</h2>
+    <h2>5 · The daily record: sealed, countersigned by three suppliers, timestamped outside</h2>
     <p class="note"><strong>Do:</strong> open <a href="almanac.html">the daily record</a>, then <a href="anchor.html">the outside timestamp</a>.</p>
     <p class="note"><strong>See:</strong> the record reports <code>Chain intact</code> with the number of days sealed since 2026-12-12, lists all 19 cells with their sample sizes, and verifies each Ed25519 signature in the tab. Below it, <code>Countersigned by the three suppliers</code>: three rows, <code>valid</code>, <code>same head, same entries</code>, each statement served from GreenBank, SouthBay or EastPort on its own domain, signed with its own key and fetched cross-origin. The timestamp page shows the token DigiCert returned for a sealed day: <code>Covers sha256:BzS-x9wUpEpcX9bY…</code>, <code>Issued at Dec 12 13:24:14 2026 GMT</code>, serial <code>0xDA15D6E2…</code>, 6,008 bytes, with the authority's root certificate in the same folder.</p>
     <img src="tour/almanac-witness.png" alt="Three supplier countersignature rows: valid, same head, same entries" style="max-width:100%;border:1px solid rgba(0,0,0,.12);border-radius:10px">
@@ -103,7 +110,7 @@ Certificate: not yet attached - still being processed</pre>
   </section>
 
   <section class="panel" id="step-verifier">
-    <h2>5 · Take the verifier and the rule with you</h2>
+    <h2>6 · Take the verifier and the rule with you</h2>
     <p class="note"><strong>Do:</strong> open <a href="component/README.md">the component</a>: a receipt format, a countersignature format and a 48-line verifier with no dependencies. Then open <a href="component/vectors.json">the rule as twenty-four answers</a>.</p>
     <p class="note"><strong>See:</strong> <code>node component/verify_receipt.mjs component/samples/receipt.json</code> prints <code>"signature": true, "hash": true</code> with nothing from this repository, this domain or our key. The vectors give both edges of each band, one cent either side, four refusal shapes and a quote whose freight is larger than its price, in two markets, with the verdict the desk gives for each; <code>node component/check_vectors.mjs ./your-judge.js</code> tells you whether your implementation makes the same calls.</p>
     <p class="note"><strong>Proves:</strong> the part another team needs leaves with them. An agent can use the same rule without a browser too: <code>node mcp/oneload-mcp.mjs</code> is a five-tool MCP server that fetches the desk's own <code>judge.js</code> and data, so it cannot drift from the page.</p>

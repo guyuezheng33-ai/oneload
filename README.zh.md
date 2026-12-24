@@ -2,11 +2,11 @@
 
 > English (full): [README.md](README.md)
 
-食品价格会过期。One Load 是一个买家报价台加三个供应商站：每一站都有自己的地址和自己的 agent；买家台的 agent 隔着域名去问供应商的 agent（先弹 consent 卡征得同意），供应商的 agent 在自己的 origin 上执行本站共享的报价 read、按返回的行回答，买家台再给出自己的收据。价格年龄正是这笔交易需要一条拒答规则的原因：过期的价格不该配同样的报价窗口——同一格（番茄 C1/SYR，最新观测 2026-09-15）同一笔 0.41 美元/公斤报价，在 9-22 报价时数据 7 天、10-23 时 38 天、11-22 时 68 天，加宽倍数分别为 ×1.117 / ×1.633 / ×2.133（逐格见 NUMBERS.md §4）；订多少、几天出手、哪行签，写在同一张单上。
+食品价格会过期。One Load 是一台买家报价台加三个供应商站：报价板上摆着五份报价，价格带是公开的 WFP 零售价（1.15–1.89 美元/公斤，836 条观测）。**Q-114** 报 1.45、落地 1.95，落在带内，两下点击就锁下 20,000 公斤；**Q-115** 报 1.38——全场最便宜——回来是 **INCOMPLETE**：没有冷链那一行、没有产地证，于是没有可锁的东西，它省下的 0.07 在整车上是 1,400 美元，但那是记在没人写下的那一行上的省钱。买家台的 agent 隔着域名去问供应商的 agent（先弹 consent 卡征得同意），供应商的 agent 在自己的 origin 上执行本站共享的报价 read、按返回的行回答。价格年龄正是台子会拒答的原因：缺一行成本的报价不参与比较，太旧的带子宁可不报也不猜。
 
 公开的台子对自己的价格带也用同一条规则：每张回执都写明，在报价日期那天，这条带最新的价格已经有多旧。最新观测是 2026-10-15，五个示例报价的日期是 2026-11-22（38 天，`aging`，PASS 可以锁价）。在台子上手填的报价按填写当天计日期：用今天的日期只会得到 exploratory 答案、不能锁价；要看完整锁价流程，请把日期设为 2026-11-22（手填面板上有一键按钮 “Use 22 Nov 2026 — the band's own date”）。证据进入 stale 后照常结算、照常显示，但不能锁价；2027-01-13（90 天）之后，台子对这条带直接不再报价。页面上的 *How old is this band?* 面板把同一条带回放到 7、38、68 天。页面从生成文件读取引擎的分档与衰减参数，`tests/test_evidence_age_parity.py` 把浏览器算出的数字与 `qd.staleness.model` 对拍。
 
-无 key 评委路径：首屏第三颗按钮「看两个 agent 做一笔交易（3 分钟，不用 key）」直达 `tour.html#step-agent`；导览第 1 步贴有 2026-12-16 一次真实运行的截图——由参赛者用自己的 key 跑，供应商在它自己的地址 127.0.0.1:9203 执行共享 read，返回 Q-115 的 1.38 / 0.30。不想开浏览器也可以在仓库根运行 `node awp-workspace/awp/tools/judge_path.mjs`，七条检查后以 READY 结束。
+无 key 评委路径：首屏按 **Settle Q-114** 再按 **Lock the price**，两下就把这车货买下来，订单框印出 `O-001 · locked purchase intent`（Q-114 · GreenBank Supply · landed 1.95 USD/kg）；再按 **Settle Q-115**，看台子怎么拒掉更便宜的那一行。想直接进导览：<https://guyue001aaa-oneload-desk.static.hf.space/tour.html#step-buy>（第 1 步是锁单）。第三颗按钮「看两个 agent 做一笔交易（3 分钟，不用 key）」进的是导览第 2 步 `tour.html#step-agent`，贴有 2026-12-16 一次真实运行的截图——由参赛者用自己的 key 跑，供应商在它自己的地址 127.0.0.1:9203 执行共享 read，返回 Q-115 的 1.38 / 0.30。不想开浏览器也可以在仓库根运行 `node awp-workspace/awp/tools/judge_path.mjs`，七条检查后以 READY 结束。
 
 ## 现在是什么
 
@@ -45,7 +45,7 @@ node scripts/demo.mjs --stop
 
 **公网四站（HTTPS，四个独立 origin，无需安装）**：
 
-- 先看导览：<https://guyue001aaa-oneload-desk.static.hf.space/tour.html>（五步，第一步就是台子的 agent：用 Connect with OpenRouter 免粘贴拿 key；每步写清「点哪里 / 看到哪句原文 / 证明了什么」）
+- 先看导览：<https://guyue001aaa-oneload-desk.static.hf.space/tour.html>（六步，第一步就是锁下这车货；第 2 步是台子的 agent，用 Connect with OpenRouter 免粘贴拿 key；每步写清「点哪里 / 看到哪句原文 / 说明了什么」）
 - 第三方时间戳：<https://guyue001aaa-oneload-desk.static.hf.space/anchor.html>（DigiCert 的 RFC 3161 令牌，覆盖当天文件的确切字节，页面给出离线校验命令）
 - 一屏架构图：<https://guyue001aaa-oneload-desk.static.hf.space/architecture.html>（谁签什么，30 秒读完；并说明哪些没被证明）
 - 可复用组件：`component/`（回执格式 + witness 格式 + 48 行零依赖验签器，附两份真样例；`node component/verify_receipt.mjs component/samples/receipt.json` 打印 `"signature": true, "hash": true`，不依赖本仓、本域名或我们的私钥）

@@ -25,7 +25,7 @@ One Load
 ### Elevator pitch — 200 characters
 
 ```
-A food price expires. One Load is a buyer's desk and three supplier agents: the desk asks across domains, refuses the cheaper quote that cannot ship, and locks the load when the price holds.
+A food price expires. A buyer's desk and three supplier agents: the desk asks across domains, refuses the cheaper quote missing a cold-chain line, and locks 20,000 kg when the price holds.
 ```
 
 ### Elevator pitch — the longer field, if there is one (76 words)
@@ -57,7 +57,7 @@ with the published figures used only as a fallback. The read carries a stamp the
 — which address served it and the moment that copy started serving — so the answer is visibly
 produced now rather than recited. The desk keeps that answer next to its own receipt.
 Q-114 passes, and locking it opens the page's own confirmation: you decide, not the model. No key?
-The tour's first step shows a recorded real run of exactly this cross-site exchange, and the buttons
+The tour's second step shows a recorded real run of exactly this cross-site exchange, and the buttons
 run the same rule with no model.
 
 Every page carries the same four-site strip, so one judge can stand on the buyer's side and then on
@@ -186,7 +186,7 @@ own provider, and nothing is charged to this site. A default low-cost model is o
 also offers free ones.
 
 No key needed to judge the product. The settlement buttons run the same site actions and the same
-refusals with no model at all, and the tour's first step is a recorded run of the live cross-site
+refusals with no model at all, and the tour's second step is a recorded run of the live cross-site
 exchange with its raw trace. With a visitor's own key, the page calls the published network through
 that provider; the keyless path runs the same published network by script.
 ```
@@ -388,7 +388,7 @@ about a second, so a judge who wants the intact and the tampered case can produc
 trusting our screenshots.
 
 Judges may choose to judge solely from the text, images and video, without running the project. The
-no-key cross-site proof therefore lives in the tour's first step — a recorded real run,
+no-key cross-site proof therefore lives in the tour's second step — a recorded real run,
 `tour/w2-real-run-southbay-consent-answer.png` — and in the stills under
 `awp-workspace/awp/deploy/shots/w3-narrative/`: the first screen at 1366×768 and 390×844, and the
 typed-quote date states. When the judge's "today" cannot reach a lock — stale, or past the band's

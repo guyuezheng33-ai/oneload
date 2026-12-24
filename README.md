@@ -1,26 +1,28 @@
 # One Load (一车货)
 
-**A food price expires. One Load is one buyer's quote desk and three supplier sites, each with its own address and its own agent: the desk's agent asks a supplier's agent across domains, behind a consent card, and the supplier's agent answers from the shared quote read on its own origin; the desk then issues its own receipt.**
+**A food price expires. One Load is a buyer's quote desk: settle a quote against a public WFP price band, then lock the load — 20,000 kg, one landed price, two clicks.**
 
-One Load is a buyer's quote desk for fresh produce. Four origins, four addresses, four agents: the desk's agent settles supplier quotes against a public WFP price band, asks the three supplier agents across domains only after you agree, and each supplier agent answers from the shared quote read its own site publishes. The price age is why the desk has a refusal rule: a quote missing a cost line is never compared, and stale evidence is shown but never locked.
+One Load is a buyer's quote desk for fresh produce. Four origins, four addresses, four agents. The board carries five quotes and the desk settles each one against the same public band (1.15–1.89 USD/kg): **Q-114** asks 1.45, lands at 1.95 and locks 20,000 kg. **Q-115** asks 1.38 — the cheapest on the board — and comes back **INCOMPLETE**, no cold-chain line and no certificate, so there is nothing to lock; the 0.07 it saves is 1,400 USD on the load, and it is not a saving you can bank on a line nobody stated. The desk's own agent asks the three supplier agents across domains only after you agree, and each supplier agent answers from the shared quote read its own site publishes. Price age is why the desk refuses: a quote missing a cost line is never compared, and a band too old to price is refused rather than guessed at.
 
 - Desk: <https://guyue001aaa-oneload-desk.static.hf.space/>
-- Five-step tour, agent first (step 1 is a recorded real cross-site run, no key): <https://guyue001aaa-oneload-desk.static.hf.space/tour.html#step-agent>
+- 60-second path, buy first, no key (step 1 is the lock; step 2 is a recorded real cross-site run): <https://guyue001aaa-oneload-desk.static.hf.space/tour.html#step-buy>
 - Repository: https://github.com/guyuezheng33-ai/oneload
 - Video (two minutes): `<YouTube URL>`
 
-**No key, three minutes:** press **See two agents do a deal (3 min, no key)** on the desk's first screen, or open the tour's first step directly: <https://guyue001aaa-oneload-desk.static.hf.space/tour.html#step-agent>. It shows a recorded real run of the desk asking SouthBay's agent — the supplier executed the shared read on its own address (127.0.0.1:9203 in the local bundle) and returned Q-115 unit 1.38 / freight 0.30.
+**No key, sixty seconds:** on the desk's first screen press **Settle Q-114**, then **Lock the price** — the order box prints `O-001 · locked purchase intent`, Q-114 · GreenBank Supply · landed 1.95 USD/kg. Then press **Settle Q-115** and watch the desk refuse the cheaper line. Or open tour step 1 directly: <https://guyue001aaa-oneload-desk.static.hf.space/tour.html#step-buy>.
+
+**Watch two agents do the deal:** press **See two agents do a deal (3 min, no key)** on the desk's first screen. It shows a recorded real run of the desk asking SouthBay's agent — the supplier executed the shared read on its own address (127.0.0.1:9203 in the local bundle) and returned Q-115 unit 1.38 / freight 0.30.
 
 **Try the agent:** on the desk press **Ask the desk**, then in ⚙ AI model settings choose **Connect with OpenRouter** (nothing to paste; free model, daily limit), and ask *"Settle Q-115. It is the cheapest quote, so ask SouthBay why the cold-chain line is missing."* No key: **Settle without a key** runs the same rule with no model.
 
 **Check it, one command:** `node awp-workspace/awp/tools/judge_path.mjs` — seven checks, ends in `READY`; six run offline, and one recomputes verdicts from the public desk's published judge.js, bands and quotes.
 
-## Evidence: the full path, and why it matters
+## What stands behind the price
 
-> **The line you have to defend tomorrow.** A wholesaler signs one landed price for a truck of tomatoes. Forty-eight hours later the range that number was checked against has expired, the month has moved the price by more than half that range, and the only record of why the number was right is a spreadsheet nobody can verify. One Load issues a receipt instead: it says which public band the line was measured against, which months of prices that band covers, when the window closes, and which rule produced the verdict — and then it makes that record **harder to take back every day it exists**.
+> **One price, one truck, and a shelf life on the number.** Fresh produce is bought on a landed price, and that price is checked against a public range that ages. Across 19 published cells and 385 month-to-month moves, the price moved a median **5.4%** in 30 days, **29.1%** at the 90th percentile, and **13.2%** of moves landed outside the range published the month before. One Load turns that range into a buying decision: settle the quote, lock 20,000 kg at one landed price. Every receipt then says which band the line was measured against, which months of prices that band covers, when the window closes, and which rule produced the verdict — and the desk's daily record is what makes that receipt **harder to take back every day it exists**.
 
 **60 seconds, no install** — ten links, in this order:
-1. <https://guyue001aaa-oneload-desk.static.hf.space/tour.html> — the whole story in five steps, starting with the desk's agent (no key to paste: *Connect with OpenRouter*), with the exact strings each step produces and screenshots of the failure cases.
+1. <https://guyue001aaa-oneload-desk.static.hf.space/tour.html> — the whole story in six steps, starting with the lock (buy first, then see what the desk refuses to buy), with the exact strings each step produces and screenshots of the failure cases.
 2. <https://guyue001aaa-oneload-desk.static.hf.space/> — settle `Q-114` on the desk (PASS, unit 1.45, landed 1.95) and settle `Q-116` (FAIL, 1.95 = 3.2% over the 1.89 edge). Same rule, different verdict, one click each.
 3. <https://guyue001aaa-oneload-desk.static.hf.space/almanac.html> — the desk's daily sealed record: every hash recomputed in your browser, and the same head signed by the three supplier origins (fetched cross-origin, Ed25519 checked in the tab).
 4. <https://guyue001aaa-oneload-desk.static.hf.space/proof.html> — the captured four-origin round trip: one desk receipt, four origins, four signatures, and the independent JavaScript recomputation on two of them.

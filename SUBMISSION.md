@@ -2,11 +2,13 @@
 
 > 本文件是 Devpost 提交字段与视频分镜的**权威文案**，数字一律以 `awp-workspace/quote_desk_v2/artifacts/` 与 `NUMBERS.md` 为准。对外发布（登录 Devpost、上传视频、部署公网）由 owner 完成；agent 只准备材料，不代提交。
 
-## Devpost 首句
+## Devpost 首句（200 字符字段，实填 188 字符）
 
-> A food price expires. An expired price should not get the same quoting window — on the same tomato cell (C1/SYR), the same 0.41 quote is widened ×1.117 at 7 days old and ×2.133 at 68 days, shrinking the sell-by window from 5 to 2 days, and puts the order, the sell-by window and the line to sign on one sheet.
+> A food price expires. A buyer's desk and three supplier agents: the desk asks across domains, refuses the cheaper quote missing a cold-chain line, and locks 20,000 kg when the price holds.
 
-（中文对照：食品价格会过期，过期的价格不该配同样的窗口——同一行按数据旧到什么程度自动加宽，订多少、几天出手、哪行签写在同一张单上。）
+（中文对照：食品价格会过期。一台买家台加三个供应商 agent：台子隔着域名去问，拒掉缺冷链那一行的更便宜报价，价格站得住就把 20,000 公斤锁下来。）
+
+若还有第二行（数据年龄 → 报价窗口，同一格 C1/SYR、同一笔 0.41 报价，报价日期不同 → 数据年龄不同，窗口就不一样）：
 
 **可迁移性一句话（评委问「是不是只对菲律宾番茄成立」时照录）**：The same `judge.js` runs a second corridor — Malaysian red onion, a different provider at daily premise level, its own band (0.836–1.675 USD/kg, 13,119 premise-months, 82.8% of held-out months inside) and its own five quotes (3 PASS · 1 INCOMPLETE · 1 FAIL at +6.3%); not one line of the rule changed, and a test fails if the rule ever learns which market it is judging.
 

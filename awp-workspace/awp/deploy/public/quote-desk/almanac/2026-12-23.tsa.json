@@ -1,0 +1,22 @@
+{
+  "kind": "oneload.almanac.tsa",
+  "version": 1,
+  "date": "2026-12-23",
+  "file": "2026-12-23.json",
+  "sha256_hex": "5a8765ae82814565ecd0299a45d44f84c71b00dcda8b0fd5ab588142cf8f0407",
+  "sha256": "sha256:WodlroKBRWXs0CmaRdRPhMcbANzaiw_Vq1iBQs-PBAc",
+  "tsa": {
+    "url": "http://timestamp.digicert.com",
+    "operator": "DigiCert",
+    "gen_time": "Dec 23 08:40:09 2026 GMT",
+    "serial": "0xDA8EA2C2556BE58D4504D3F60E815EAF",
+    "policy": "2.16.840.1.114412.7.1",
+    "status": "Granted."
+  },
+  "token": "2026-12-23.json.tsr",
+  "token_bytes": 6007,
+  "root": "tsa/digicert-trusted-root-g4.pem",
+  "verify": "openssl ts -verify -in 2026-12-23.json.tsr -data 2026-12-23.json -CAfile tsa/digicert-trusted-root-g4.pem",
+  "proves": "the exact bytes of this day file existed no later than the stamped time, and the timestamp was signed by a third-party TSA, not by this desk",
+  "does_not_prove": "that the numbers are right, or that no later day was ever written"
+}

@@ -1,13 +1,14 @@
 # 一车货（One Load）
 
-> **English summary.** One Load is a buyer's quote desk for fresh produce, with an assistant that
-> can question three supplier sites. It settles supplier quotes against a price band built from
-> 15,941 public WFP observations, refuses quotes that leave out a cost line (INCOMPLETE), and
-> records each decision as a receipt with a 48-hour window in a hash-chained ledger the buyer
-> keeps. Once a day the desk seals its 19 cells into a signed file, three supplier origins
-> countersign what they saw, and DigiCert timestamps the file. The notes below are the owner's
-> working notes in Chinese, kept as written on their dates; for the current, measured state read
-> [README.md](README.md).
+> **English summary.** One Load is a buyer's quote desk for fresh produce: five supplier quotes on
+> one board, settled against a price band built from 15,941 public WFP observations, and a lock that
+> buys 20,000 kg at one landed price — Q-114 asks 1.45, lands 1.95, and locks; Q-115 asks 1.38 and
+> comes back INCOMPLETE for a missing cold-chain line, so there is nothing to lock. Refusing a quote
+> that leaves out a cost line is the product. Each bought load keeps a receipt with a 48-hour window
+> in a hash-chained ledger the buyer holds. Once a day the desk seals its 19 cells into a signed file,
+> three supplier origins countersign what they saw, and DigiCert timestamps the file. The notes below
+> are the owner's working notes in Chinese, kept as written on their dates; for the current, measured
+> state read [README.md](README.md).
 
 标语：食品价格会过期。过期的价格不该配同样的报价窗口。
 

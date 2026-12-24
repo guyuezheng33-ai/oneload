@@ -63,7 +63,7 @@
 <p class="ol-en">One Load is one buyer's desk and three supplier sites, each with its own agent and address. The desk asks a supplier's agent across domains; the supplier answers from its own read; the desk prices that answer against a measured band and decides. Q-115 asks the lowest price on the board, 1.38, and is refused: no cold-chain line, no certificate. Q-114 asks 1.45 landed, prices inside the band, and the desk locks the load — 20,000 kg, in the ship window the supplier states.</p>
 <p class="ol-sub">A quote missing a cost line is never compared, and a band too old to stand behind cannot lock a price. That refusal is why the lock is worth anything: the load goes to the quote that can actually ship.</p>
 <ol class="ol-stages"><li class="ol-1">Order</li><li class="ol-2">Stock</li><li class="ol-3">Ship</li></ol>
-<p class="ol-line">Each supplier's agent runs the shared quote read on its own origin; published terms are a fallback only.</p>
+<p class="ol-line"><strong>Why the price expires:</strong> across 19 published cells and 385 month-to-month moves, the price moved a median <strong>5.4%</strong> in 30 days, the 90th percentile <strong>29.1%</strong>, and <strong>13.2%</strong> of moves landed outside the band published the month before.</p>
 </section>
 <header class="masthead">
   <div class="hero-text">
@@ -75,7 +75,7 @@
     <a href="#settle-panel" style="border:1px solid #1f6f5c;color:#1f6f5c;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600">Buy a load, no key</a>
     <a href="tour.html#step-agent" id="see-deal" class="see-deal" style="background:#1c2124;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">See two agents do a deal (3 min, no key)</a>
   </div>
-  <p class="note" style="margin:4px 0 0"><strong>No key and no sign-in?</strong> The dark button opens the tour's first step: a recorded real run of the desk asking SouthBay's agent, consent card and Q-115 figures on screen. One command instead: <code>node awp-workspace/awp/tools/judge_path.mjs</code> — seven checks, ends <code>READY</code>, no key or server.</p>
+  <p class="note" style="margin:4px 0 0"><strong>No key and no sign-in?</strong> The dark button opens tour step 2: a recorded real run of the desk asking SouthBay's agent, consent card and Q-115 figures on screen. One command instead: <code>node awp-workspace/awp/tools/judge_path.mjs</code> — seven checks, ends <code>READY</code>, no key or server.</p>
   <p class="note" style="margin:4px 0 0">To try the live agent: ⚙ AI model settings → <strong>Connect with OpenRouter</strong> (free model, daily limit; nothing to copy).</p>
   <p class="lede">
     Why now: a quote arrives on the phone and you have minutes to answer it; six weeks later someone
@@ -88,7 +88,7 @@
     <a href="#assistant"><span>3</span>Ask</a>
     <a href="#more"><span>4</span>More</a>
   </nav>
-  <p class="note" style="margin:10px 0 0">If you are judging: the <a href="tour.html#step-agent"><strong>three-minute no-key path starts at tour step 1</strong></a> (a recorded cross-site run), and the full five-step tour says what each step proves. Reading this on a phone? <a href="mobile.html">the same desk on a 390&nbsp;px screen</a>.</p>
+  <p class="note" style="margin:10px 0 0">If you are judging: the <a href="tour.html#step-buy"><strong>path starts at tour step 1</strong></a> — settle Q-114, lock 20,000 kg — and step 2 is a recorded cross-site run. The full six-step tour says what each step shows. Reading this on a phone? <a href="mobile.html">the same desk on a 390&nbsp;px screen</a>.</p>
   </div>
   <figure class="hero-fig">
     <img src="hero-receipt.png" width="572" height="410" alt="Receipt R-001 for Q-114 from GreenBank Supply: PASS, landed 1.95 USD per kg from unit 1.45, freight 0.35 and cold chain 0.15, and its price evidence: newest observation 15 Oct 2026, 38 days old on 22 Nov 2026, aging, contract-grade until 29 Nov 2026.">
@@ -171,7 +171,7 @@
   </section>
 
   <section class="panel" id="settle-panel">
-    <h2>Settle a quote on this page</h2>
+    <h2>Buy the load: settle, then lock</h2>
     <p class="note">These buttons run the same deterministic settlement rule the assistant calls — no model and no API key. Each receipt states when it was issued and the 48 hours it stays current; after that it still verifies but no longer locks. A current PASS receipt can be locked after a confirmation dialog.</p>
     <div class="settle-bar" id="settle-bar"></div>
     <div id="receipt-list" aria-live="polite"></div>
@@ -180,7 +180,7 @@
 
   <section class="panel" id="own-quote-panel">
     <h2>Put your own number in</h2>
-    <p class="note"><strong>Date matters here: with today's date the desk either gives an exploratory answer that cannot be locked or, once the band is past its pricing window, declines to price at all — the live line below says which.</strong> To walk the complete lock-price flow, set the quote date to <strong>22 Nov 2026</strong> — the band's own date — with the button below: the band was published that day, 38 days after its newest observation, so a PASS is contract-grade and lockable. The five quotes above are a worked example. This form judges any tomato lot against the same band — 1.15–1.89 USD/kg, 836 observations, December phase (base month 11), 76.7% of held-out market prices inside the same range. Nothing is uploaded: the rule runs in this tab and the receipt goes into your ledger, not ours. Leave a cost line empty and the verdict comes back <strong>INCOMPLETE</strong> — that is the product, not a bug. The receipt always states how old the band's newest price is on the quote's date and whether a PASS on it can be locked; after 13 Jan 2027 the desk declines to price this band at all.</p>
+    <p class="note"><strong>Date matters here: 22 Nov 2026 is the band's own date.</strong> Press the button below and the date goes there, so a PASS on your own number comes back contract-grade and lockable, exactly like Q-114. With today's date the same number comes back exploratory and unlocked, and after 13 Jan 2027 the desk declines to price this band at all. The five quotes above are a worked example. This form judges any tomato lot against the same band — 1.15–1.89 USD/kg, 836 observations, December phase (base month 11), 76.7% of held-out market prices inside the same range. Nothing is uploaded: the rule runs in this tab and the receipt goes into your ledger, not ours. Leave a cost line empty and the verdict comes back <strong>INCOMPLETE</strong> — the desk would rather say that than price a line nobody stated. Every receipt states how old the band's newest price is on the quote's date, and whether a PASS on it can be locked.</p>
     <p class="own-date-status" id="own-date-status" role="status" aria-live="polite"></p>
     <div class="own-quote-form">
       <label class="own-field">Unit price (USD/kg)
@@ -206,7 +206,7 @@
   </section>
 
   <section class="panel" id="ledger-panel">
-    <h2>Your decision ledger</h2>
+    <h2>What you bought, and what you turned down</h2>
     <p class="note">Every settlement is appended here, in this browser, and each entry hashes the one before it. The desk never sees this file. Export it when you want to hand your record to someone: <a href="ledger.html">the ledger check page</a> recomputes the chain with no server, no key and no reliance on whoever sent it.</p>
     <div class="ledger-actions">
       <button type="button" class="ghost" id="ledger-export">Export the ledger (JSON)</button>
@@ -265,7 +265,7 @@
   </section>
 
   <section class="panel boundary">
-    <h2>Evidence and reproducibility</h2>
+    <h2>How the band was measured</h2>
     <ul class="claims">
       <li>The same <code>quote.verdict@1.0</code> computation runs on four separate origins. In the captured four-origin round trip (<code>node scripts/demo.mjs --deep</code>, 2026-12-08), all four origins return the same desk receipt <code>rc_qd_99d28d94c4cb62</code> with the same verdict, band and <code>params_hash</code>; each origin then issues its own AWP outer receipt signed by its own key (different receipt ids and signatures). Two origins also recompute independently in JavaScript at request time — GreenBank runs <code>band_parity.mjs</code> on the raw band and SouthBay runs <code>verdict_js.mjs</code> on verdict/tier/band, both reporting <code>matches_desk: true</code>; the same JS implementations match the Python desk on 19/19 bands and 494/494 verdicts. The captured run is published on the <a href="proof.html">protocol proof page</a>.</li>
       <li>A clean clone passes the root and engine test suites, the JSON-Schema checks for receipts and captured responses, and offline receipt recomputation — the exact commands are in the repository README.</li>
