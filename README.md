@@ -7,7 +7,7 @@ One Load is a buyer's quote desk for fresh produce. Four origins, four addresses
 - Desk: <https://guyue001aaa-oneload-desk.static.hf.space/>
 - 60-second path, buy first, no key (step 1 is the lock; step 2 is a recorded real cross-site run): <https://guyue001aaa-oneload-desk.static.hf.space/tour.html#step-buy>
 - Repository: https://github.com/guyuezheng33-ai/oneload
-- Video (two minutes): `<YouTube URL>`
+- Video (60 seconds, the purchase first): `<YouTube URL>`
 
 **No key, sixty seconds:** on the desk's first screen press **Settle Q-114**, then **Lock the price** — the order box prints `O-001 · locked purchase intent`, Q-114 · GreenBank Supply · landed 1.95 USD/kg. Then press **Settle Q-115** and watch the desk refuse the cheaper line. Or open tour step 1 directly: <https://guyue001aaa-oneload-desk.static.hf.space/tour.html#step-buy>.
 

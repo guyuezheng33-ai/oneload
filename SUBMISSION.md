@@ -36,7 +36,7 @@
 | --- | --- |
 | Live demo URL | `https://guyue001aaa-oneload-desk.static.hf.space/`（desk，四个 origin 见描述）。已上线、HTTPS、官方 `check_partner.mjs` 四站全 `OK`；不要把 trycloudflare 临时隧道当提交链接。 |
 | Repository | https://github.com/guyuezheng33-ai/oneload （公开，含 `awp-workspace/` 目录，`main` 分支，4 个提交，0 个私钥；本地包 `OneLoad-public` 已推送至该 remote）。 |
-| Video | 2 分钟以内、本人讲解（not AI generated）、YouTube 公开、无第三方商标与版权音乐；分镜见下，agent 不代录、不代传。 |
+| Video | 60 秒（上限 2 分钟）、本人讲解（not AI generated）、YouTube 公开、无第三方商标与版权音乐；分镜与逐字稿见下与 `_video/YOUTUBE.md`，agent 不代录、不代传。 |
 
 **两个在线入口的区别（描述里要讲清，避免评委混淆）**：主入口是四站 agentic-web 演示（跨 origin agent、consent 卡、跨站回执、`/proof.html`），纯静态、无后端；HF 镜像 <https://guyue001aaa-one-load.static.hf.space/> 是 Python desk 的 19 格数据可视化单页（`cells.json` 由脚本导出），只作补充，不是主入口。
 
@@ -53,24 +53,24 @@
 5. 逐站 `curl https://<origin>/agent-manifest.json`：200 且 `allowed_peers` 恰为另外三个 https origin；再开 `https://<desk-origin>/proof.html` 确认 B8 证据页与四站外层回执表正常。
 6. 浏览器 agent 对话用 BYOK（Settings 填 OpenRouter / Google AI Studio / Groq key）；默认 `llm_router` 是 `https://api.otari.ai/api/v1` 且 `mock:false`，免 key 是否在评委浏览器可用未证实，公网演示要么配公开演示网关 key（**勿把私钥写进公开仓**），要么明确标注 BYOK。
 
-## 演示分镜（2026-12-16 起：agent 优先，8 个镜头，约 2:00；本人英文讲解）
+## 演示分镜（60 秒，8 拍；本人英文讲解，浏览器真实画面）
 
-> 采集脚本是 `awp-workspace/awp/tools/film.mjs`，字幕与混音是 `tools/film_assemble.mjs`，录音清单和完整步骤在 `_video/YOUTUBE.md`。旧版 13 镜头的成片（`_video/oneload-demo.mp4`，合成引导音）不要上传。下表的时间来自 2026-12-16 本地四站的干跑（无 key，共 119.1 秒）；带 key 的真实采集里，ask 和 consent 两镜会更长。
+> 一次连续的买货：五笔报价在一张板上，最便宜的因缺成本行被拒，下一笔落进公开带、被买下，买完才看价格背后站着什么。素材是公网 desk 的真实截图（无头 Edge over CDP，`_video/stills_60s.mjs`），字幕与混音由 `_video/film_assemble_60s.mjs` 合成，逐字稿与录音清单在 `_video/YOUTUBE.md`。成片 `_video/oneload-60s.mp4`；只有带引导音的 `oneload-60s-timing.mp4` 和旧片 `oneload-demo.mp4` 不得上传。
 
-| 时间（干跑） | 镜头 | 画面（真实页面 / 操作） | 旁白（逐字，与字幕一致） |
+| 时间 | 拍 | 画面（真实页面） | 旁白（逐字，与字幕一致） |
 |---|---|---|---|
-| 0:00–0:12 | `open` | desk 首屏："A food price expires."，鼠标停在 Ask the desk | A food price expires. The data behind a quote gets older every day, and a buyer should know how old. |
-| 0:12–0:39 | `ask` | 点 Ask the desk → 输入问句 → agent 调页面自己的结算动作，Q-115 为 INCOMPLETE | I ask the desk's agent about the cheapest quote. It runs the same code as the buttons: no cold-chain line, no certificate, so it can't be compared at all. |
-| 0:39–0:59 | `consent` | SouthBay Fresh 的 consent 卡 → Allow → SouthBay 的 agent 按它公布的条款回答，desk 记为供应商说法 | Before it contacts SouthBay Fresh, on SouthBay's own site, it asks me. SouthBay answers from its own published quote, and the desk keeps that as a claim next to its record. |
-| 0:59–1:19 | `evidence` | Q-114 PASS 收据上的 Price evidence 行（38 天，aging）→ 回放 7 / 38 / 68 天 | Q-114 passes, and the receipt says how old the price data is. At seven days the band is tight. At sixty-eight it is twice as wide, and a PASS on it can no longer be locked. |
-| 1:19–1:31 | `lock` | Lock Q-114 → 页面自己的 "Lock this price?" → Lock the price → O-001 | Locking is the one step that can't be undone, so the browser asks me, not the model. |
-| 1:31–1:41 | `others` | 助手区的 "Other sites can ask too"（check_quote 共享给所有站）→ 架构页的可复用验证器 | Other agent sites can ask this desk the same question. It shares a read-only price check. |
-| 1:41–1:52 | `record` | 每日记录 → 三家供应商会签 → DigiCert 令牌页 | Every day the desk seals its prices, three supplier sites countersign them, and DigiCert timestamps the file. |
-| 1:52–1:59 | `address` | 地址卡（film_assemble 叠加 `_video/endcard.png`） | One Load. Try it at the address on screen. |
+| 0:00–0:03 | `open` | 片头卡："A food price expires." | A food price expires. |
+| 0:03–0:10 | `hero` | 公网 desk 首屏：一张板、五笔报价、按钮 `Buy a load, no key` | One buyer's desk, three supplier agents, five quotes on one board, and one load to buy. |
+| 0:10–0:20 | `q115` | Q-115 收据：INCOMPLETE、unit 1.38、卡上只有 `Copy the message to send`、没有锁键 | The cheapest quote asks one point three eight. No cold-chain line, no certificate. Incomplete. There is no lock to press. |
+| 0:20–0:30 | `q114` | Q-114 收据：PASS、landed 1.95、`Lock Q-114 — irreversible` | The next quote asks one point four five. Inside the published band, landed at one point nine five, and this one can be locked. |
+| 0:30–0:36 | `dialog` | 页面自己的对话框 `Lock this price?`，按钮 `Lock the price` / `Don't lock` | Locking cannot be undone, so the page asks me, not the model. |
+| 0:36–0:44 | `order` | 两栏对照帧（左被拒 / 右已买）→ 订单框 `O-001 · locked purchase intent` | Twenty thousand kilos bought. The seven cents the cheap quote saved is fourteen hundred dollars on a line nobody stated. |
+| 0:44–0:53 | `standing` | 载着这笔订单的 Q-114 收据（含 `Bought: O-001` 一行）→ 每日封印与三家供应商会签页 | The receipt says how old the price was: thirty-eight days. Every night the desk seals it, and a timestamp authority signs it. |
+| 0:53–0:58 | `end` | 地址卡：`guyue001aaa-oneload-desk.static.hf.space` | One Load. Try it at the address on screen. |
 
-**怎么录**：在一个 PowerShell 窗口里设 `$env:ONELOAD_FILM_KEY`（OpenRouter key，免费模型即可；脚本只从环境变量读，不打字、不打印，设置面板全程收起、不入镜），在 `awp-workspace/awp` 下运行 `node tools/film.mjs --capture-only`（加 `--local` 先在本地四站彩排），控制台在 ask 镜里必须出现 `consent card on screen`；然后在仓库根运行 `node _video\build_frames30.mjs`，按 `_video/YOUTUBE.md` 的清单录 8 段 WAV 放进 `_video\vo\`，最后 `node tools/film_assemble.mjs`。没有这 8 段里的任何一段时，film_assemble 会拒绝运行，所以旧的合成引导音不可能混进新片。
+**怎么录（约 15 分钟）**：用 Windows 录音机或手机录音，按上表录 8 段 WAV，命名 `open/hero/q115/q114/dialog/order/standing/end.wav`，放进 `_video\vo60\`；仓库根运行 `node _video\film_assemble_60s.mjs`，脚本只要看到 `vo60\` 里八段齐全就只用你的声音，合成引导音不可能混进成片。它输出 `_video/oneload-60s.mp4`（57.6 秒，1920×1080，30fps，H.264+AAC），再用 `_tools\ffmpeg.exe -hide_banner -i _video\oneload-60s.mp4` 核对 `Duration:`。
 
-**口径**：在本包的运行时下，SouthBay 的 agent 回答的是它公布的条款，不是实时调用 `get_supplier_quote`；旁白说的是 "answers from its own published quote"，与此一致。agent 对话必须是真实运行的结果，不得用动画或拼接冒充。前 30 秒的画面和旁白都不出现 audit、verification、gate、acceptance、trust、reliability。
+**口径**：视频里的每个数字在说出口时都在画面上；前 30 秒的画面、旁白和字幕都不出现 audit、verification、gate、acceptance、trust、reliability。画面全部来自公网四站的真实运行页面，不用动画或拼接冒充；录制说明与合成边界见 `AI_DISCLOSURE.md`（合成音轨只作节奏参考，最终由本人声音替换）。
 
 **TI 这一层的准确口径（视频/描述都按此说，不要说「四次独立估计」或「四站 sha 相同」）**：
 

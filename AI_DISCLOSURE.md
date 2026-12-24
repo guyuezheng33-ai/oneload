@@ -41,8 +41,10 @@ version was translated and updated on 2026-12-16 with an AI coding assistant.
 ## The demo video
 
 The submitted video is narrated by the entrant. The working cut in `_video/` was assembled with a
-synthesised guide track for timing only, and that track is replaced by the entrant's own voice
-before upload.
+synthesised guide track for timing only (`_video/oneload-60s-timing.mp4`, 57.6 s), and the uploaded
+`_video/oneload-60s.mp4` is rebuilt from the entrant's own voice recordings in `_video/vo60/` by
+`_video/film_assemble_60s.mjs`, which uses the guide track only when those files are absent. Every
+picture in either cut is a screenshot of the public sites running.
 
 ## How a judge can check
 
