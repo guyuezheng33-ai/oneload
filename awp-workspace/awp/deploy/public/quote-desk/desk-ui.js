@@ -164,9 +164,12 @@ function renderReceipts() {
       }).join("");
       const sources = (r.sources || []).map((s) =>
         `<p class="source">· ${esc(s.label)}${s.url ? ` — <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">source</a>` : ""}</p>`).join("");
-      const lock = r.verdict === "PASS" && state === "current" && !(r.evidence && r.evidence.exploratory)
-        ? `<button type="button" class="ghost lock-btn" data-quote="${esc(id)}" data-receipt="${esc(r.receiptId)}">Lock ${esc(id)} — irreversible</button>`
-        : "";
+      const bought = page.order && page.order.quoteId === id ? page.order : null;
+      const lock = bought
+        ? `<p class="note lock-done">Bought: ${esc(bought.orderId)} · locked purchase intent · ${esc(bought.landed)} USD/kg, ${esc(bought.lockedAt)}.</p>`
+        : r.verdict === "PASS" && state === "current" && !(r.evidence && r.evidence.exploratory)
+          ? `<button type="button" class="ghost lock-btn" data-quote="${esc(id)}" data-receipt="${esc(r.receiptId)}">Lock ${esc(id)} — irreversible</button>`
+          : "";
       return `<article class="receipt" data-quote="${esc(id)}">
         <div class="receipt-head"><p class="receipt-id">${esc(r.receiptId)} · ${esc(r.quoteId)} · ${esc(r.supplier)}</p>${badge(r.verdict)}${state === "lapsed" ? '<span class="badge badge-lapsed">LAPSED</span>' : ""}</div>
         <p class="receipt-numbers">landed <strong>${r.landed === null || r.landed === undefined ? "—" : esc(r.landed)}</strong> ${esc(r.currency || "USD")} ${esc(/^per /.test(r.unit || "") ? r.unit : `per ${r.unit || "kg"}`)} · unit ${esc(r.unitPrice)} · flip ${r.flipPct === null || r.flipPct === undefined ? "—" : esc(r.flipPct) + "%"} · desk v${esc(r.deskVersion)}</p>
