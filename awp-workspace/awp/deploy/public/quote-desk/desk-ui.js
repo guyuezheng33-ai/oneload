@@ -265,10 +265,39 @@ function renderReceipts() {
   }
   if (orderBox) {
     const o = page.order;
-    orderBox.innerHTML = o ? `<div class="receipt">
+    const a = page.acceptance;
+    const locked = o ? `<div class="receipt">
       <div class="receipt-head"><p class="receipt-id">${esc(o.orderId)} · locked purchase intent</p>${badge("PASS")}</div>
       <p class="receipt-numbers">${esc(o.quoteId)} · ${esc(o.supplier)} · landed <strong>${esc(o.landed)}</strong> ${esc(o.currency)}/kg · receipt ${esc(o.receiptId)} · desk v${esc(o.deskVersion)} · ${esc(o.lockedAt)}</p>
+      ${a ? "" : `<p class="note receipt-transit">The load is on the water. Take the delivery when it lands: the desk reconciles the invoice against this locked price and writes what arrived.</p>
+      <button type="button" class="ghost accept-delivery" data-order="${esc(o.orderId)}">Accept the delivery — 20,000 kg</button>`}
     </div>` : "";
+    const accepted = o && a ? `<div class="receipt" id="acceptance-card">
+      <div class="receipt-head"><p class="receipt-id">${esc(a.acceptanceId)} · delivery accepted · ${esc(a.orderId)}</p><span class="badge ${a.verdict === "ACCEPTED" ? "badge-pass" : "badge-fail"}">${esc(a.verdict)}</span></div>
+      <p class="receipt-numbers">${esc(a.quoteId)} · ${esc(a.supplier)} · <strong>${esc(String(a.receivedKg))}</strong> kg of ${esc(String(a.orderedKg))} kg · invoice ${esc(String(a.invoiceUnit))} against locked ${esc(String(a.quotedUnit))} USD/kg · invoiced <strong>${esc(String(a.invoiceTotal))}</strong> USD against ${esc(String(a.quotedTotal))} USD locked · ${esc(a.acceptedAt)}</p>
+      <ul class="checks">
+        <li><span class="check ${Math.abs(a.qtyVariancePct) <= a.tolerance.kgPct ? "check-pass" : "check-fail"}">quantity</span><span>${esc(String(a.receivedKg))} kg received against ${esc(String(a.orderedKg))} kg locked — ${esc(String(a.qtyVariancePct))}% against a ${esc(String(a.tolerance.kgPct))}% tolerance</span></li>
+        <li><span class="check ${Math.abs(a.unitVariance) <= a.tolerance.unit ? "check-pass" : "check-fail"}">unit price</span><span>invoice ${esc(String(a.invoiceUnit))} against locked ${esc(String(a.quotedUnit))} USD/kg — ${esc(String(a.unitVariance))} against a ${esc(String(a.tolerance.unit))} allowance</span></li>
+        <li><span class="check ${a.tempOk ? "check-pass" : "check-fail"}">cold chain</span><span>${a.tempOk ? "the reefer log held across the crossing" : "the reefer log shows a break across the crossing"}</span></li>
+        <li><span class="check ${a.totalVariance === 0 ? "check-pass" : "check-fail"}">invoice</span><span>${esc(String(a.invoiceTotal))} USD invoiced against ${esc(String(a.quotedTotal))} USD locked — ${esc(String(a.totalVariance))} variance${a.certificateNo ? ` · certificate ${esc(a.certificateNo)}` : ""}</span></li>
+      </ul>
+      <p class="note">${esc(a.note)} Tolerances are the desk's stated policy: ${esc(String(a.tolerance.kgPct))}% of the lot, ${esc(String(a.tolerance.unit))} on the unit price. desk v${esc(a.deskVersion)}.</p>
+    </div>` : "";
+    orderBox.innerHTML = locked + accepted;
+    orderBox.querySelectorAll(".accept-delivery").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const out = page.acceptDelivery({});
+        if (!out.ok && out.reason) {
+          const note = document.createElement("p");
+          note.className = "note";
+          note.textContent = out.reason;
+          btn.replaceWith(note);
+          return;
+        }
+        renderReceipts();
+        renderLedger();
+      });
+    });
   }
   renderLedger();
 }

@@ -8,6 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6f5c'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
 <script type="module" src="site.js"></script>
 <script type="module" src="webmcp.js"></script>
+<script type="module" src="corridor-board.js"></script>
 <meta name="description" content="One Load is one buyer's quote desk and three supplier sites, each with its own agent and address: the desk's agent asks a supplier's agent across domains and issues its own receipt. It settles quotes against a public retail band, refuses incomplete ones, and states how old the price data is.">
 <link rel="canonical" href="https://guyue001aaa-oneload-desk.static.hf.space/">
 <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
@@ -162,7 +163,7 @@
       </tbody>
     </table>
     </div>
-    <p class="note">The supplier quotes are illustrative and are stated identically on the three supplier sites. The band is real: WFP VAM retail tomato prices via HDX — 912 market-month observations, 10th–90th percentile 1.06–1.85, median 1.51; 75.8% of held-out market-months fall inside the same range (691 of 912). Source: World Food Programme / HDX, CC BY 4.0. A PASS inside it is not a fair price: the top of the range sits +23% over its own median (1.85 against 1.51), and that slack is stated rather than hidden — see <a href="proof.html#worth">what a PASS is worth</a>.</p>
+    <p class="note">The five quotes are published by the three supplier sites and appear identically there; each one is reproducible at runtime — ask that supplier's agent for a re-quote as of any date and it recomputes from its own cost model, so a number either matches the published one or shows why it moved. The band is real: WFP VAM retail tomato prices via HDX — 912 market-month observations, 10th–90th percentile 1.06–1.85, median 1.51; 75.8% of held-out market-months fall inside the same range (691 of 912). Source: World Food Programme / HDX, CC BY 4.0. A PASS inside it is not a fair price: the top of the range sits +23% over its own median (1.85 against 1.51), and that slack is stated rather than hidden — see <a href="proof.html#worth">what a PASS is worth</a>.</p>
   </section>
 
   <section class="panel" id="evidence-panel">
@@ -196,6 +197,28 @@
     <div class="settle-bar" id="settle-bar"></div>
     <div id="receipt-list" aria-live="polite"></div>
     <div id="order-box"></div>
+  </section>
+
+  <section class="panel" id="corridor-board">
+    <h2>One board, two corridors, one closing date</h2>
+    <style>
+      #corridor-compare td{padding:12px;border-bottom:1px solid #d8dee0;vertical-align:top}
+      #corridor-compare .corridor-route{display:block;color:#5b6b70;font-size:13px;margin-top:3px}
+      #corridor-compare .corridor-why{display:block;color:#5b6b70;font-size:13px;margin-top:5px}
+    </style>
+    <p class="note">Same rule file, same estimator, two providers. The date below is the one a buyer cannot move — the day this entry closes. Read down the two rows: on that day one band's newest price is already older than the desk will lock on, and the other's is not. Both lines are computed from the bands on this page with the same evidence rule every receipt prints, so the table cannot drift from the desk it sits under.</p>
+    <table id="corridor-compare" style="width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15px">
+      <thead><tr>
+        <th style="text-align:left;padding:10px 12px;border-bottom:2px solid #1c2124">Corridor</th>
+        <th style="text-align:left;padding:10px 12px;border-bottom:2px solid #1c2124">Newest price in the band</th>
+        <th style="text-align:left;padding:10px 12px;border-bottom:2px solid #1c2124">Age on 11 Jan 2027</th>
+        <th style="text-align:left;padding:10px 12px;border-bottom:2px solid #1c2124">What the rule says</th>
+        <th style="text-align:left;padding:10px 12px;border-bottom:2px solid #1c2124">Can a price be locked?</th>
+      </tr></thead>
+      <tbody id="corridor-rows"></tbody>
+    </table>
+    <p class="note" id="corridor-today"></p>
+    <p class="note">The whole second corridor — five Malaysian red-onion quotes judged by the same <code>judge.js</code>, with a band built from 13,119 premise-month prices across 1,610 premises — is on <a href="corridor-2.html">its own page</a>.</p>
   </section>
 
   <section class="panel" id="own-quote-panel">
@@ -314,7 +337,7 @@
   </section>
 </main>
 <footer class="foot">
-  <p>One Load · Quote Desk SG — supplier quotes are illustrative; the price band is built from public WFP/HDX data (CC BY 4.0). A band is a reference range for observed retail prices, not a guarantee of any future quote.</p>
+  <p>One Load · Quote Desk SG — the five quotes are published by their own supplier sites and are recomputed on request by those sites' agents; the price band is built from public WFP/HDX data (CC BY 4.0). A band is a reference range for observed retail prices, not a guarantee of any future quote.</p>
 </footer>
 <script type="module" src="desk-ui.js"></script>
 <script type="module">

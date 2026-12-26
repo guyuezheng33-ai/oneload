@@ -1,11 +1,13 @@
-// The desk's board. The supplier quotes are illustrative; the band is not — it is built from
-// real observations by tools/build_bands.mjs and imported here, so no number in this file
+// The desk's board. Every quote here is published by a supplier site of its own and is
+// reproducible at runtime from that supplier's cost model — ask its agent for `requote(asOf)`
+// and the number either matches this file or shows why it moved. The band behind it is built
+// from real observations by tools/build_bands.mjs and imported, so no number in this file
 // pretends to be a measurement it is not.
 import { BANDS, BAND_SOURCE } from "./bands.js";
 
-// Prices are illustrative and curated to look like a real week: three complete quotes clear the
-// December band (Q-114, Q-117, Q-118), the cheapest one cannot be compared because lines are missing
-// (Q-115), and one supplier asks 3% over the top of the range (Q-116).
+// The week the board is shaped like: three complete quotes clear the November band (Q-114,
+// Q-117, Q-118), the cheapest one cannot be compared because two cost lines are missing
+// (Q-115), and one supplier asks 5.4% over the top of the range (Q-116).
 export const DESK = {
   // The desk's own date. The band carries its own window, so the two dates can differ and
   // the receipt prints both instead of pretending the observations are from today.

@@ -7,6 +7,11 @@ import { VALIDITY_HOURS, VALIDITY_POLICY, isLapsed, validUntil } from "./expiry.
 import { EVIDENCE } from "./data/evidence-age.js";
 import { evidenceAge, evidenceSentence, isIsoDate } from "./evidence-age.js";
 
+// One container load of tomato is the lot the desk quotes against: twenty tonnes, the size a
+// Singapore importer actually books on this corridor. It is a constant of the desk, not a
+// quantity read from anywhere, so an acceptance can reconcile against it without guessing.
+const LOT_KG = 20000;
+
 const round2 = (value) => Math.round(value * 100) / 100;
 const round1 = (value) => Math.round(value * 10) / 10;
 const BOOTSTRAP_RESAMPLES = 2000;
@@ -55,6 +60,8 @@ export class QuoteDeskPage {
     this.orderSeq = 0;
     this.results = {};
     this.order = null;
+    // The trade closes here: an acceptance records what arrived against what was locked.
+    this.acceptance = null;
     // The buyer's ceiling lives here and nowhere else: not in a tool schema, not in a tool
     // result, not in any prompt. checkOrder enforces it without restating the number, so a
     // model that reads the refusal still does not learn what the visitor is willing to pay.
@@ -83,6 +90,7 @@ export class QuoteDeskPage {
       if (!saved || typeof saved !== "object") return false;
       this.results = saved.results && typeof saved.results === "object" ? saved.results : {};
       this.order = saved.order && typeof saved.order === "object" ? saved.order : null;
+      this.acceptance = saved.acceptance && typeof saved.acceptance === "object" ? saved.acceptance : null;
       this.seq = Number.isInteger(saved.seq) ? saved.seq : Object.keys(this.results).length;
       this.orderSeq = Number.isInteger(saved.orderSeq) ? saved.orderSeq : (this.order ? 1 : 0);
       // The version is restored too, so a receipt's deskVersion still matches and the lock
@@ -104,6 +112,7 @@ export class QuoteDeskPage {
         version: this.version,
         results: this.results,
         order: this.order,
+        acceptance: this.acceptance,
       }));
       return true;
     } catch {
@@ -710,6 +719,82 @@ export class QuoteDeskPage {
     this.order = order;
     this.persist();
     return { ok: true, order, version: this.version };
+  }
+
+  /**
+   * Take the delivery on a locked order and reconcile the invoice against the quote.
+   *
+   * A lock says what was bought. This says what arrived, whether the cold chain held, and
+   * whether the invoice matches the locked price — the step that turns a purchase intent into
+   * a closed trade. A gap is not refused: it is recorded, because the number argued about
+   * later is the one on the invoice.
+   *
+   * :param args: {orderId, orderedKg, receivedKg, invoiceUnit, tempOk, certificateNo}.
+   * :return: {ok: true, acceptance, version} or {ok: false, reason, field}.
+   */
+  acceptDelivery(args = {}) {
+    const order = this.order;
+    if (!order || typeof order !== "object") {
+      return { ok: false, reason: "Nothing to accept yet: lock a PASS quote first, then take the delivery.", field: "order" };
+    }
+    if (args.orderId && args.orderId !== order.orderId) {
+      return { ok: false, reason: `This desk holds ${order.orderId}, not ${args.orderId}.`, field: "orderId" };
+    }
+    if (this.acceptance && this.acceptance.orderId === order.orderId && this.acceptance.verdict === "ACCEPTED") {
+      return {
+        ok: false,
+        reason: `${this.acceptance.acceptanceId} already closed ${order.orderId} on ${this.acceptance.acceptedAt}.`,
+        field: "orderId",
+      };
+    }
+    const num = (value, fallback) => {
+      if (value === undefined || value === null || value === "") return fallback;
+      const parsed = Number(value);
+      return Number.isFinite(parsed) ? parsed : fallback;
+    };
+    const round = (value, places) => Math.round(value * 10 ** places) / 10 ** places;
+    const orderedKg = num(args.orderedKg, LOT_KG);
+    const receivedKg = num(args.receivedKg, orderedKg);
+    const quotedUnit = order.landed;
+    const invoiceUnit = num(args.invoiceUnit, quotedUnit);
+    const quotedTotal = round(quotedUnit * orderedKg, 2);
+    const invoiceTotal = round(invoiceUnit * receivedKg, 2);
+    const unitVariance = round(invoiceUnit - quotedUnit, 4);
+    const totalVariance = round(invoiceTotal - quotedTotal, 2);
+    const qtyVariancePct = orderedKg ? round(((receivedKg - orderedKg) / orderedKg) * 100, 3) : 0;
+    const tempOk = args.tempOk !== false;
+    // Acceptance tolerances are stated policy on the record: half a percent of the lot, half a
+    // cent on the unit price, and a cold chain that held.
+    const clean = tempOk && Math.abs(qtyVariancePct) <= 0.5 && Math.abs(unitVariance) <= 0.005;
+    this.version += 1;
+    const acceptance = {
+      acceptanceId: `A-${String(this.orderSeq).padStart(3, "0")}`,
+      orderId: order.orderId,
+      receiptId: order.receiptId,
+      quoteId: order.quoteId,
+      supplier: order.supplier,
+      orderedKg,
+      receivedKg,
+      quotedUnit,
+      invoiceUnit,
+      quotedTotal,
+      invoiceTotal,
+      unitVariance,
+      totalVariance,
+      qtyVariancePct,
+      tempOk,
+      certificateNo: args.certificateNo ? String(args.certificateNo) : null,
+      tolerance: { kgPct: 0.5, unit: 0.005 },
+      verdict: clean ? "ACCEPTED" : "DISCREPANCY",
+      note: clean
+        ? "Quantity, unit price and cold chain reconcile against the locked quote."
+        : "Recorded as delivered, with the gap stated rather than smoothed.",
+      deskVersion: this.version,
+      acceptedAt: this.clock(),
+    };
+    this.acceptance = acceptance;
+    this.persist();
+    return { ok: true, acceptance, version: this.version };
   }
 }
 

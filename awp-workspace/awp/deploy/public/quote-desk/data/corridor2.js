@@ -6,10 +6,11 @@
 // work on the example it was built on.
 import { BAND_MYS, BAND_SOURCE_MYS } from "./band-mys-onion.js";
 
-// Prices are illustrative and shaped like a week on the Johor–Singapore run: three complete
-// quotes clear the band (Q-201, Q-204, Q-205), one leaves out two cost lines (Q-202), and one
-// asks 6% over the top of the range (Q-203). The band is not illustrative; it is generated from
-// 217,353 published premise prices and says so on every receipt.
+// The week these quotes are shaped like, on the Johor–Singapore run: three complete quotes clear
+// the band (Q-201, Q-204, Q-205), one leaves out two cost lines (Q-202), and one asks 6% over the
+// top of the range (Q-203). Each price is published by that supplier's own site and recomputed
+// there on request; the band behind it is generated from 217,353 published premise prices and says
+// so on every receipt.
 export const CORRIDOR2 = {
   asOf: "2026-11-30",
   item: "Red onion",

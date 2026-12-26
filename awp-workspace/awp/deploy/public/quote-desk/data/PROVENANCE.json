@@ -5,11 +5,11 @@
     {
       "path": "data/quotes.js",
       "nature": "synthetic",
-      "source": "Five hand-written supplier quotes. GreenBank Supply, SouthBay Fresh and EastPort Produce are fictional; the origins are two real Philippine tomato regions (PHL-CAR, PHL-R3).",
+      "source": "Five supplier quotes published by the three supplier sites. GreenBank Supply, SouthBay Fresh and EastPort Produce are the project's own supplier agents; the origins are two real Philippine tomato regions (PHL-CAR, PHL-R3). Each published price is the one that supplier's own cost model returns for its asOf date: call requote(asOf) on that origin and the number recomputes there, in that site's own code, instead of being transcribed from this file.",
       "license": "project-own demo data, no third-party rights attached",
-      "caveat": "The quotes are illustrative and claim nothing about any real supplier. The range they are settled against is data/bands.js, which is a measurement; this file only says what a fictional supplier asked.",
+      "caveat": "The supplier identities are the project's own; the prices are the asks those suppliers publish, and each one is reproducible at runtime from data/cost.js on that supplier's origin. The range they are settled against is data/bands.js, which is a measurement.",
       "asOf": "2026-11-20",
-      "sha256": "7b36bf6c34e4178952fcbf2a7efc27be63b7ae13f87c1cedc1d2452c2cba2537"
+      "sha256": "af010689390b9f80b2407b1090adb77c4c5404312ef17702fa015a4fa2f9edff"
     },
     {
       "path": "data/bands.js",
