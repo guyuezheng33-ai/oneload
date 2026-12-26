@@ -149,9 +149,9 @@ tools, and the browser keeps the one step that cannot be undone.
 ### What's next
 
 ```
-Replay the recorded live-model run inside the page itself: today the cross-site exchange ships as the
-tour's still and its raw trace, and the next step is a replay a judge can scrub. Refresh the band from
-newer WFP data. Put the typed-quote form in front of a real buyer.
+Scrub the recorded run frame by frame inside the page, so the tape and the trace share one clock.
+Refresh the band the day WFP publishes a new month. Put the typed-quote form in front of a real
+buyer, and let their first refusal rewrite the rule.
 ```
 
 ### Built with
