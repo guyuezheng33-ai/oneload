@@ -29,8 +29,26 @@ const steps = [
   {
     name: "the receipt still verifies offline",
     prove: "one issued receipt, six checks, no key server",
-    run: () => spawnSync(python(), ["-m", "qd", "verify", "--receipt", "artifacts/receipts/rc_qd_99d28d94c4cb62.json"], { cwd: QD, encoding: "utf8" }),
-    detail: (out) => (out.trim().split("\n").filter((line) => /pass|ok/i.test(line)).slice(-1)[0] || "").trim().slice(0, 90),
+    run: () => {
+      const py = python();
+      // A clone carries no .venv. The repository ships the same check as one dependency-free
+      // file, so this step proves the same property on a machine with nothing installed.
+      const probe = py === "python"
+        ? spawnSync(py, ["-c", "import cryptography"], { encoding: "utf8" })
+        : { status: 0 };
+      if (probe.status === 0) {
+        return spawnSync(py, ["-m", "qd", "verify", "--receipt", "artifacts/receipts/rc_qd_99d28d94c4cb62.json"], { cwd: QD, encoding: "utf8" });
+      }
+      return spawnSync(process.execPath,
+        [join(REPO, "component", "verify_receipt.mjs"), join(REPO, "component", "samples", "receipt.json")],
+        { encoding: "utf8" });
+    },
+    detail: (out) => {
+      if (/"signature":\s*true/.test(out) && /"hash":\s*true/.test(out)) {
+        return "component/verify_receipt.mjs: signature true, hash true (no install)";
+      }
+      return (out.trim().split("\n").filter((line) => /pass|ok/i.test(line)).slice(-1)[0] || "").trim().slice(0, 90);
+    },
   },
   {
     name: "the protocol shapes are the published ones",

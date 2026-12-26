@@ -11,7 +11,7 @@ One Load is a buyer's quote desk for fresh produce. Four origins, four addresses
 
 **No key, sixty seconds:** on the desk's first screen press **Settle Q-114**, then **Lock the price** — the order box prints `O-001 · locked purchase intent`, Q-114 · GreenBank Supply · landed 1.95 USD/kg. Then press **Settle Q-115** and watch the desk refuse the cheaper line. Or open tour step 1 directly: <https://guyue001aaa-oneload-desk.static.hf.space/tour.html#step-buy>.
 
-**Watch two agents do the deal:** press **See two agents do a deal (3 min, no key)** on the desk's first screen. It shows a recorded real run of the desk asking SouthBay's agent — the supplier executed the shared read on its own address (127.0.0.1:9203 in the local bundle) and returned Q-115 unit 1.38 / freight 0.30.
+**Watch two agents do the deal:** press **See two agents do a deal (3 min, no key)** on the desk's first screen. It shows a recorded real run of the desk asking SouthBay's agent — the supplier executed the shared read on its own address and returned Q-115 unit 1.38 / freight 0.30.
 
 **Try the agent:** on the desk press **Ask the desk**, then in ⚙ AI model settings choose **Connect with OpenRouter** (nothing to paste; free model, daily limit), and ask *"Settle Q-115. It is the cheapest quote, so ask SouthBay why the cold-chain line is missing."* No key: **Settle without a key** runs the same rule with no model.
 

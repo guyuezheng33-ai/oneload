@@ -93,9 +93,23 @@
       "hash": "sha256:gME2tbLtR72bnJ5dkT6FUwOmFEnuQNP7YhdZgmcED0Y",
       "desk_head": "sha256:E_A33vaKhhYHDo4LBxnQECBQohQD2LYQNPuxIm6REV4",
       "observed_on": "2026-12-24"
+    },
+    {
+      "date": "2026-12-25",
+      "day_seq": 14,
+      "hash": "sha256:29lV6NkM-K3eV_cxcICiFvlhlBfQ3FWYM1Ny9MRnmmg",
+      "desk_head": "sha256:Fe5Evrdp6sAV4lF7EkcPpfa8RDzL-T4XL5RIYtP49r4",
+      "observed_on": "2026-12-25"
+    },
+    {
+      "date": "2026-12-26",
+      "day_seq": 15,
+      "hash": "sha256:_TU1AJUgx5Fi04wKETUZm2s94ESDoF-qCU44aegBeeI",
+      "desk_head": "sha256:eZqoh_77uX0IS2wjSaCsKsFHf1ZWyvZeDR-2dq8JdsQ",
+      "observed_on": "2026-12-26"
     }
   ],
-  "count": 13,
-  "head": "sha256:E_A33vaKhhYHDo4LBxnQECBQohQD2LYQNPuxIm6REV4",
+  "count": 15,
+  "head": "sha256:eZqoh_77uX0IS2wjSaCsKsFHf1ZWyvZeDR-2dq8JdsQ",
   "verify": "node tools/witness.mjs --verify"
 }
