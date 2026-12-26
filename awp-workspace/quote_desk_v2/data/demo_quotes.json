@@ -9,7 +9,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.34
+      "value": 0.36
     },
     "qty": {
       "unit": "t",
@@ -32,7 +32,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.57
+      "value": 0.709
     },
     "qty": {
       "unit": "t",
@@ -55,7 +55,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.22
+      "value": 0.205
     },
     "qty": {
       "unit": "t",
@@ -84,7 +84,7 @@
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-12-05",
     "quote_id": "q_c1_mwi_within",
     "supplier": {
       "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
@@ -107,7 +107,7 @@
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-12-05",
     "quote_id": "q_c1_mwi_above",
     "supplier": {
       "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
@@ -124,13 +124,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.246
+      "value": 0.323
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-12-05",
     "quote_id": "q_c1_mwi_below",
     "supplier": {
       "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
@@ -147,13 +147,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 1.05
+      "value": 1.26
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-11-04",
     "quote_id": "q_c1_lby_within",
     "supplier": {
       "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
@@ -170,13 +170,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 1.5
+      "value": 2.355
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-11-04",
     "quote_id": "q_c1_lby_above",
     "supplier": {
       "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
@@ -193,13 +193,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.344
+      "value": 0.44
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-11-04",
     "quote_id": "q_c1_lby_below",
     "supplier": {
       "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
@@ -216,7 +216,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 1.08
+      "value": 1.07
     },
     "qty": {
       "unit": "t",
@@ -239,7 +239,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 1.406
+      "value": 1.395
     },
     "qty": {
       "unit": "t",
@@ -262,7 +262,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.822
+      "value": 0.824
     },
     "qty": {
       "unit": "t",
@@ -285,13 +285,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 1.96
+      "value": 2.08
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-12-05",
     "quote_id": "q_c2_mwi_within",
     "supplier": {
       "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
@@ -308,13 +308,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 2.688
+      "value": 3.068
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-12-05",
     "quote_id": "q_c2_mwi_above",
     "supplier": {
       "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
@@ -331,13 +331,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 1.479
+      "value": 1.458
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-12-05",
     "quote_id": "q_c2_mwi_below",
     "supplier": {
       "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
@@ -354,13 +354,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 1.17
+      "value": 1.26
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-11-04",
     "quote_id": "q_c2_lby_within",
     "supplier": {
       "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
@@ -377,13 +377,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 1.722
+      "value": 1.707
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-11-04",
     "quote_id": "q_c2_lby_above",
     "supplier": {
       "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
@@ -400,13 +400,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.796
+      "value": 0.886
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-11-04",
     "quote_id": "q_c2_lby_below",
     "supplier": {
       "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
@@ -446,7 +446,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 1.005
+      "value": 0.985
     },
     "qty": {
       "unit": "t",
@@ -469,7 +469,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.612
+      "value": 0.611
     },
     "qty": {
       "unit": "t",
@@ -492,7 +492,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 2.86
+      "value": 2.82
     },
     "qty": {
       "unit": "t",
@@ -515,7 +515,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 3.572
+      "value": 3.507
     },
     "qty": {
       "unit": "t",
@@ -538,7 +538,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 2.285
+      "value": 2.32
     },
     "qty": {
       "unit": "t",
@@ -561,13 +561,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.84
+      "value": 1.05
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-11-04",
     "quote_id": "q_c3_lby_within",
     "supplier": {
       "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
@@ -584,13 +584,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 1.36
+      "value": 1.545
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-11-04",
     "quote_id": "q_c3_lby_above",
     "supplier": {
       "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
@@ -607,13 +607,13 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.518
+      "value": 0.702
     },
     "qty": {
       "unit": "t",
       "value": 20
     },
-    "quote_date": "2026-10-05",
+    "quote_date": "2026-11-04",
     "quote_id": "q_c3_lby_below",
     "supplier": {
       "id_hash": "sha256:Sod59JxRzB-Ye8uJQwTh2m6X0moV4c034JRecBPTp9M",
@@ -630,7 +630,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.34
+      "value": 0.36
     },
     "qty": {
       "unit": "t",
@@ -653,7 +653,7 @@
     "price": {
       "incoterm": "RETAIL_DOMESTIC",
       "unit": "USD/kg",
-      "value": 0.34
+      "value": 0.36
     },
     "qty": {
       "unit": "t",

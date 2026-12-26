@@ -1123,6 +1123,86 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "West",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2331"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.761905,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.47
+   },
+   "obs_id": "obs_0ac9893038a3e04b1462",
+   "price": {
+    "raw": 7.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.21,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-02-15",
    "commodity": "C1",
    "grade": "RTL-A",
@@ -1568,6 +1648,86 @@
    "trace": [
     {
      "factor": 0.1575,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "West",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2351"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.768786,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.73
+   },
+   "obs_id": "obs_12831f3d3225fac1d29e",
+   "price": {
+    "raw": 8.25,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.209697,
      "from": "LYD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -2403,6 +2563,86 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "South",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2336"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.761905,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.68
+   },
+   "obs_id": "obs_23871bbd594e5f7a4b61",
+   "price": {
+    "raw": 8.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.21,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-08-15",
    "commodity": "C1",
    "grade": "RTL-A",
@@ -2848,6 +3088,86 @@
    "trace": [
     {
      "factor": 0.15861,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "West",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2327"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.748603,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.79
+   },
+   "obs_id": "obs_2ab48d71344efd7e62db",
+   "price": {
+    "raw": 8.5,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.210588,
      "from": "LYD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -5523,6 +5843,86 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "West",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2353"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.761905,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.68
+   },
+   "obs_id": "obs_5116bfbd93af35d1a78d",
+   "price": {
+    "raw": 8.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.21,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-09-15",
    "commodity": "C1",
    "grade": "RTL-A",
@@ -5648,6 +6048,166 @@
    "trace": [
     {
      "factor": 0.15619,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "East",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2324"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.735632,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 0.87
+   },
+   "obs_id": "obs_52eebbf299e52e318d8c",
+   "price": {
+    "raw": 4.12,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.211165,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "South",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2326"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.754601,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.63
+   },
+   "obs_id": "obs_53ad0fc4fbe5f7a72623",
+   "price": {
+    "raw": 7.75,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.210323,
      "from": "LYD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -5923,6 +6483,86 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "South",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2332"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.770992,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.31
+   },
+   "obs_id": "obs_5632f25fdab1a591ff5c",
+   "price": {
+    "raw": 6.25,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.2096,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-02-15",
    "commodity": "C1",
    "grade": "RTL-A",
@@ -6048,6 +6688,166 @@
    "trace": [
     {
      "factor": 0.15619,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "South",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2342"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.771605,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.62
+   },
+   "obs_id": "obs_56af173743212d4e8254",
+   "price": {
+    "raw": 7.73,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.209573,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "West",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2339"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.768786,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.73
+   },
+   "obs_id": "obs_570d77d18ce07051b67a",
+   "price": {
+    "raw": 8.25,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.209697,
      "from": "LYD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -7043,6 +7843,166 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "East",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2322"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.752066,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.21
+   },
+   "obs_id": "obs_61df0afac5595eb5e9c8",
+   "price": {
+    "raw": 5.75,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.210435,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "West",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2334"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.756757,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.85
+   },
+   "obs_id": "obs_62ba61dd0a6eeaf898f7",
+   "price": {
+    "raw": 8.8,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.210227,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-06-15",
    "commodity": "C1",
    "grade": "RTL-A",
@@ -7603,6 +8563,86 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "South",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2323"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.761905,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.89
+   },
+   "obs_id": "obs_718d6f19af868177ae83",
+   "price": {
+    "raw": 9.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.21,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-03-15",
    "commodity": "C1",
    "grade": "RTL-A",
@@ -7968,6 +9008,86 @@
    "trace": [
     {
      "factor": 0.158519,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "South",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2352"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.761905,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.47
+   },
+   "obs_id": "obs_79d5e87af28756fe5d89",
+   "price": {
+    "raw": 7.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.21,
      "from": "LYD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -12003,6 +13123,86 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "West",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2354"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.761905,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.89
+   },
+   "obs_id": "obs_b2f27bedb57680cdcf53",
+   "price": {
+    "raw": 9.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.21,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-03-15",
    "commodity": "C1",
    "grade": "RTL-A",
@@ -12368,6 +13568,86 @@
    "trace": [
     {
      "factor": 0.156,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "East",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2325"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.761905,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.26
+   },
+   "obs_id": "obs_b9575e08ea2a144e7ea4",
+   "price": {
+    "raw": 6.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.21,
      "from": "LYD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -13888,6 +15168,86 @@
    "trace": [
     {
      "factor": 0.16,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "East",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2333"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.716981,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 0.53
+   },
+   "obs_id": "obs_cf65e254370f396d0f4c",
+   "price": {
+    "raw": 2.5,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.212,
      "from": "LYD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -15523,6 +16883,166 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "East",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2320"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.761905,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.26
+   },
+   "obs_id": "obs_e74284beb30d18eea29a",
+   "price": {
+    "raw": 6.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.21,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "South",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2337"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.753521,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.42
+   },
+   "obs_id": "obs_e766021225521e566cca",
+   "price": {
+    "raw": 6.75,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.21037,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-04-15",
    "commodity": "C1",
    "grade": "RTL-A",
@@ -16643,6 +18163,86 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "East",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2328"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.772727,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.1
+   },
+   "obs_id": "obs_f9e216647596844e44be",
+   "price": {
+    "raw": 5.25,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.209524,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-09-15",
    "commodity": "C1",
    "grade": "RTL-A",
@@ -16688,6 +18288,86 @@
    "trace": [
     {
      "factor": 0.21,
+     "from": "LYD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Tomatoes (ungraded)",
+     "note": "WFP does not publish a grade field; the label itself is the specification.",
+     "step": "grade",
+     "to": "Fresh tomatoes, retail presentation, no size/ripeness class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C1",
+   "grade": "RTL-A",
+   "market": {
+    "channel": "retail",
+    "city": "West",
+    "country": "LBY",
+    "market_id": "wfp:LBY:2350"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 4.75,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.92
+   },
+   "obs_id": "obs_ff35cb7a4da39f3e75d1",
+   "price": {
+    "raw": 9.12,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "LYD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Tomatoes",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.210526,
      "from": "LYD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -16803,5 +18483,5 @@
    }
   }
  ],
- "snapshot_hash": "sha256:s1jektjycyrscUhcudPFw7GJu5eqQBgDMP9kHBTMfgU"
+ "snapshot_hash": "sha256:fLqFwyJWqdbBFPKuCKBwkEburToVdgyL9VbD8ELrBDs"
 }

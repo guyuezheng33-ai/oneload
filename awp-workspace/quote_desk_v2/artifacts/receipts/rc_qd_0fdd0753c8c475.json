@@ -1,0 +1,94 @@
+{
+  "band": {
+    "hi": 1.523836,
+    "lo": 1.006268,
+    "median": 1.26,
+    "unit": "USD/kg"
+  },
+  "band_method": {
+    "bootstrap": "cluster_BCa_by_market",
+    "channel": "retail",
+    "estimator": "weighted_median+weighted_quantile_10_90",
+    "incoterm": "RETAIL_DOMESTIC"
+  },
+  "band_source": {
+    "dataset": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "license": "CC BY 4.0",
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "commodity": "C2",
+  "comparability": {
+    "adjusted": false,
+    "band_incoterm": "RETAIL_DOMESTIC",
+    "note": null,
+    "quote_incoterm": "RETAIL_DOMESTIC"
+  },
+  "country": "LBY",
+  "detail": {
+    "counter_anchor_median": 1.26,
+    "gap_to_median_pct": 35.47619,
+    "premium_pct": 12.019929
+  },
+  "grade": "RTL-B",
+  "normalize_fail_rate": 0,
+  "normalize_trace_ref": "trace:sha256:8SWtq3pWktmraXe7KDad-cxKd7Buo2h-tFIYN5bEb8Y",
+  "params_hash": "sha256:WNcB3iEp7b51VG-CCSU2RYovYKf1fDXtmH72glVeiuI",
+  "quote_date": "2026-11-04",
+  "quote_hash": "sha256:LRgINnUhx25kHr-8fd4vkJv1PGi9crYalndfd9GzSkY",
+  "quote_id": "q_c2_lby_above",
+  "receipt_id": "rc_qd_0fdd0753c8c475",
+  "receipt_version": "1.0",
+  "sig": {
+    "alg": "ed25519",
+    "key_id": "k-2026-e3f14b8e567d",
+    "public_raw": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+    "sig": "T3OD4hfS5eGOHhrXawl2_-QmesYUgpNSFmJHGh9k2_bk3q7_Erwgj_d8MnflHL8WzpAm6mak4s4r6b2fATY9AQ"
+  },
+  "snapshot_hash": "sha256:bDHSbYCE7LpD5_FMaZHloV2HzomsaCrguhFeTixDYj8",
+  "staleness": {
+    "age_days": 20,
+    "as_of_freshest": "2026-10-15",
+    "band_effective": {
+      "hi": 1.523836,
+      "lo": 1.006268
+    },
+    "band_raw": {
+      "hi": 1.47,
+      "lo": 1.05
+    },
+    "contractual_use": true,
+    "exploratory": false,
+    "half_life_days": 30,
+    "kappa": 0.35,
+    "tier": "aging",
+    "width_inflation": 1.233333
+  },
+  "stats": {
+    "bootstrap": {
+      "B": 2000,
+      "acceleration": 0.03637,
+      "z0": -0.056429
+    },
+    "dispersion_cv": 0.129816,
+    "merged_market_to_country": false,
+    "n_countries": 1,
+    "n_market_months": 231,
+    "n_markets": 21,
+    "n_obs": 231,
+    "oos_covered": 0.836314
+  },
+  "supplier": {
+    "id_hash": "sha256:SiNPid9HBY_18KADKXRAfcR0y9lONF9Lw11wSTeQ-lE",
+    "origin": "https://greenbank.trycloudflare.com"
+  },
+  "verdict": "above",
+  "verdict_reason": [
+    "n_markets=21 >= 3",
+    "1.707 > 1.523836 (band hi)",
+    "age=20d -> aging"
+  ]
+}

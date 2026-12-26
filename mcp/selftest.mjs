@@ -58,7 +58,7 @@ const q115 = await tool("settle_quote", { id: "Q-115" });
 ok(q115.verdict === "INCOMPLETE" && (q115.missing || []).length > 0, `Q-115 INCOMPLETE, missing ${(q115.missing || []).join(" + ")}`);
 
 const q116 = await tool("settle_quote", { id: "Q-116" });
-ok(q116.verdict === "FAIL" && Math.abs(q116.deltaPct - 3.2) < 0.15, `Q-116 FAIL at +${q116.deltaPct}% over the top edge`);
+ok(q116.verdict === "FAIL" && Math.abs(q116.deltaPct - 5.4) < 0.15, `Q-116 FAIL at +${q116.deltaPct}% over the top edge`);
 
 const band = await tool("get_band");
 ok(band.bands?.length >= 1 && band.bands[0].samples > 100, `get_band: ${band.bands[0].low}-${band.bands[0].high} on ${band.bands[0].samples} observations`);

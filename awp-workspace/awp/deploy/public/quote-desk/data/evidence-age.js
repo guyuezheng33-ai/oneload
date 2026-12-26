@@ -17,7 +17,7 @@ export const EVIDENCE = {
       "kappa": 0.35
     },
     "C3": {
-      "halfLifeDays": 120,
+      "halfLifeDays": 30,
       "kappa": 0.35
     }
   }

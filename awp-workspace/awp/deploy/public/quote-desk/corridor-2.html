@@ -42,16 +42,16 @@
         <tr><td>Provider</td><td>WFP Food Prices (VAM) via HDX</td><td>PriceCatcher, KPDN, via data.gov.my</td></tr>
         <tr><td>Frequency</td><td>monthly, market level</td><td>daily, premise level</td></tr>
         <tr><td>Window</td><td>2025-11-22 → 2026-11-22</td><td>2025-11-30 → 2026-11-30</td></tr>
-        <tr><td>Sample</td><td>836 market-months over 76 markets</td><td>13,119 premise-months over 1,610 premises</td></tr>
-        <tr><td>Band (USD/kg)</td><td>1.15 — 1.55 — 1.89</td><td>0.836 — 1.078 — 1.675</td></tr>
-        <tr><td>Held-out prices inside the band</td><td>76.7% (641 of 836)</td><td>82.8% (9,989 of 12,069)</td></tr>
+        <tr><td>Sample</td><td>912 market-months over 76 markets</td><td>13,119 premise-months over 1,610 premises</td></tr>
+        <tr><td>Band (USD/kg)</td><td>1.06 — 1.51 — 1.85</td><td>0.836 — 1.078 — 1.675</td></tr>
+        <tr><td>Held-out prices inside the band</td><td>75.8% (691 of 912)</td><td>82.8% (9,989 of 12,069)</td></tr>
         <tr><td>Seasonal index</td><td>December 1.16, from 69 weekly readings of a second agency</td><td>none — one series only, so no factor is invented</td></tr>
         <tr><td>Estimator</td><td><code>qd/band.py</code>: weighted 10th–90th quantile, 30-day recency half-life, cluster bootstrap</td><td>the same function, the same parameters; only the observations and the crop differ</td></tr>
         <tr><td>Judge</td><td><code>judge.js</code></td><td>byte-identical <code>judge.js</code></td></tr>
       </tbody>
     </table>
     </div>
-    <p class="note">The two sample counts do not mean the same thing — 836 <em>market-months</em> against 13,119 <em>premise-months</em> — because the providers publish at different frequencies. That difference is printed on both receipts instead of being flattened into one number: a band that hides its unit invites a comparison that means nothing.</p>
+    <p class="note">The two sample counts do not mean the same thing — 912 <em>market-months</em> against 13,119 <em>premise-months</em> — because the providers publish at different frequencies. That difference is printed on both receipts instead of being flattened into one number: a band that hides its unit invites a comparison that means nothing.</p>
   </section>
 
   <section class="panel">

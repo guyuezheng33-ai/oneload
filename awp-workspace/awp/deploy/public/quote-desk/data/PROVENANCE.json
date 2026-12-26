@@ -9,16 +9,16 @@
       "license": "project-own demo data, no third-party rights attached",
       "caveat": "The quotes are illustrative and claim nothing about any real supplier. The range they are settled against is data/bands.js, which is a measurement; this file only says what a fictional supplier asked.",
       "asOf": "2026-11-20",
-      "sha256": "d9bc5b944fe571a0eb98093024fc8cac8c47efd33da76eee66af3650b37bed60"
+      "sha256": "7b36bf6c34e4178952fcbf2a7efc27be63b7ae13f87c1cedc1d2452c2cba2537"
     },
     {
       "path": "data/bands.js",
       "nature": "real",
-      "source": "WFP Food Prices (Vulnerability Analysis and Mapping), Global dataset on HDX: https://data.humdata.org/dataset/global-wfp-food-prices. Filters: country PHL, commodity Tomatoes (114), unit KG, priceflag actual, pricetype Retail, month 11, usdprice > 0. Built by tools/build_bands.mjs, which records the sha256 of every raw CSV it read.",
+      "source": "WFP Food Prices (Vulnerability Analysis and Mapping), Global dataset on HDX: https://data.humdata.org/dataset/global-wfp-food-prices. Filters: country PHL, commodity Tomatoes (114), unit KG, priceflag actual, pricetype Retail, usdprice > 0, 12 months to 2026-11-22. The band values are the engine cell C1/PHL (quote_desk_v2/artifacts/bands.json), pinned by params_hash and snapshot_hash; tools/verify_deploy.mjs fails when this file and the engine cell disagree.",
       "license": "CC BY 4.0, as published on HDX for the Global WFP Food Prices dataset",
-      "caveat": "120 observations, month 11 of 2024-2025, fitted on 61 of 76 markets. The band is pooled nationally because no region carries enough month-11 prices for its own. Out-of-sample: 23 of 30 held-out market prices inside the range (76.7%). These are retail prices inside the origin country, not export or landed costs, which is why the band is compared with the unit price and never with the landed total.",
-      "asOf": "2026-11-21",
-      "sha256": "a01268a73130621bdb374ae7a2d4228e0157fb25a4b7f059731b8c4611217dda"
+      "caveat": "912 market-month observations over 76 markets, 12 months to 2026-11-22, freshest observation 2026-11-15. National pool: no region carries enough of the window for its own band. Out-of-sample walk-forward: 691 of 912 held-out market-month medians inside the range (75.8%). The base band 1.17-2.04 is the November phase; the band served is 1.06-1.85 after the December/November factor 0.906 re-estimated from the DA Bantay Presyo weekly NCR series. These are retail prices inside the origin country, not export or landed costs, which is why the band is compared with the unit price and never with the landed total.",
+      "asOf": "2026-11-22",
+      "sha256": "791fac778c0fa2947cf02ae501be09c2e88643be55e91f6671879c8e297dad1f"
     }
   ]
 }

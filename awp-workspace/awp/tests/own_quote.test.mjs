@@ -11,22 +11,22 @@ const fresh = () => new QuoteDeskPage(undefined, clock, null);
 
 test("a complete typed quote is PASS with the same arithmetic as the worked quotes", () => {
   const page = fresh();
-  const res = page.settleCustom({ unitPrice: "1.85", freight: "0.35", coldChain: "0.15", certificate: true });
+  const res = page.settleCustom({ unitPrice: "1.60", freight: "0.35", coldChain: "0.15", certificate: true });
   assert.equal(res.ok, true);
   const r = res.receipt;
   assert.equal(r.quoteId, "Y-001");
   assert.equal(r.supplier, "Your quote");
   assert.equal(r.verdict, "PASS");
-  assert.equal(r.landed, 2.35);
-  assert.equal(r.unitPrice, 1.85);
-  assert.equal(r.flipPct, 2.1);
+  assert.equal(r.landed, 2.1);
+  assert.equal(r.unitPrice, 1.6);
+  assert.equal(r.flipPct, 13.5);
   assert.deepEqual(r.missing, []);
   assert.equal(r.validUntil, "2026-12-14T09:00:00.000Z");
   assert.equal(r.validity.hours, 48);
   // the typed quote gets the same band block as Q-114, so the range travels with the answer
-  assert.equal(r.band.low, 1.15);
-  assert.equal(r.band.high, 1.89);
-  assert.equal(r.band.samples, 836);
+  assert.equal(r.band.low, 1.06);
+  assert.equal(r.band.high, 1.85);
+  assert.equal(r.band.samples, 912);
   assert.equal(r.band.comparedAgainst, "unit price");
 });
 
@@ -54,7 +54,7 @@ test("an out-of-range typed quote fails, above and below", () => {
   const page = fresh();
   const above = page.settleCustom({ unitPrice: "3.05", freight: "0", coldChain: "0", certificate: true }).receipt;
   assert.equal(above.verdict, "FAIL");
-  assert.equal(above.deltaPct, 61.4);
+  assert.equal(above.deltaPct, 64.9);
   const below = page.settleCustom({ unitPrice: "1.00", freight: "0", coldChain: "0", certificate: true }).receipt;
   assert.equal(below.verdict, "FAIL");
   assert.ok(below.deltaPct < 0);

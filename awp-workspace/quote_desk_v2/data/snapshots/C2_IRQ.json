@@ -650,6 +650,87 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Thi-Qar",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1473"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1515.151515,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.98
+   },
+   "obs_id": "obs_0778a62e54fb0faf5091",
+   "price": {
+    "raw": 3000.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.00066,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
    "as_of": "2026-01-15",
    "commodity": "C2",
    "grade": "RTL-B",
@@ -1101,6 +1182,87 @@
    "trace": [
     {
      "factor": 0.000764,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Ninewa",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1475"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1515.151515,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.98
+   },
+   "obs_id": "obs_0fdc56d7f493c0952a1a",
+   "price": {
+    "raw": 3000.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.00066,
      "from": "IQD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -2834,87 +2996,6 @@
    }
   },
   {
-   "as_of": "2026-11-15",
-   "commodity": "C2",
-   "grade": "RTL-B",
-   "market": {
-    "channel": "retail",
-    "city": "Basrah",
-    "country": "IRQ",
-    "market_id": "wfp:IRQ:1496"
-   },
-   "normalized": {
-    "fx_date": "2026-11-15",
-    "fx_lag_days": 0,
-    "fx_rate": 1298.701299,
-    "incoterm": "RETAIL_DOMESTIC",
-    "usd_per_kg": 2.31
-   },
-   "obs_id": "obs_2f750e3ddc659160f276",
-   "price": {
-    "raw": 3000.0,
-    "raw_incoterm": "RETAIL_DOMESTIC",
-    "raw_unit": "IQD/KG"
-   },
-   "qty": {
-    "unit": "kg",
-    "value": null
-   },
-   "quality": {
-    "complete": true,
-    "flags": [
-     "qty_absent",
-     "grade_unspecified",
-     "fx_basis_source",
-     "month_aggregate"
-    ]
-   },
-   "source": {
-    "file": "global-2026.csv",
-    "label": "Rice",
-    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
-    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
-    "retrieved": "2026-11-22",
-    "type": "public_retail_survey_aggregate"
-   },
-   "trace": [
-    {
-     "factor": 0.00077,
-     "from": "IQD/KG",
-     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
-     "step": "unit",
-     "to": "USD/kg"
-    },
-    {
-     "factor": 1.0,
-     "from": "Rice (ungraded)",
-     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
-     "step": "grade",
-     "to": "Milled rice, retail pack, no broken-grain class recorded"
-    },
-    {
-     "delta": 0.0,
-     "from": "RETAIL_DOMESTIC",
-     "note": "domestic retail observation; no freight or duty basis exists",
-     "step": "incoterm",
-     "to": "RETAIL_DOMESTIC"
-    },
-    {
-     "factor": 1.0,
-     "from": "absent",
-     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
-     "step": "qty",
-     "to": "1.0"
-    }
-   ],
-   "weight_static": {
-    "fx_penalty": 1.0,
-    "qty_weight": 1.0,
-    "source_quality": 0.5,
-    "static": 0.5
-   }
-  },
-  {
    "as_of": "2026-08-15",
    "commodity": "C2",
    "grade": "RTL-B",
@@ -3366,6 +3447,87 @@
    "trace": [
     {
      "factor": 0.000765,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Salah al-Din",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1466"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1519.337017,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.81
+   },
+   "obs_id": "obs_38683279d01b3efbfa8c",
+   "price": {
+    "raw": 2750.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.000658,
      "from": "IQD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -4044,6 +4206,87 @@
     "qty_weight": 1.0,
     "source_quality": 1.0,
     "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Kirkuk",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1513"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1515.151515,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.65
+   },
+   "obs_id": "obs_3fc1e108d2b559b52d5f",
+   "price": {
+    "raw": 2500.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.00066,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
    }
   },
   {
@@ -5262,6 +5505,87 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Sulaymaniyah",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1494"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1515.151515,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.32
+   },
+   "obs_id": "obs_59816451fda699fdb919",
+   "price": {
+    "raw": 2000.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.00066,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
    "as_of": "2026-01-15",
    "commodity": "C2",
    "grade": "RTL-B",
@@ -5308,6 +5632,87 @@
    "trace": [
     {
      "factor": 0.000765,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Basrah",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1496"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1515.725275,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.82
+   },
+   "obs_id": "obs_5ab06146a98b8fd4fd5c",
+   "price": {
+    "raw": 2758.62,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.00066,
      "from": "IQD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -5994,20 +6399,20 @@
    "grade": "RTL-B",
    "market": {
     "channel": "retail",
-    "city": "Erbil",
+    "city": "Missan",
     "country": "IRQ",
-    "market_id": "wfp:IRQ:1474"
+    "market_id": "wfp:IRQ:1468"
    },
    "normalized": {
     "fx_date": "2026-11-15",
     "fx_lag_days": 0,
-    "fx_rate": 1298.342541,
+    "fx_rate": 1519.337017,
     "incoterm": "RETAIL_DOMESTIC",
     "usd_per_kg": 1.81
    },
-   "obs_id": "obs_64b1f904d233c9dc59f1",
+   "obs_id": "obs_651c41aee49433f337f2",
    "price": {
-    "raw": 2350.0,
+    "raw": 2750.0,
     "raw_incoterm": "RETAIL_DOMESTIC",
     "raw_unit": "IQD/KG"
    },
@@ -6034,7 +6439,7 @@
    },
    "trace": [
     {
-     "factor": 0.00077,
+     "factor": 0.000658,
      "from": "IQD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -6278,6 +6683,87 @@
    "trace": [
     {
      "factor": 0.000764,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Erbil",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1474"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1514.00625,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.6
+   },
+   "obs_id": "obs_6c03aa1d1393f89e6bec",
+   "price": {
+    "raw": 2422.41,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.00066,
      "from": "IQD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -6960,6 +7446,87 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Muthanna",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1471"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1515.151515,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.32
+   },
+   "obs_id": "obs_77f83f1dadb76fc1368f",
+   "price": {
+    "raw": 2000.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.00066,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
    "as_of": "2026-06-15",
    "commodity": "C2",
    "grade": "RTL-B",
@@ -7365,6 +7932,87 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Qadissiya",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1472"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1519.337017,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.81
+   },
+   "obs_id": "obs_7fe455b092750b25f5da",
+   "price": {
+    "raw": 2750.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.000658,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
    "as_of": "2026-06-15",
    "commodity": "C2",
    "grade": "RTL-B",
@@ -7735,6 +8383,87 @@
    "trace": [
     {
      "factor": 0.000763,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Diyala",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1465"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1519.337017,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.81
+   },
+   "obs_id": "obs_8d59cef31d48e47d7f82",
+   "price": {
+    "raw": 2750.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.000658,
      "from": "IQD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -9874,6 +10603,87 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Wassit",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1467"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1515.151515,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.98
+   },
+   "obs_id": "obs_b20a1ab45c4280aed4c9",
+   "price": {
+    "raw": 3000.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.00066,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
    "as_of": "2026-05-15",
    "commodity": "C2",
    "grade": "RTL-B",
@@ -11898,6 +12708,87 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Babil",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1495"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1515.151515,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.32
+   },
+   "obs_id": "obs_d368b2e0aa1ec32722c9",
+   "price": {
+    "raw": 2000.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.00066,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
    "as_of": "2026-07-15",
    "commodity": "C2",
    "grade": "RTL-B",
@@ -11944,6 +12835,87 @@
    "trace": [
     {
      "factor": 0.000765,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Anbar",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1464"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1520.27027,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.48
+   },
+   "obs_id": "obs_d52f63833cb1da7c0ef0",
+   "price": {
+    "raw": 2250.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.000658,
      "from": "IQD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -12545,6 +13517,87 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Dahuk",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1492"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1515.151515,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.32
+   },
+   "obs_id": "obs_dfa0a30161da14217e9b",
+   "price": {
+    "raw": 2000.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.00066,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
    "as_of": "2026-04-15",
    "commodity": "C2",
    "grade": "RTL-B",
@@ -12995,6 +14048,87 @@
    "trace": [
     {
      "factor": 0.000765,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Kerbala",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1469"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1519.337017,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.81
+   },
+   "obs_id": "obs_e6288db55d6677ae0323",
+   "price": {
+    "raw": 2750.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.000658,
      "from": "IQD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -13839,6 +14973,87 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C2",
+   "grade": "RTL-B",
+   "market": {
+    "channel": "retail",
+    "city": "Najaf",
+    "country": "IRQ",
+    "market_id": "wfp:IRQ:1470"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 1519.337017,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.81
+   },
+   "obs_id": "obs_f2319464d8c8a1b86802",
+   "price": {
+    "raw": 2750.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "IQD/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source",
+     "month_aggregate"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Rice",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey_aggregate"
+   },
+   "trace": [
+    {
+     "factor": 0.000658,
+     "from": "IQD/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Rice (ungraded)",
+     "note": "Only the generic 'Rice' label is used; milled-grade variants are excluded rather than fused.",
+     "step": "grade",
+     "to": "Milled rice, retail pack, no broken-grain class recorded"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 0.5,
+    "static": 0.5
+   }
+  },
+  {
    "as_of": "2026-06-15",
    "commodity": "C2",
    "grade": "RTL-B",
@@ -14337,9 +15552,9 @@
    "normalized": {
     "fx_date": "2026-11-15",
     "fx_lag_days": 0,
-    "fx_rate": 1299.019608,
+    "fx_rate": 1514.285714,
     "incoterm": "RETAIL_DOMESTIC",
-    "usd_per_kg": 2.04
+    "usd_per_kg": 1.75
    },
    "obs_id": "obs_faa2083355064f76973d",
    "price": {
@@ -14370,7 +15585,7 @@
    },
    "trace": [
     {
-     "factor": 0.00077,
+     "factor": 0.00066,
      "from": "IQD/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -14568,5 +15783,5 @@
    }
   }
  ],
- "snapshot_hash": "sha256:VsbpGuwO6ypY8qmdWV0Hh3QtZavttKDgRSux2-2lyuQ"
+ "snapshot_hash": "sha256:7jAlCkq3n58P5TvW3MMMgRFLFEM1Dq4u1isy75DSPDM"
 }

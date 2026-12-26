@@ -127,13 +127,13 @@
     {
       "date": "2026-12-26",
       "seq": 15,
-      "hash": "sha256:eZqoh_77uX0IS2wjSaCsKsFHf1ZWyvZeDR-2dq8JdsQ",
+      "hash": "sha256:yVuPiSrig4HftstjESSUgzmTPID_j5EMSfjK55I2i8Y",
       "prev": "sha256:Fe5Evrdp6sAV4lF7EkcPpfa8RDzL-T4XL5RIYtP49r4",
       "cells_n": 19,
       "anchors_n": 0
     }
   ],
-  "head": "sha256:eZqoh_77uX0IS2wjSaCsKsFHf1ZWyvZeDR-2dq8JdsQ",
+  "head": "sha256:yVuPiSrig4HftstjESSUgzmTPID_j5EMSfjK55I2i8Y",
   "count": 15,
   "verify": "node tools/almanac.mjs --verify"
 }

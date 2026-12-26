@@ -170,18 +170,26 @@ console.log("\n===== shared reads (action bridges) =====");
     const named = bridge.actions?.module === "./bridge-actions.js" && fs.existsSync(modulePath);
     ok(named, `${site}: bridge/agent-manifest.json names bridge-actions.js, and the file ships`);
     if (!named) continue;
-    const want = site === "quote-desk"
-      ? { name: "check_quote", callers: ["*"], who: "every site" }
-      : { name: "get_supplier_quote", callers: [deskLocal], who: "the desk only" };
+    const wants = site === "quote-desk"
+      ? [{ name: "check_quote", callers: ["*"], who: "every site" }]
+      : [
+          { name: "get_supplier_quote", callers: [deskLocal], who: "the desk only" },
+          { name: "requote", callers: [deskLocal], who: "the desk only" },
+        ];
     const shared = await collect(modulePath);
-    const own = (await collect(path.join(PUB, site, "site-actions.js"))).find((d) => d.name === want.name);
-    const d = shared[0];
-    ok(shared.length === 1 && d.name === want.name && d.effect === "read" && d.availability === "bridge"
-      && JSON.stringify(d.callerOrigins) === JSON.stringify(want.callers),
-      `${site}: the bridge shares one read, ${want.name}, with ${want.who}`);
-    ok(Boolean(own) && own.description === d.description && JSON.stringify(own.inputSchema) === JSON.stringify(d.inputSchema)
-      && main.actions.agentTools.includes(want.name),
-      `${site}: it is the page's own ${want.name}, and agentTools lists it`);
+    const ownDefs = await collect(path.join(PUB, site, "site-actions.js"));
+    ok(shared.length === wants.length
+      && wants.every((want) => shared.some((d) => d.name === want.name && d.effect === "read"
+        && d.availability === "bridge" && JSON.stringify(d.callerOrigins) === JSON.stringify(want.callers))),
+      `${site}: the bridge shares ${wants.map((w) => w.name).join(" and ")}, all reads, with ${wants[0].who}`);
+    for (const want of wants) {
+      const d = shared.find((x) => x.name === want.name);
+      const own = ownDefs.find((x) => x.name === want.name);
+      ok(Boolean(d) && Boolean(own) && own.description === d.description
+        && JSON.stringify(own.inputSchema) === JSON.stringify(d.inputSchema)
+        && main.actions.agentTools.includes(want.name),
+        `${site}: ${want.name} is the page's own action, and agentTools lists it`);
+    }
   }
   const lotOf = (q) => ({ unitPrice: q.unitPrice, certificate: Boolean(q.certificate), quoteDate: Object.values(App.page.data.bands)[0].asOf,
     ...(q.freight == null ? {} : { freight: q.freight }), ...(q.coldChain == null ? {} : { coldChain: q.coldChain }) });

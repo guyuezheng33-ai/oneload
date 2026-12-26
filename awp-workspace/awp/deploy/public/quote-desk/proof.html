@@ -223,7 +223,7 @@ node scripts/demo.mjs --stop</pre>
         28% fall. This band is anchored at 2026-11-22 with the month-11 peak index (1.19), so a December
         quote reads high by roughly the size of that turn. The phase is now a re-estimated number, not a footnote: on that same series, with year and month
         fixed effects, December runs 0.91 of November (index 1.16 against 1.28, R² 0.69, 69 weeks with a
-        text layer), so the desk publishes a December range of 1.15–1.89 USD/kg beside the 1.15–1.89 base
+        text layer), so the desk publishes a December range of 1.06–1.85 USD/kg beside the 1.17–2.04 base
         and says which one it judged on.</li>
       <li><strong>Landed cost: an observed border price, not an assumed markup.</strong> UN Comtrade
         reports import value and net weight for HS 0702, so CIF USD/kg is observable. Four years of
@@ -246,7 +246,7 @@ node scripts/demo.mjs --stop</pre>
         quantiles, 30-day recency half-life, market-level medians, nothing re-tuned — was run on
         Malaysia's PriceCatcher: a different ministry, daily instead of monthly, item "TOMATO, 1 kg",
         1,786 premises, 361,619 price records, a country this desk does not ship. Day-ahead coverage
-        on premise medians was 723.3% over 336 days, close to the 76.7% the WFP cells reach in
+        on premise medians was 723.3% over 336 days, close to the 75.8% the WFP cells reach in
         walk-forward. That is a transfer test, not a twentieth cell, and it says the band is a
         property of the method rather than of one dataset. Indonesia's PIHPS could not be reached
         from this host at all and is recorded as unreachable, not estimated.</li>
@@ -276,7 +276,7 @@ node scripts/demo.mjs --stop</pre>
     </table>
     <p>The median band top across the nineteen cells sits 20.8% over the market median, and 42.6% once
       the band is widened for that month's evidence age. For the Philippine board band the slack is
-      stated on the page: 1.89 against a 1.55 median is +22%. In money, on one 20-tonne load that
+      stated on the page: 1.85 against a 1.51 median is +23%. In money, on one 20-tonne load that
       width is 20,000 kg × 0.34 USD = <strong>6,800 USD</strong> — the size of the argument, not a
       rounding difference. A desk that hides the number is telling a buyer their quote is fair when
       all it knows is that the quote is inside a survey range.</p>
@@ -303,7 +303,7 @@ node scripts/demo.mjs --stop</pre>
         <tr><td>Q-114</td><td>1.45</td><td>1.95</td><td>PASS</td><td>Cheapest comparable load; 23.3% of headroom before the edge</td></tr>
         <tr><td>Q-118</td><td>1.58</td><td>2.18</td><td>PASS</td><td>Inside the band, 16.4% of headroom</td></tr>
         <tr><td>Q-117</td><td>1.62</td><td>2.07</td><td>PASS</td><td>Inside the band, 14.3% of headroom</td></tr>
-        <tr><td>Q-116</td><td>1.95</td><td>2.35</td><td>FAIL</td><td>3.2% over the 1.89 edge — a small overpricing, refused rather than smoothed</td></tr>
+        <tr><td>Q-116</td><td>1.95</td><td>2.35</td><td>FAIL</td><td>5.4% over the 1.85 edge — a small overpricing, refused rather than smoothed</td></tr>
       </tbody>
     </table>
     <p>Three of the four comparable quotes pass, one is refused because the cost lines are incomplete,

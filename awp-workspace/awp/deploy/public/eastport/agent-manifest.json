@@ -59,6 +59,6 @@
     "version": 1,
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
-    "agentTools": ["get_supplier_quote"]
+    "agentTools": ["get_supplier_quote", "requote"]
   }
 }

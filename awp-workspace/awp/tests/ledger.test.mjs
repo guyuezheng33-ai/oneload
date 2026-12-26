@@ -92,7 +92,7 @@ test("the message carries the receipt's own numbers", async () => {
   const text = supplierMessage(pass, { verifyUrl: "https://example.org/proof.html" });
   assert.match(text, /Y-001/);
   assert.match(text, /2 landed/);
-  assert.match(text, /1\.15–1\.89/);
+  assert.match(text, /1\.06–1\.85/);
   assert.match(text, /2026-11-22T09:00:00\.000Z/);
   assert.match(text, /Receipt R-001/);
   assert.match(text, /https:\/\/example\.org\/proof\.html/);

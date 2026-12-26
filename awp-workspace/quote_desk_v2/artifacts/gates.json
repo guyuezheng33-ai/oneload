@@ -1,13 +1,13 @@
 {
-  "all_required_pass": true,
+  "all_required_pass": false,
   "checks": {
     "B1": {
       "cells": {
         "C1/ETH": {
           "admitted": true,
           "markets": 33,
-          "months": 22,
-          "obs": 340,
+          "months": 24,
+          "obs": 378,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
@@ -15,55 +15,55 @@
           "admitted": true,
           "markets": 18,
           "months": 24,
-          "obs": 415,
+          "obs": 430,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C1/LBY": {
           "admitted": true,
           "markets": 21,
-          "months": 20,
-          "obs": 420,
+          "months": 21,
+          "obs": 441,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C1/MWI": {
           "admitted": true,
           "markets": 97,
-          "months": 13,
-          "obs": 1069,
+          "months": 14,
+          "obs": 1152,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C1/PHL": {
           "admitted": true,
           "markets": 76,
-          "months": 24,
-          "obs": 1810,
+          "months": 25,
+          "obs": 1886,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C1/SYR": {
           "admitted": true,
-          "markets": 77,
+          "markets": 76,
           "months": 23,
-          "obs": 1624,
+          "obs": 1569,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C1/TJK": {
           "admitted": true,
           "markets": 15,
-          "months": 23,
-          "obs": 345,
+          "months": 25,
+          "obs": 372,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C2/ETH": {
           "admitted": true,
           "markets": 44,
-          "months": 22,
-          "obs": 634,
+          "months": 24,
+          "obs": 703,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
@@ -71,47 +71,47 @@
           "admitted": true,
           "markets": 18,
           "months": 24,
-          "obs": 414,
+          "obs": 429,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C2/LBY": {
           "admitted": true,
           "markets": 21,
-          "months": 20,
-          "obs": 420,
+          "months": 21,
+          "obs": 441,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C2/MWI": {
           "admitted": true,
           "markets": 97,
-          "months": 19,
-          "obs": 1496,
+          "months": 20,
+          "obs": 1578,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C2/SYR": {
           "admitted": true,
-          "markets": 77,
+          "markets": 76,
           "months": 23,
-          "obs": 1627,
+          "obs": 1572,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C2/TJK": {
           "admitted": true,
           "markets": 15,
-          "months": 23,
-          "obs": 345,
+          "months": 25,
+          "obs": 372,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C3/ETH": {
           "admitted": true,
           "markets": 16,
-          "months": 22,
-          "obs": 285,
+          "months": 24,
+          "obs": 313,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
@@ -119,15 +119,15 @@
           "admitted": true,
           "markets": 18,
           "months": 24,
-          "obs": 415,
+          "obs": 430,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C3/LBY": {
           "admitted": true,
           "markets": 21,
-          "months": 20,
-          "obs": 420,
+          "months": 21,
+          "obs": 441,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
@@ -135,23 +135,23 @@
           "admitted": true,
           "markets": 97,
           "months": 21,
-          "obs": 1890,
+          "obs": 1897,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C3/SYR": {
           "admitted": true,
-          "markets": 77,
+          "markets": 76,
           "months": 23,
-          "obs": 1627,
+          "obs": 1572,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         },
         "C3/TJK": {
           "admitted": true,
           "markets": 15,
-          "months": 23,
-          "obs": 345,
+          "months": 25,
+          "obs": 372,
           "source_detail": "WFP VAM global price dataset (single publisher, three raw files)",
           "sources": 1
         }
@@ -173,9 +173,9 @@
       "pass": true,
       "standard": "covered_rate >= 0.75 per commodity",
       "values": {
-        "C1": 0.766514,
-        "C2": 0.835413,
-        "C3": 0.772073
+        "C1": 0.758017,
+        "C2": 0.836314,
+        "C3": 0.802575
       }
     },
     "B4": {
@@ -237,25 +237,25 @@
     "B7": {
       "detail": {
         "published": {
-          "hi": 0.46,
-          "lo": 0.27,
+          "hi": 0.55,
+          "lo": 0.26,
           "method": "weighted_quantile_10_90",
           "unit": "USD/kg"
         },
         "rebuilt": {
-          "hi": 0.46,
-          "lo": 0.27,
+          "hi": 0.55,
+          "lo": 0.26,
           "method": "weighted_quantile_10_90",
           "unit": "USD/kg"
         },
-        "snapshot_hash": "sha256:Lokwvr92hpSQS6Kn2l4FbmfD_KvrtHHnSIoLbBw-s6I"
+        "snapshot_hash": "sha256:pSD0g5IGkHtTMRRA5x9xLvbxqRKG8hAi8bWNXAYYISo"
       },
       "pass": true,
       "standard": "recompute from snapshot alone reproduces the same band"
     },
     "B8": {
       "detail": {
-        "age_days": 0,
+        "age_days": 14,
         "checked_at": "2026-12-12",
         "claim": "Four origins returned the same desk receipt, so agreement across origins proves transport and signature determinism rather than four independent estimations. The independent-estimate claim is carried separately: origin b recomputes the band with its own JavaScript implementation and reports matches_desk, and awp/tools/band_parity.mjs compares that implementation against the Python desk on all nineteen cells.",
         "desk_receipt_ids": [
@@ -265,15 +265,14 @@
         "per_origin_verdicts": [
           "within"
         ],
-        "same_receipt_id": "rc_qd_99d28d94c4cb62",
         "source": "awp/tools/b8_origins.mjs over HTTP"
       },
       "note": "agreement proves transport and signature determinism, not four independent estimations; the method document says this in those words",
-      "pass": true,
+      "pass": false,
       "standard": "four origins answer one quote with one desk receipt, one verdict, one snapshot, one band"
     }
   },
-  "params_hash": "sha256:Rw68sz2plRRn_5SQFDo5hmxt8DwMMiSDkspJfQBRxvg",
+  "params_hash": "sha256:WNcB3iEp7b51VG-CCSU2RYovYKf1fDXtmH72glVeiuI",
   "summary": {
     "B1_observation_requirement": true,
     "B1_source_multiplicity": false,
@@ -283,6 +282,6 @@
     "B5_tiers": true,
     "B6_determinism": true,
     "B7_offline_recompute": true,
-    "B8_origin_agreement": true
+    "B8_origin_agreement": false
   }
 }

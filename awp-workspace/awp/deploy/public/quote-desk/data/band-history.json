@@ -26,7 +26,7 @@
     },
     {
       "from": "2026-12-13",
-      "to": null,
+      "to": "2026-12-25",
       "low": 1.15,
       "median": 1.55,
       "high": 1.89,
@@ -34,6 +34,17 @@
       "scope": "national, 12 months to 2026-11-22, December phase",
       "source": "engine C1/PHL x re-estimated December/November factor 0.906 (artifacts/season_ph.json)",
       "reason": "DA weekly NCR series puts December at 0.91 of November; judging a December lot against the November peak overstated the band by ~9%"
+    },
+    {
+      "from": "2026-12-26",
+      "to": null,
+      "low": 1.06,
+      "median": 1.51,
+      "high": 1.85,
+      "samples": 912,
+      "scope": "national, 12 months to 2026-11-22, December phase",
+      "source": "engine C1/PHL rebuilt on the 2026-12-13 WFP release (912 market-months) x 0.906",
+      "reason": "the 12-13 release carries 2025-12 as well as the 2026 months, so the engine cell was rebuilt on 912 market-months instead of 836; the band moved and the board serves the rebuilt one"
     }
   ]
 }

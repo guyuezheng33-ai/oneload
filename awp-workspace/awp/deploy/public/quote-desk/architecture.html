@@ -156,8 +156,8 @@
   <div class="cols">
     <div>
       <h3>The desk decides</h3>
-      <p>One band from WFP VAM retail tomato prices (836 market-month observations, 76 markets,
-        1.15–1.89), one deterministic rule, no language model anywhere in the path. 19 cells,
+      <p>One band from WFP VAM retail tomato prices (912 market-month observations, 76 markets,
+        1.06–1.85), one deterministic rule, no language model anywhere in the path. 19 cells,
         re-run on 7,542 held-out rows. <code>params_hash</code> pins the thresholds: change one and
         every old receipt stops matching.</p>
     </div>
@@ -185,10 +185,10 @@
     <thead><tr><th></th><th>C1 · PHL tomato</th><th>C4 · MYS red onion</th></tr></thead>
     <tbody>
     <tr><td>Provider</td><td>WFP VAM via HDX, monthly, market level</td><td>PriceCatcher (KPDN Malaysia), daily, premise level</td></tr>
-    <tr><td>Band</td><td>1.15–1.89, median 1.55</td><td>0.836–1.675, median 1.078</td></tr>
-    <tr><td>Samples</td><td>836 market-months, 76 markets</td><td>13,119 premise-months, 1,610 premises</td></tr>
-    <tr><td>Held-out coverage</td><td>76.7%</td><td>82.8%</td></tr>
-    <tr><td>Five quotes</td><td>3 PASS · 1 INCOMPLETE · 1 FAIL (+3.2%)</td><td>3 PASS · 1 INCOMPLETE · 1 FAIL (+6.3%)</td></tr>
+    <tr><td>Band</td><td>1.06–1.85, median 1.51</td><td>0.836–1.675, median 1.078</td></tr>
+    <tr><td>Samples</td><td>912 market-months, 76 markets</td><td>13,119 premise-months, 1,610 premises</td></tr>
+    <tr><td>Held-out coverage</td><td>75.8%</td><td>82.8%</td></tr>
+    <tr><td>Five quotes</td><td>3 PASS · 1 INCOMPLETE · 1 FAIL (+5.4%)</td><td>3 PASS · 1 INCOMPLETE · 1 FAIL (+6.3%)</td></tr>
     <tr><td>Rule file</td><td colspan="2"><code>judge.js</code> — the same bytes</td></tr>
     </tbody>
   </table>

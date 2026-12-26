@@ -243,6 +243,86 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:6706"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 164.383562,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.46
+   },
+   "obs_id": "obs_0345f88c3bd377e75eec",
+   "price": {
+    "raw": 240.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006083,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-02-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -368,6 +448,86 @@
    "trace": [
     {
      "factor": 0.006181,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3647"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 164.473684,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.52
+   },
+   "obs_id": "obs_055488cb25bce3a41b5f",
+   "price": {
+    "raw": 250.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.00608,
      "from": "ETB/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -768,6 +928,86 @@
    "trace": [
     {
      "factor": 0.00648,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3666"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.764706,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.36
+   },
+   "obs_id": "obs_10f865696eff03f23916",
+   "price": {
+    "raw": 220.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006182,
      "from": "ETB/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -1283,6 +1523,86 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:1831"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.764706,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.36
+   },
+   "obs_id": "obs_1bf8331f006f15bbc7ad",
+   "price": {
+    "raw": 220.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006182,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2025-12-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -1408,6 +1728,166 @@
    "trace": [
     {
      "factor": 0.006364,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Somali",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3108"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 164.444444,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 0.9
+   },
+   "obs_id": "obs_1cefb97aad8a0a061641",
+   "price": {
+    "raw": 148.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006081,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:511"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 164.285714,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.4
+   },
+   "obs_id": "obs_1d1ac0da502fdbca0c30",
+   "price": {
+    "raw": 230.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006087,
      "from": "ETB/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -2048,6 +2528,166 @@
    "trace": [
     {
      "factor": 0.0062,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Oromia",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3654"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 165.137615,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.09
+   },
+   "obs_id": "obs_2f93b0897e7bbca1642f",
+   "price": {
+    "raw": 180.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006056,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Somali",
+    "country": "ETH",
+    "market_id": "wfp:ETH:4630"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 163.917526,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 0.97
+   },
+   "obs_id": "obs_2fa65d95db7c9f6d3867",
+   "price": {
+    "raw": 159.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006101,
      "from": "ETB/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -3603,6 +4243,86 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Somali",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3662"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 165.0,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.0
+   },
+   "obs_id": "obs_478d430a156586638445",
+   "price": {
+    "raw": 165.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006061,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-08-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -3808,6 +4528,86 @@
    "trace": [
     {
      "factor": 0.00632,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3647"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.676647,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.67
+   },
+   "obs_id": "obs_4aa9228b6e1c2def6049",
+   "price": {
+    "raw": 270.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006185,
      "from": "ETB/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -4243,6 +5043,166 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:511"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.290323,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.55
+   },
+   "obs_id": "obs_518e82755b10f227fdc0",
+   "price": {
+    "raw": 250.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.0062,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Somali",
+    "country": "ETH",
+    "market_id": "wfp:ETH:460"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.904762,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.05
+   },
+   "obs_id": "obs_54d3ebe90ec3bbae9b39",
+   "price": {
+    "raw": 170.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006176,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-03-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -4528,6 +5488,86 @@
    "trace": [
     {
      "factor": 0.006385,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:6706"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.073826,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.49
+   },
+   "obs_id": "obs_573fbd00acd248e3ba11",
+   "price": {
+    "raw": 240.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006208,
      "from": "ETB/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -5123,6 +6163,86 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Somali",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3655"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 163.855422,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 0.83
+   },
+   "obs_id": "obs_5da1460d62600b6f623d",
+   "price": {
+    "raw": 136.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006103,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-06-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -5248,6 +6368,86 @@
    "trace": [
     {
      "factor": 0.006338,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Somali",
+    "country": "ETH",
+    "market_id": "wfp:ETH:460"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 165.048544,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.03
+   },
+   "obs_id": "obs_6308d1b231cae28437f5",
+   "price": {
+    "raw": 170.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006059,
      "from": "ETB/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -6003,6 +7203,86 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3672"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 164.383562,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.46
+   },
+   "obs_id": "obs_749109285c5fb145b999",
+   "price": {
+    "raw": 240.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006083,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-07-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -6563,6 +7843,86 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Somali",
+    "country": "ETH",
+    "market_id": "wfp:ETH:461"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.616162,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 0.99
+   },
+   "obs_id": "obs_869562a28eee9a1fb0f9",
+   "price": {
+    "raw": 160.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006188,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-09-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -7043,6 +8403,86 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3666"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 164.179104,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.34
+   },
+   "obs_id": "obs_917d0a3dd8b7ad491e21",
+   "price": {
+    "raw": 220.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006091,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-02-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -7443,6 +8883,86 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3672"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.073826,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.49
+   },
+   "obs_id": "obs_9b45ec9ce193c0829b9c",
+   "price": {
+    "raw": 240.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006208,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-07-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -7568,6 +9088,86 @@
    "trace": [
     {
      "factor": 0.006259,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:9129"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 164.383562,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.46
+   },
+   "obs_id": "obs_9dbd8d9357358715ea45",
+   "price": {
+    "raw": 240.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006083,
      "from": "ETB/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -8003,6 +9603,86 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Somali",
+    "country": "ETH",
+    "market_id": "wfp:ETH:461"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 164.948454,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 0.97
+   },
+   "obs_id": "obs_ab73235651e0635fce66",
+   "price": {
+    "raw": 160.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006063,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-09-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -8208,6 +9888,246 @@
    "trace": [
     {
      "factor": 0.006301,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-09-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Somali",
+    "country": "ETH",
+    "market_id": "wfp:ETH:461"
+   },
+   "normalized": {
+    "fx_date": "2026-09-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.616162,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 0.99
+   },
+   "obs_id": "obs_b2c7add33fa323751eb6",
+   "price": {
+    "raw": 160.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006188,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:9129"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.073826,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.49
+   },
+   "obs_id": "obs_b2ffd4427ec9298e9396",
+   "price": {
+    "raw": 240.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006208,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3669"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 164.473684,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.52
+   },
+   "obs_id": "obs_b4c30a08e50ce0331550",
+   "price": {
+    "raw": 250.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.00608,
      "from": "ETB/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -8643,6 +10563,86 @@
    }
   },
   {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Somali",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3649"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 164.444444,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 0.9
+   },
+   "obs_id": "obs_b7781d8ef1a2c0f73377",
+   "price": {
+    "raw": 148.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006081,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-08-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -8928,6 +10928,86 @@
    "trace": [
     {
      "factor": 0.00625,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-11-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:1831"
+   },
+   "normalized": {
+    "fx_date": "2026-11-15",
+    "fx_lag_days": 0,
+    "fx_rate": 164.179104,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.34
+   },
+   "obs_id": "obs_c28f7c84a7c45f599a14",
+   "price": {
+    "raw": 220.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006091,
      "from": "ETB/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -9728,6 +11808,86 @@
    "trace": [
     {
      "factor": 0.006318,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
+   "as_of": "2026-10-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Afar",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3669"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.290323,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.55
+   },
+   "obs_id": "obs_d66c4d70b2317109008e",
+   "price": {
+    "raw": 250.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.0062,
      "from": "ETB/KG",
      "note": "source-published USD column; FX basis is the publisher's, not re-derived",
      "step": "unit",
@@ -10803,6 +12963,86 @@
    }
   },
   {
+   "as_of": "2026-10-15",
+   "commodity": "C3",
+   "grade": "RTL-C",
+   "market": {
+    "channel": "retail",
+    "city": "Somali",
+    "country": "ETH",
+    "market_id": "wfp:ETH:3662"
+   },
+   "normalized": {
+    "fx_date": "2026-10-15",
+    "fx_lag_days": 0,
+    "fx_rate": 161.764706,
+    "incoterm": "RETAIL_DOMESTIC",
+    "usd_per_kg": 1.02
+   },
+   "obs_id": "obs_f5f2193f96ed1165cc9d",
+   "price": {
+    "raw": 165.0,
+    "raw_incoterm": "RETAIL_DOMESTIC",
+    "raw_unit": "ETB/KG"
+   },
+   "qty": {
+    "unit": "kg",
+    "value": null
+   },
+   "quality": {
+    "complete": true,
+    "flags": [
+     "qty_absent",
+     "grade_unspecified",
+     "fx_basis_source"
+    ]
+   },
+   "source": {
+    "file": "global-2026.csv",
+    "label": "Sugar",
+    "license": "CC BY 4.0 (HDX, Global WFP Food Prices)",
+    "origin": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "retrieved": "2026-11-22",
+    "type": "public_retail_survey"
+   },
+   "trace": [
+    {
+     "factor": 0.006182,
+     "from": "ETB/KG",
+     "note": "source-published USD column; FX basis is the publisher's, not re-derived",
+     "step": "unit",
+     "to": "USD/kg"
+    },
+    {
+     "factor": 1.0,
+     "from": "Sugar (ungraded)",
+     "note": "The generic 'Sugar' label is used; 'Sugar (local)' is a different product and is excluded.",
+     "step": "grade",
+     "to": "Refined white sugar, retail pack"
+    },
+    {
+     "delta": 0.0,
+     "from": "RETAIL_DOMESTIC",
+     "note": "domestic retail observation; no freight or duty basis exists",
+     "step": "incoterm",
+     "to": "RETAIL_DOMESTIC"
+    },
+    {
+     "factor": 1.0,
+     "from": "absent",
+     "note": "WFP publishes unit prices, not transaction quantities; qty weight is identity",
+     "step": "qty",
+     "to": "1.0"
+    }
+   ],
+   "weight_static": {
+    "fx_penalty": 1.0,
+    "qty_weight": 1.0,
+    "source_quality": 1.0,
+    "static": 1.0
+   }
+  },
+  {
    "as_of": "2026-08-15",
    "commodity": "C3",
    "grade": "RTL-C",
@@ -11123,5 +13363,5 @@
    }
   }
  ],
- "snapshot_hash": "sha256:kIW49RYL6zk1CCb7LITQPG9WsDYWqSDtDkxYBluVpSI"
+ "snapshot_hash": "sha256:SkVmRqO6vOSLHQOEYiMVHwgbVmhBq4uOSggA-SHqswk"
 }

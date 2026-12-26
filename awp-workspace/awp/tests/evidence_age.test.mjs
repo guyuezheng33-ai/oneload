@@ -69,12 +69,13 @@ test("the browser reproduces the engine's published staleness table, all 19 cell
   assert.equal(phl[3], BAND.asOfFreshest, "the board band's freshest date is the engine cell's");
 });
 
-test("on the engine's own C1/PHL band, 38 days gives the published 1.052-2.373", () => {
-  const e = evidenceAge({ ...BAND, low: BAND.base.low, high: BAND.base.high, median: BAND.base.median }, BAND.asOf);
+test("38 days after the newest price gives the published 0.934-2.316", () => {
+  const measured = addDays(BAND.asOfFreshest, 38);
+  const e = evidenceAge({ ...BAND, low: BAND.base.low, high: BAND.base.high, median: BAND.base.median }, measured);
   assert.equal(e.ageDays, 38);
   assert.equal(e.tier, "aging");
-  assert.equal(e.bandAged.low.toFixed(3), "1.052");
-  assert.equal(e.bandAged.high.toFixed(3), "2.373");
+  assert.equal(e.bandAged.low.toFixed(3), "0.934");
+  assert.equal(e.bandAged.high.toFixed(3), "2.316");
   const [low, high] = inflateBand(BAND.low, BAND.high, BAND.median, 1);
   assert.deepEqual([low, high], [BAND.low, BAND.high], "a multiplier of 1 leaves the band as published");
 });
@@ -84,7 +85,7 @@ test("the worked quotes are dated the day the band was published, and a PASS can
   const r = page.settle("Q-114").receipt;
   assert.equal(r.quoteDate, BAND.asOf);
   assert.equal(r.evidence.ageDays, daysBetween(BAND.asOfFreshest, BAND.asOf));
-  assert.equal(r.evidence.tier, "aging");
+  assert.equal(r.evidence.tier, "fresh");
   assert.equal(r.evidence.contractual, true);
   assert.match(r.evidenceNote, /Contract-grade until/);
   const lock = page.lockOrder({ quoteId: "Q-114", receiptId: r.receiptId, expectedVersion: page.version });
@@ -92,8 +93,8 @@ test("the worked quotes are dated the day the band was published, and a PASS can
 });
 
 test("a typed quote on stale evidence keeps its verdict, and is never locked", () => {
-  const page = new QuoteDeskPage(undefined, at("2026-12-16T09:00:00.000Z"), null);
-  const res = page.settleCustom({ ...LOT, quoteDate: "2026-12-16" });
+  const page = new QuoteDeskPage(undefined, at("2027-01-11T09:00:00.000Z"), null);
+  const res = page.settleCustom({ ...LOT, quoteDate: "2027-01-11" });
   assert.equal(res.ok, true);
   assert.equal(res.receipt.verdict, "PASS", "the age never moves the verdict");
   assert.equal(res.receipt.evidence.tier, "stale");
@@ -146,11 +147,11 @@ test("the read action answers for any date, defaults to today, and the state car
   assert.equal(today.evidence.quoteDate, "2026-12-16");
   assert.equal(today.evidence.ageDays, daysBetween(BAND.asOfFreshest, "2026-12-16"));
   assert.match(today.sentence, /Newest price in this band/);
-  assert.equal(page.evidenceFor(BAND.asOf).evidence.tier, "aging");
+  assert.equal(page.evidenceFor(BAND.asOf).evidence.tier, "fresh");
   assert.equal(page.evidenceFor("2026-02-30").ok, false);
   const state = page.getState();
   assert.equal(state.evidence.boardQuoteDate, BAND.asOf);
-  assert.equal(state.evidence.board.tier, "aging");
+  assert.equal(state.evidence.board.tier, "fresh");
   assert.equal(state.evidence.today.quoteDate, "2026-12-16");
 });
 

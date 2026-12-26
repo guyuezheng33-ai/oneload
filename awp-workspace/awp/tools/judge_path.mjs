@@ -37,7 +37,7 @@ const steps = [
         ? spawnSync(py, ["-c", "import cryptography"], { encoding: "utf8" })
         : { status: 0 };
       if (probe.status === 0) {
-        return spawnSync(py, ["-m", "qd", "verify", "--receipt", "artifacts/receipts/rc_qd_99d28d94c4cb62.json"], { cwd: QD, encoding: "utf8" });
+        return spawnSync(py, ["-m", "qd", "verify", "--receipt", "artifacts/receipts/rc_qd_10282afc614747.json"], { cwd: QD, encoding: "utf8" });
       }
       return spawnSync(process.execPath,
         [join(REPO, "component", "verify_receipt.mjs"), join(REPO, "component", "samples", "receipt.json")],
@@ -104,7 +104,7 @@ const steps = [
   },
   {
     name: "an agent reaches the same verdict as the page",
-    prove: "the MCP server lists 5 tools and settles Q-114 PASS, Q-115 INCOMPLETE, Q-116 +3.2% FAIL from the published bytes",
+    prove: "the MCP server lists 5 tools and settles Q-114 PASS, Q-115 INCOMPLETE, Q-116 +5.4% FAIL from the published bytes",
     run: () => spawnSync(process.execPath, [join(REPO, "mcp", "selftest.mjs")], { cwd: REPO, encoding: "utf8" }),
     detail: (out) => `${(out.match(/^PASS/gm) || []).length} assertions, ${(out.trim().split("\n").slice(-1)[0] || "").trim()}`,
   },

@@ -87,7 +87,7 @@ export function judgeQuote(quote, band, month) {
         name: "band",
         status: "pass",
         detail: `Unit price ${quoted} sits inside the observed range ${band.low}-${band.high} `
-          + `for ${band.origin}, month ${month} (${band.samples} observations, `
+          + `for ${band.origin}, ${band.window || `the 12 months to ${band.asOf}`} (${band.samples} observations, `
           + `${band.outOfSample.coverage}% of held-out markets inside the same range).`,
       });
     }

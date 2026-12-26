@@ -1,0 +1,116 @@
+{
+  "band": {
+    "hi": 0.633455,
+    "lo": 0.233273,
+    "median": 0.36,
+    "unit": "USD/kg"
+  },
+  "band_method": {
+    "bootstrap": "cluster_BCa_by_market",
+    "channel": "retail",
+    "estimator": "weighted_median+weighted_quantile_10_90",
+    "incoterm": "RETAIL_DOMESTIC"
+  },
+  "band_source": {
+    "dataset": "https://data.humdata.org/dataset/global-wfp-food-prices",
+    "license": "CC BY 4.0",
+    "window": {
+      "days": 365,
+      "from": "2025-11-22",
+      "to": "2026-11-22"
+    }
+  },
+  "commodity": "C1",
+  "comparability": {
+    "adjusted": false,
+    "band_incoterm": "RETAIL_DOMESTIC",
+    "note": null,
+    "quote_incoterm": "RETAIL_DOMESTIC"
+  },
+  "country": "SYR",
+  "detail": {
+    "discount_pct": 12.120134,
+    "lowest_observations": [
+      {
+        "as_of": "2026-08-15",
+        "market_id": "wfp:SYR:5256",
+        "obs_id": "obs_3d76500238eb7e3ef352",
+        "source": "public_retail_survey_aggregate",
+        "usd_per_kg": 0.16
+      },
+      {
+        "as_of": "2026-08-15",
+        "market_id": "wfp:SYR:1124",
+        "obs_id": "obs_b391de6fb0f5fe1ef0c4",
+        "source": "public_retail_survey_aggregate",
+        "usd_per_kg": 0.17
+      },
+      {
+        "as_of": "2026-08-15",
+        "market_id": "wfp:SYR:1126",
+        "obs_id": "obs_eebc1c656b4d4781d732",
+        "source": "public_retail_survey_aggregate",
+        "usd_per_kg": 0.18
+      }
+    ]
+  },
+  "grade": "RTL-A",
+  "normalize_fail_rate": 0,
+  "normalize_trace_ref": "trace:sha256:8SWtq3pWktmraXe7KDad-cxKd7Buo2h-tFIYN5bEb8Y",
+  "params_hash": "sha256:WNcB3iEp7b51VG-CCSU2RYovYKf1fDXtmH72glVeiuI",
+  "quote_date": "2026-10-05",
+  "quote_hash": "sha256:mitzeUADw8kGQzQhXDMtCPOPHdhbkGQ9RyThLNh5nnw",
+  "quote_id": "q_c1_syr_below",
+  "receipt_id": "rc_qd_42016fdaae1eb1",
+  "receipt_version": "1.0",
+  "sig": {
+    "alg": "ed25519",
+    "key_id": "k-2026-e3f14b8e567d",
+    "public_raw": "5enN89H-MT760fc0Hpc_KiqoNU-_Z6BhGWOK7aiD0OI",
+    "sig": "Dw6UsxhnLYvqPp2P7QSaoaQ3AviG9mZOdfZVVPdxi2DJ0WWb1YXjx73ukVu1v16PbM8iPYHETFwBYaDsMeReBA"
+  },
+  "snapshot_hash": "sha256:pSD0g5IGkHtTMRRA5x9xLvbxqRKG8hAi8bWNXAYYISo",
+  "staleness": {
+    "age_days": 20,
+    "as_of_freshest": "2026-09-15",
+    "band_effective": {
+      "hi": 0.633455,
+      "lo": 0.233273
+    },
+    "band_raw": {
+      "hi": 0.55,
+      "lo": 0.26
+    },
+    "contractual_use": true,
+    "exploratory": false,
+    "half_life_days": 30,
+    "kappa": 0.5,
+    "tier": "aging",
+    "width_inflation": 1.333333
+  },
+  "stats": {
+    "bootstrap": {
+      "B": 2000,
+      "acceleration": 0.090431,
+      "z0": 0.076527
+    },
+    "dispersion_cv": 0.433677,
+    "merged_market_to_country": false,
+    "n_countries": 1,
+    "n_market_months": 628,
+    "n_markets": 76,
+    "n_obs": 628,
+    "oos_covered": 0.758017
+  },
+  "supplier": {
+    "id_hash": "sha256:85Z9-hrKunNHUEI2ZgB9gwRJIIe5Wwa0GAPqrDo0-Pg",
+    "origin": "https://southbay.trycloudflare.com"
+  },
+  "verdict": "below",
+  "verdict_reason": [
+    "n_markets=76 >= 3",
+    "0.205 < 0.233273 (band lo)",
+    "abnormally low: check grade, incoterm and listing date against the clues below",
+    "age=20d -> aging"
+  ]
+}

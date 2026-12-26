@@ -8,6 +8,8 @@ import { DeskLedger, supplierMessage } from "./ledger.js";
 import { hoursLeft, receiptState } from "./expiry.js";
 import { addDays, evidenceAge, evidenceRule } from "./evidence-age.js";
 import { EVIDENCE } from "./data/evidence-age.js";
+import { ActionBridgeClient } from "./runtime/action-transport.js";
+import { PEERS } from "./data/peers.js";
 
 const page = App.page;
 const $ = (id) => document.getElementById(id);
@@ -144,6 +146,68 @@ function validityLine(receipt) {
   return `<p class="validity validity-live">Current${left === null ? "" : ` · ${left} h left`} · until ${esc(fmtUtc(receipt.validUntil))}</p>`;
 }
 
+const peerFor = (quoteId) =>
+  PEERS.find((peer) => (peer.quoteIds || [peer.quoteId]).includes(quoteId)) || null;
+
+/**
+ * Ask the supplier behind a quote for today's price, over the action bridge on that supplier's
+ * own origin, and settle the answer as a new receipt.
+ *
+ * The desk does not price the re-quote itself: the number comes back from the supplier's own cost
+ * file with the basis that produced it, and this page only records what came back. What the
+ * receipt then says is the honest part — the quote is as new as its date, the band behind it is as
+ * new as its market month, and if that month is older than the lock limit the receipt comes back
+ * exploratory and the lock stays off.
+ */
+async function askRequote(quoteId, button) {
+  const peer = peerFor(quoteId);
+  if (!peer) {
+    showNotice("No supplier behind this quote", `Quote ${quoteId} has no supplier site on this board to ask.`);
+    return;
+  }
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = `Asking ${peer.label}…`;
+  let client = null;
+  try {
+    client = new ActionBridgeClient(`${peer.origin}/bridge/action-bridge.html`, peer.label);
+    await client.connect();
+    const asOf = nowIso().slice(0, 10);
+    const answer = await client.request("execute", {
+      name: "requote",
+      args: { asOf },
+      requestId: `requote-${quoteId}-${Date.now()}`,
+      slyData: {},
+    });
+    const line = (answer?.quotes || []).find((item) => item.quoteId === quoteId);
+    if (!line) throw new Error(`${peer.label} answered without a line for ${quoteId}.`);
+    const result = page.requoteAndRecord(quoteId, {
+      ...line,
+      asOf: answer.asOf,
+      supplier: answer.supplier,
+      basis: answer.basis,
+    });
+    if (!result.ok) throw new Error(result.reason);
+    const receipt = result.receipt;
+    const moved = result.moved === 0 ? "unchanged" : `${result.moved > 0 ? "+" : ""}${result.moved}`;
+    showNotice(
+      `${peer.label} answered for ${answer.asOf}`,
+      `${quoteId} unit ${receipt.unitPrice} USD/kg (${moved}), landed ${receipt.landed === null ? "—" : receipt.landed}. `
+      + `${receipt.verdict}. Evidence ${receipt.evidence.ageDays} days old (${receipt.evidence.tier}). `
+      + (receipt.evidence.exploratory
+        ? "The market month behind the band is past the lock limit, so this receipt still cannot be locked until a newer month is published."
+        : "This receipt carries contract-grade evidence and can be locked."),
+    );
+    renderReceipts();
+  } catch (error) {
+    showNotice("The re-quote did not come back", error.message);
+  } finally {
+    client?.dispose();
+    button.disabled = false;
+    button.textContent = label;
+  }
+}
+
 function renderReceipts() {
   if (!receiptList) return;
   const ids = page.data.quotes.map((q) => q.id);
@@ -181,6 +245,7 @@ function renderReceipts() {
         ${validityLine(r)}
         <div class="receipt-actions">
           <button type="button" class="ghost copy-btn" data-quote="${esc(id)}">Copy the message to send</button>
+          <button type="button" class="ghost requote-btn" data-quote="${esc(id)}">Ask ${esc(r.supplier)} for today's price</button>
           ${lock}
         </div>
       </article>`;
@@ -193,6 +258,9 @@ function renderReceipts() {
         const r = page.results[btn.dataset.quote];
         if (r) copyText(supplierMessage(r, { verifyUrl: verifyUrl() }));
       });
+    });
+    receiptList.querySelectorAll(".requote-btn").forEach((btn) => {
+      btn.addEventListener("click", () => askRequote(btn.dataset.quote, btn));
     });
   }
   if (orderBox) {

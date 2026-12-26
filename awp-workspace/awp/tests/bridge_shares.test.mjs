@@ -3,7 +3,9 @@
 // A partner's agents get only what the partner's bridge shares (runtime/action-transport.js,
 // serveActionBridge): actions with availability "bridge" whose callerOrigins list the page the
 // visitor is on, or "*". These tests pin the four bridges:
-//   - each supplier shares one read, get_supplier_quote, with the buyer's desk only;
+//   - each supplier shares two reads with the buyer's desk only: get_supplier_quote, which
+//     returns what its page shows, and requote, which answers for a stated date from its own
+//     cost file. Both are reads: the bridge never shares a write;
 //   - the desk shares one read, check_quote, with every site;
 //   - each shared action is the page's own definition (same name, words, input and code), and
 //     the shipped runtime's registry accepts it;
@@ -48,20 +50,23 @@ function argsFor(quote, quoteDate) {
 }
 
 for (const site of SUPPLIERS) {
-  test(`${site}: the bridge names its module and shares one read, with the desk only`, async () => {
+  test(`${site}: the bridge names its module and shares two reads, with the desk only`, async () => {
     const main = json(site, "agent-manifest.json");
     const bridge = json(site, "bridge/agent-manifest.json");
     assert.equal(main.actions.bridge, "./bridge/action-bridge.html");
     assert.equal(bridge.actions.module, "./bridge-actions.js");
     assert.equal(bridge.networks[0].name, main.networks[0].name);
     const shared = await registered(site, "bridge/bridge-actions.js");
-    assert.deepEqual(shared.map((d) => d.name), ["get_supplier_quote"]);
-    assert.equal(shared[0].effect, "read");
-    assert.equal(shared[0].availability, "bridge");
-    assert.deepEqual(shared[0].callerOrigins, [DESK_ORIGIN]);
-    assert.ok(main.actions.agentTools.includes("get_supplier_quote"), "a partner's agents get only names in agentTools");
+    assert.deepEqual(shared.map((d) => d.name), ["get_supplier_quote", "requote"]);
+    for (const d of shared) {
+      assert.equal(d.effect, "read", `${d.name} must be a read: the bridge never shares a write`);
+      assert.equal(d.availability, "bridge");
+      assert.deepEqual(d.callerOrigins, [DESK_ORIGIN]);
+      assert.ok(main.actions.agentTools.includes(d.name), `agentTools lists ${d.name}`);
+    }
     const catalog = await throughRuntime(site, shared);
-    assert.deepEqual(catalog.map((entry) => [entry.name, entry.availability]), [["get_supplier_quote", "bridge"]]);
+    assert.deepEqual(catalog.map((entry) => [entry.name, entry.availability]),
+      [["get_supplier_quote", "bridge"], ["requote", "bridge"]]);
   });
 
   test(`${site}: the shared read is the page's own action and returns what the page returns`, async () => {
@@ -139,9 +144,9 @@ test("desk: a price check is dated today unless told otherwise, and follows the 
   assert.equal(today.ok, true);
   assert.equal(today.quoteDate, "2026-12-16");
   assert.equal(today.verdict, "PASS");
-  assert.equal(today.evidence.tier, "stale");
-  assert.equal(today.evidence.exploratory, true);
-  const late = new QuoteDeskPage(undefined, () => "2027-01-20T09:00:00.000Z", null).checkQuote(lot);
+  assert.equal(today.evidence.tier, "aging");
+  assert.equal(today.evidence.exploratory, false);
+  const late = new QuoteDeskPage(undefined, () => "2027-02-20T09:00:00.000Z", null).checkQuote(lot);
   assert.equal(late.ok, false);
   assert.equal(late.field, "quoteDate");
   assert.match(late.reason, /declines to price/);

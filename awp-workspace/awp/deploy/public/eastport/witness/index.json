@@ -104,12 +104,12 @@
     {
       "date": "2026-12-26",
       "day_seq": 15,
-      "hash": "sha256:pmUyZzl2tK2QxiP3MD-qva2AbF9gKH7ZOLl7Uw_hqTk",
-      "desk_head": "sha256:eZqoh_77uX0IS2wjSaCsKsFHf1ZWyvZeDR-2dq8JdsQ",
+      "hash": "sha256:TKdhJ4fJxnrMbHuRArvo-5r3TyEFojUrllV9nk1gToM",
+      "desk_head": "sha256:yVuPiSrig4HftstjESSUgzmTPID_j5EMSfjK55I2i8Y",
       "observed_on": "2026-12-26"
     }
   ],
   "count": 15,
-  "head": "sha256:eZqoh_77uX0IS2wjSaCsKsFHf1ZWyvZeDR-2dq8JdsQ",
+  "head": "sha256:yVuPiSrig4HftstjESSUgzmTPID_j5EMSfjK55I2i8Y",
   "verify": "node tools/witness.mjs --verify"
 }

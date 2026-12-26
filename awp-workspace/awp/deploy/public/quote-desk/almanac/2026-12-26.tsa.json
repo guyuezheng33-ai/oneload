@@ -3,13 +3,13 @@
   "version": 1,
   "date": "2026-12-26",
   "file": "2026-12-26.json",
-  "sha256_hex": "acd987143f610a329d9cd9f7ae8c220b67caf1ddb4c7c6e74d2c179a5eae0c32",
-  "sha256": "sha256:rNmHFD9hCjKdnNn3rowiC2fK8d20x8bnTSwXml6uDDI",
+  "sha256_hex": "1b995a3fe57149873b2b8e2fd85f14d7b15b6784943c4a68206f620831ab2371",
+  "sha256": "sha256:G5laP-VxSYc7K44v2F8U17FbZ4SUPEpoIG9iCDGrI3E",
   "tsa": {
     "url": "http://timestamp.digicert.com",
     "operator": "DigiCert",
-    "gen_time": "Dec 26 11:55:37 2026 GMT",
-    "serial": "0x3B9AAFE702F4E26B8805A0B790CFCFF5",
+    "gen_time": "Dec 26 13:07:24 2026 GMT",
+    "serial": "0xDACF4F868595D2CD9F261C89D73EDE49",
     "policy": "2.16.840.1.114412.7.1",
     "status": "Granted."
   },

@@ -325,6 +325,69 @@ export class QuoteDeskPage {
   }
 
   /**
+   * Take a supplier's re-quote for one of the board's quotes and write a fresh receipt for it.
+   *
+   * The re-quote is what the supplier answered when asked again; this method does not invent a
+   * price and does not touch the band. What it changes is the date the evidence is measured from:
+   * a quote dated to the band's own month carries fresh evidence, the same quote re-asked today
+   * carries the band's age today. That is the whole mechanism behind "ask again before you lock":
+   * the market band ages by the calendar, and only a new answer moves the quote forward with it.
+   *
+   * The receipt it replaces is kept in requoteTrail, so the refused one stays on the record
+   * beside the one that followed it.
+   *
+   * :param quoteId: One of quoteIds().
+   * :param requote: {asOf, unitPrice, freight, coldChain, certificate, leadDays, supplier, basis}.
+   * :return: {ok: true, receipt, version, moved, requote} or {ok: false, reason, field}.
+   */
+  requoteAndRecord(quoteId, requote) {
+    const board = this.data.quotes.find((item) => item.id === quoteId);
+    const primary = this.primaryBand();
+    if (!board) return { ok: false, reason: `No quote ${quoteId} on this board.`, field: "quoteId" };
+    if (!primary) return { ok: false, reason: "No price band is loaded.", field: "band" };
+    if (!requote || !isIsoDate(requote.asOf)) {
+      return {
+        ok: false,
+        reason: "A re-quote carries the date it was made for, as YYYY-MM-DD.",
+        field: "requote",
+      };
+    }
+    if (!Number.isFinite(requote.unitPrice)) {
+      return { ok: false, reason: "A re-quote carries a unit price.", field: "unitPrice" };
+    }
+
+    const priced = {
+      ...board,
+      unitPrice: requote.unitPrice,
+      freight: requote.freight,
+      coldChain: requote.coldChain,
+      certificate: requote.certificate,
+      leadDays: requote.leadDays,
+      quoteDate: requote.asOf,
+    };
+
+    this.requoteTrail ||= {};
+    const trail = (this.requoteTrail[quoteId] ||= []);
+    if (this.results[quoteId]) trail.push(this.results[quoteId]);
+
+    const result = this.record(priced, primary.band);
+    if (!result.ok) return result;
+
+    return {
+      ...result,
+      moved: round2(requote.unitPrice - board.unitPrice),
+      requote: {
+        quoteId,
+        supplier: requote.supplier || board.supplier,
+        asOf: requote.asOf,
+        boardUnitPrice: board.unitPrice,
+        unitPrice: requote.unitPrice,
+        basis: requote.basis || null,
+      },
+    };
+  }
+
+  /**
    * Settle one quote: what it left out, whether its origin is in season, and where its
    * landed price sits against the public band. Returns a receipt, not a score.
    *
