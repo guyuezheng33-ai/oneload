@@ -22,6 +22,12 @@ body {
   line-height: 1.6;
 }
 
+/* A phone is a first-class reader here: no figure may set the page's width. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 .masthead, main, .foot {
   max-width: 1040px;
   margin: 0 auto;

@@ -325,6 +325,25 @@ if (typeof window !== "undefined") {
   // panel does, then starts the chat, so a visitor who pastes a key never has to find the
   // settings panel first. The key stays in this browser: it goes into sessionStorage and
   // localStorage under runtime/byok.js's own names, never into a request to this host.
+  // A pasted key names its own provider. Without this the picker's default decides, and a
+  // visitor who pastes an OpenRouter key while the list stands on Otari gets a request its
+  // router refuses. The list still decides when a key carries no telling prefix, and a
+  // visitor who wants another router can move the list: this only fills in the obvious case.
+  const ROUTER_BY_KEY = [
+    // An EU key is refused by the US API with HTTP 421, so its own prefix has to be tested first.
+    [/^otk_v1_eu_/, "https://eu.api.otari.ai/api/v1|alibaba/qwen3.8-flash"],
+    [/^otk_/, "https://api.otari.ai/api/v1|alibaba/qwen3.8-flash"],
+    [/^sk-or-/, "https://openrouter.ai/api/v1|google/gemma-4-31b-it:free"],
+    [/^sk-ant-/, "https://api.anthropic.com/v1|claude-3-5-haiku-latest"],
+    [/^sk-/, "https://api.openai.com/v1|gpt-4o-mini"],
+    [/^AIza/, "https://generativelanguage.googleapis.com/v1beta|gemini-2.0-flash"],
+    [/^gsk_/, "https://api.groq.com/openai/v1|llama-3.3-70b-versatile"],
+  ];
+  const routerForKey = (key) => {
+    for (const [pattern, route] of ROUTER_BY_KEY) if (pattern.test(key)) return route;
+    return "";
+  };
+
   const form = document.querySelector("#assistant-byok");
   const status = document.querySelector("#byok-status");
   if (form) {
@@ -333,7 +352,8 @@ if (typeof window !== "undefined") {
       const field = document.querySelector("#byok-key");
       const choice = document.querySelector("#byok-router");
       const key = field ? field.value.trim() : "";
-      const [router, model] = String(choice ? choice.value : "").split("|");
+      const picked = String(choice ? choice.value : "");
+      const [router, model] = (routerForKey(key) || picked).split("|");
       if (!key) {
         if (status) status.textContent = "Paste your key first, or use Connect with OpenRouter in ⚙ AI model settings.";
         if (field) field.focus();

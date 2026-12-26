@@ -50,32 +50,25 @@
     <span class="sides-note">Switch sides: the same quote, answered by that site's own agent.</span>
   </nav>
 <a class="skip" href="#main">Skip to the board</a>
-<section class="oneload-band" data-one-load="v2" data-stage="order" aria-label="One Load v2">
-<style>
-.oneload-band{font:15px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#1b1b1b;background:#fff;border-bottom:1px solid #e6e6e6;padding:14px 20px;margin:0}
-.oneload-band p{margin:0}
-.oneload-band .ol-k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a}
-.oneload-band .ol-claim{font-size:30px;line-height:1.24;font-weight:700;margin:8px 0 4px;max-width:26em;letter-spacing:-.01em}
-.oneload-band .ol-en{font-size:13px;color:#5a5a5a;max-width:44em}
-.oneload-band .ol-sub{font-size:13px;color:#5a5a5a;margin:6px 0 0}
-.oneload-band .ol-stages{display:flex;gap:6px;list-style:none;padding:0;margin:10px 0 0}
-.oneload-band .ol-stages li{font-size:12px;padding:2px 10px;border:1px solid #ddd;border-radius:999px;color:#9a9a9a}
-.oneload-band[data-stage="order"] li.ol-1,.oneload-band[data-stage="stock"] li.ol-2,.oneload-band[data-stage="ship"] li.ol-3{border-color:#1b1b1b;color:#1b1b1b;font-weight:600}
-.oneload-band .ol-line{font-size:12px;color:#6a6a6a;margin:8px 0 0}
-.oneload-band .ol-line code{font-family:ui-monospace,Consolas,monospace}
-</style>
-<p class="ol-k">One Load · v2</p>
-<p class="ol-claim">A food price expires.</p>
-<p class="ol-en">One Load is one buyer's desk and three supplier sites, each with its own agent and address: the desk's agent asks a supplier's agent across domains, the supplier answers from its own read, and the desk prices that answer against a measured band — then locks the load.</p>
-<p class="ol-sub">That is why the deal needs a refusal rule: a stale price cannot lock, and a quote missing a cost line or certificate is never compared.</p>
-<ol class="ol-stages"><li class="ol-1">Order</li><li class="ol-2">Stock</li><li class="ol-3">Ship</li></ol>
-<p class="ol-line">Each supplier's agent runs the shared quote read on its own origin; published terms are a fallback only.</p>
-</section>
 <header class="masthead">
   <div class="hero-text">
   <p class="eyebrow">Quote Desk SG · buyer's desk</p>
   <h1>One Load Quote Desk</h1>
-  <p class="lede" style="margin-bottom:2px"><strong>What this is:</strong> one buyer's desk, three supplier agents, one load of Philippine tomatoes bought. Q-115 asks less — 1.38 — and is refused: no cold-chain line, no certificate. Q-114 asks 1.45 landed, prices inside a measured band, and the desk locks 20,000 kg. The desk asks each supplier's own agent across domains, behind a consent card; the band behind the decision is public WFP retail data, and every receipt says how old that price was on the quote's day.</p>
+  <p class="lede" style="margin-bottom:2px"><strong>What this is:</strong> one buyer's desk, three supplier agents, one load of Philippine tomatoes bought. The desk asks each supplier's own agent across domains, behind a consent card; the band behind the decision is public WFP retail data, and every receipt says how old that price was on the quote's day.</p>
+  <div class="ol-face" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:10px;margin:14px 0 4px;max-width:780px">
+    <div style="border:1px solid #8c2f2f;border-left:5px solid #8c2f2f;border-radius:8px;padding:11px 13px;background:#fdf6f5;display:flex;flex-direction:column;gap:3px">
+      <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8c2f2f;font-weight:700">Refused · Q-115</div>
+      <div style="font-size:28px;font-weight:700;color:#1c2124;line-height:1.05">1.38<span style="font-size:12px;font-weight:400;color:#5a6368"> per kg</span></div>
+      <div style="font-size:13px;color:#8c2f2f;font-weight:700;letter-spacing:.02em">INCOMPLETE</div>
+      <div style="font-size:12px;color:#5a6368;line-height:1.35">No cold-chain line, no certificate. The cheapest quote on the board, and still not lockable: a price missing a cost line cannot be compared.</div>
+    </div>
+    <div style="border:1px solid #1f6f5c;border-left:5px solid #1f6f5c;border-radius:8px;padding:11px 13px;background:#f4f9f7;display:flex;flex-direction:column;gap:3px">
+      <div style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#1f6f5c;font-weight:700">Locked · Q-114</div>
+      <div style="font-size:28px;font-weight:700;color:#1c2124;line-height:1.05">1.45<span style="font-size:12px;font-weight:400;color:#5a6368"> → 1.95 landed</span></div>
+      <div style="font-size:13px;color:#1f6f5c;font-weight:700;letter-spacing:.02em">PASS</div>
+      <div style="font-size:12px;color:#5a6368;line-height:1.35">Inside the 1.15–1.89 band. 20,000 kg locked, receipt R-001, every line printed and re-checkable offline.</div>
+    </div>
+  </div>
   <div class="ol-quick" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0 6px">
     <a href="#assistant" id="ask-desk" style="background:#1f6f5c;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600">Ask the desk</a>
     <a href="#settle-panel" style="border:1px solid #1f6f5c;color:#1f6f5c;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600">Buy a load, no key</a>
@@ -101,6 +94,27 @@
     <figcaption>A real receipt from this page, not a mock: Q-114 at <strong>1.45</strong>, inside <strong>1.15–1.89</strong>, and how old the band's newest price was on the quote's date: <strong>38 days</strong>. This is the receipt that let the desk lock the load. Press <em>Settle Q-114</em> and yours is issued in about a second.</figcaption>
   </figure>
 </header>
+<section class="oneload-band" data-one-load="v2" data-stage="order" aria-label="One Load v2">
+<style>
+.oneload-band{font:15px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:#1b1b1b;background:#fff;border-bottom:1px solid #e6e6e6;padding:14px 20px;margin:0}
+.oneload-band p{margin:0}
+.oneload-band .ol-k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a}
+.oneload-band .ol-claim{font-size:30px;line-height:1.24;font-weight:700;margin:8px 0 4px;max-width:26em;letter-spacing:-.01em}
+.oneload-band .ol-en{font-size:13px;color:#5a5a5a;max-width:44em}
+.oneload-band .ol-sub{font-size:13px;color:#5a5a5a;margin:6px 0 0}
+.oneload-band .ol-stages{display:flex;gap:6px;list-style:none;padding:0;margin:10px 0 0}
+.oneload-band .ol-stages li{font-size:12px;padding:2px 10px;border:1px solid #ddd;border-radius:999px;color:#9a9a9a}
+.oneload-band[data-stage="order"] li.ol-1,.oneload-band[data-stage="stock"] li.ol-2,.oneload-band[data-stage="ship"] li.ol-3{border-color:#1b1b1b;color:#1b1b1b;font-weight:600}
+.oneload-band .ol-line{font-size:12px;color:#6a6a6a;margin:8px 0 0}
+.oneload-band .ol-line code{font-family:ui-monospace,Consolas,monospace}
+</style>
+<p class="ol-k">One Load · v2</p>
+<p class="ol-claim">A food price expires.</p>
+<p class="ol-en">One Load is one buyer's desk and three supplier sites, each with its own agent and address: the desk's agent asks a supplier's agent across domains, the supplier answers from its own read, and the desk prices that answer against a measured band — then locks the load.</p>
+<p class="ol-sub">That is why the deal needs a refusal rule: a stale price cannot lock, and a quote missing a cost line or certificate is never compared.</p>
+<ol class="ol-stages"><li class="ol-1">Order</li><li class="ol-2">Stock</li><li class="ol-3">Ship</li></ol>
+<p class="ol-line">Each supplier's agent runs the shared quote read on its own origin; published terms are a fallback only.</p>
+</section>
 <nav class="quick-path" aria-label="60-second path to a bought load, no key or sign-in">
   <p class="qp-k">60 seconds · no key, no sign-in · one load bought</p>
   <ol>
@@ -241,15 +255,15 @@
     <p class="assistant-note"><strong>No provider key yet?</strong> Paste your own key below, or open ⚙ AI model settings and choose <strong>Connect with OpenRouter</strong>: you sign in at OpenRouter and approve a key for this site, with nothing to copy; it runs a low-cost model that answers reliably, and the model list also offers free ones. Without any key, the settle buttons above use the same rule and no model.</p>
     <p class="assistant-note"><strong>Give it a moment:</strong> a question that crosses to a supplier site waits on the AI provider's reply and on your consent on the card; that exchange usually takes about 10–30 seconds. If it does not come back, the recorded run in the tour shows the same step.</p>
     <form id="assistant-byok" class="assistant-byok" autocomplete="off">
-      <label for="byok-key"><strong>Your own AI provider key</strong> — kept in this browser and sent only to the router you pick, never to this site's host.</label>
+      <label for="byok-key"><strong>Your own AI provider key</strong> — kept in this browser and sent only to the router you pick, never to this site's host. A key's own prefix picks its provider, so <code>otk_</code>, <code>sk-or-</code> and <code>sk-</code> keys each reach their own router without touching the list below.</label>
       <div class="byok-row">
         <input id="byok-key" name="api-key" type="password" data-agent-check="key" autocomplete="off" spellcheck="false" placeholder="Paste your key: sk-…, otk_…, AIza…, gsk_…">
         <select id="byok-router" aria-label="Router">
-          <option value="https://openrouter.ai/api/v1|google/gemma-4-31b-it:free" selected>OpenRouter · Gemma free</option>
+          <option value="https://api.otari.ai/api/v1|alibaba/qwen3.8-flash" selected>Otari · US</option>
+          <option value="https://eu.api.otari.ai/api/v1|alibaba/qwen3.8-flash">Otari · EU</option>
+          <option value="https://openrouter.ai/api/v1|google/gemma-4-31b-it:free">OpenRouter · Gemma free</option>
           <option value="https://openrouter.ai/api/v1|google/gemma-4-31b-it">OpenRouter · Gemma (low cost)</option>
           <option value="https://openrouter.ai/api/v1|nvidia/nemotron-3.5-lightning:free">OpenRouter · Nemotron free</option>
-          <option value="https://api.otari.ai/api/v1|openai:gpt-4o-mini">Otari · US</option>
-          <option value="https://eu.api.otari.ai/api/v1|openai:gpt-4o-mini">Otari · EU</option>
           <option value="https://api.openai.com/v1|gpt-4o-mini">OpenAI</option>
           <option value="https://api.anthropic.com/v1|claude-3-5-haiku-latest">Anthropic</option>
           <option value="|">Your router in ⚙ settings</option>

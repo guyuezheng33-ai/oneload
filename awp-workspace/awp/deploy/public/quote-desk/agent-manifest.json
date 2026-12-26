@@ -42,8 +42,13 @@
     "protocol": "nsdeploy-agent-mcp/v1",
     "network": "quote_desk",
     "front_man": "quote_desk",
-    "available": false,
-    "reason": "This is a static bundle; a public MCP facade requires an application host."
+    "available": true,
+    "entry": "mcp/oneload-mcp.mjs",
+    "install": "node mcp/oneload-mcp.mjs",
+    "transports": [
+      "stdio"
+    ],
+    "note": "Five tools over stdio — list_quotes, settle_quote, get_band, verify_receipt, get_almanac_head — computed from this bundle's own judge.js, data/ and almanac/, so an agent asking here and a reader reading the page get the same verdict. It runs wherever the bundle is unpacked: no application host, no key, no network."
   },
   "theme": {
     "primary": "#1f6f5c"
